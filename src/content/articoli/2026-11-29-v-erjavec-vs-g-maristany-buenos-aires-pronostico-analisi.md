@@ -22,10 +22,10 @@ pubblicato: true
 noindex: true
 probabilita_favorito: "Maristany"
 probabilita_percent: 53
-cover_image: "/covers/2026-11-29-v-erjavec-vs-g-maristany-buenos-aires-pronostico-analisi.jpg"
-cover_credit: "Erwan Hesry erwanhesry / CC0 / Wikimedia Commons"
-cover_file: "File:Tennis line markings (Unsplash).jpg"
 generato_il: "2026-11-29T07:17+01:00"
+cover_image: "/covers/2026-11-29-v-erjavec-vs-g-maristany-buenos-aires-pronostico-analisi.jpg"
+cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
+cover_file: "File:Free tennis ball court photo"
 ---
 
 La **finale** di Buenos Aires mette di fronte due giocatrici dello stesso scaglione, separate da pochissimo e arrivate all'ultimo atto per strade opposte. Da una parte **Maristany**, reduce da una lunga sequenza di successi; dall'altra **Erjavec**, che in questa settimana ha ritrovato continuità di risultati e può vantare un dato personale a suo favore nei confronti diretti. È il tipo di partita in cui contano i dettagli più che i nomi.
