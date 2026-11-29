@@ -311,7 +311,20 @@ cd "$BACKEND"
 export BACKFILL_MAX="${BACKFILL_MAX:-12}"
 export BACKFILL_BUDGET_MIN="${BACKFILL_BUDGET_MIN:-45}"
 log "[BLOCCO 5] tetto=$BACKFILL_MAX profili nuovi, budget=$BACKFILL_BUDGET_MIN min"
-python3 generate_profiles.py backfill 2>&1 | tee -a "$LOG" || true
+# Guardiano di tempo DURO. Il cap BACKFILL_BUDGET_MIN e' controllato dentro
+# Python TRA un profilo e l'altro: se un singolo profilo si pianta su una
+# chiamata di rete/LLM senza timeout (successo il 28/11, 24h appeso), il cap
+# non scatta mai e il Blocco 5 blocca il passaggio ai pronostici. Qui lo
+# uccidiamo a budget+5 min a prescindere, cosi' la Fase A termina sempre.
+BACKFILL_HARD_SEC=$(( (BACKFILL_BUDGET_MIN + 5) * 60 ))
+python3 generate_profiles.py backfill >>"$LOG" 2>&1 &
+BF_PID=$!
+( sleep "$BACKFILL_HARD_SEC"; kill -TERM "$BF_PID" 2>/dev/null; sleep 10; kill -KILL "$BF_PID" 2>/dev/null ) &
+BF_WD=$!
+if ! wait "$BF_PID" 2>/dev/null; then
+    log "[BLOCCO 5] backfill terminato o ucciso dal guardiano (budget+5=${BACKFILL_HARD_SEC}s)"
+fi
+kill -TERM "$BF_WD" 2>/dev/null; wait "$BF_WD" 2>/dev/null || true
 
 # guard profili (ripara/rimuove eventuali profili rotti appena creati)
 cd "$REPO"
