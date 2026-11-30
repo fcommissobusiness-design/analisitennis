@@ -16,7 +16,12 @@ set -uo pipefail
 
 cd "$(dirname "$0")"
 
-OGGI=$(date +%F)
+# Data dell'edizione. ANALISITENNIS_OGGI=YYYY-MM-DD la forza: serve quando si
+# generano la sera prima gli articoli del giorno dopo. Stessa convenzione che
+# generate_analysis.py usa gia' per la data di riferimento dell'analisi, cosi'
+# palinsesto, selezione, log, sentinel e commit parlano tutti della stessa
+# giornata. Senza env: data di sistema, comportamento invariato.
+OGGI=${ANALISITENNIS_OGGI:-$(date +%F)}
 BACKEND="$HOME/analisitennis/backend"
 REPO="$HOME/analisitennis"
 LOG_DIR="$BACKEND/logs"
