@@ -25,7 +25,7 @@ probabilita_percent: 62
 generato_il: "2026-11-30T07:25+01:00"
 cover_image: "/covers/2026-11-30-y-milev-vs-a-funk-soma-bay-pronostico-analisi.jpg"
 cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
-cover_file: "File:Tennis ball court"
+cover_file: "File:Free tennis racket & ball"
 ---
 
 Il **primo turno** del torneo di **Soma Bay** mette di fronte Y. Milev e A. Funk, due giocatori che arrivano a questo appuntamento senza essersi mai incrociati prima. È un confronto inedito tra profili che nelle ultime settimane hanno frequentato contesti diversi del circuito, e proprio l'assenza di una storia comune rende l'esito meno leggibile di quanto il semplice calendario lascerebbe intuire.

@@ -25,7 +25,7 @@ probabilita_percent: 57
 generato_il: "2026-11-30T07:47+01:00"
 cover_image: "/covers/2026-11-30-o-krutykh-vs-f-arnaboldi-hersonissos-5-pronostico-analisi.jpg"
 cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
-cover_file: "File:Tennis ball court"
+cover_file: "File:Free tennis ball court photo"
 ---
 
 Il **primo turno** di Hersonissos 5 propone un confronto tra O. Krutykh e F. Arnaboldi che vive di contrasti prima ancora che di tecnica. I due arrivano all'appuntamento con calendari recenti quasi opposti: uno ha accumulato partite su partite nelle ultime settimane, l'altro non figura in un tabellone da oltre un mese. È da questa asimmetria, più che da una gerarchia di valori già scritta, che prende forma l'interesse del match.

@@ -18,6 +18,9 @@ tag:
 verdetto: "Una settimana che consegna due certezze, Erjavec e l'Italia, e tanti tabelloni aperti: il tennis non conosce pause, e nemmeno noi."
 descrizione: "Il lunedi di AnalisiTennis: Erjavec trionfa a Buenos Aires, l'Italia vince la Coppa Davis sulla Spagna e i tornei ITF tengono banco da Ortisei ad Antalya."
 pubblicato: true
+cover_image: "/covers/2026-11-30-la-settimana-nel-tennis.jpg"
+cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
+cover_file: "File:Tennis ball court"
 ---
 
 La settimana appena archiviata ha disegnato una mappa del tennis insolitamente larga, con il calendario che ci ha portati dalla terra rossa di Buenos Aires al cemento della Coppa Davis, passando per il circuito ITF femminile sparso tra le Dolomiti, la Grecia, la Turchia e l'India. Un mosaico di superfici e di storie che abbiamo seguito torneo per torneo, dai palcoscenici maggiori fino ai campi piu periferici dove si costruiscono le classifiche di domani.

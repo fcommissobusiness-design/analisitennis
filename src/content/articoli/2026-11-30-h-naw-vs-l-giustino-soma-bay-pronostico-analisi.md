@@ -22,10 +22,11 @@ pubblicato: true
 noindex: true
 probabilita_favorito: "Naw"
 probabilita_percent: 57
-cover_image: "/covers/2026-11-30-h-naw-vs-l-giustino-soma-bay-pronostico-analisi.jpg"
-cover_credit: "si.robi / CC BY-SA 2.0 / Wikimedia Commons"
-cover_file: "File:Giustino WMQ14 (6) (14420597417).jpg"
 generato_il: "2026-11-30T07:43+01:00"
+cover_image: "/covers/2026-11-30-h-naw-vs-l-giustino-soma-bay-pronostico-analisi.jpg"
+cover_credit: "Giustino WMQ14 (6) (14420597417).jpg | si.robi | CC BY-SA 2.0"
+cover_file: "File:Giustino WMQ14 (6) (14420597417).jpg"
+cover_focus: 10
 ---
 
 Il primo turno del Challenger di **Soma Bay** mette di fronte due percorsi tennistici lontani tra loro. Da una parte **H. Naw**, arrivato qui dopo un autunno fittissimo di tornei sul circuito ITF; dall'altra **L. Giustino**, trentacinquenne italiano con un passato di carriera decisamente più altisonante rispetto al presente. I due non si sono mai incontrati prima in un match ufficiale registrato, e questo toglie a entrambi qualsiasi appiglio diretto su cui regolare la strategia.
