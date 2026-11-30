@@ -23,8 +23,13 @@ const nomi = {
   atp: 'ATP Tour', wta: 'WTA Tour', slam: 'Grande Slam',
   challenger: 'Challenger Tour', masters: 'Masters 1000', itf: 'Circuito ITF'
 };
+
+// Una categoria senza nemmeno un articolo e' una pagina di sola impalcatura:
+// e' il caso di masters e slam, che erano indicizzabili e per giunta
+// dichiarate nel sitemap, cioe' due soft 404 segnalati a Google di proposito.
+const categoriaVuota = articoli.length === 0;
 ---
-<Base titolo={`Analisi ${nomi[categoria]} - AnalisiTennis`} descrizione={`Analisi tennis quotidiane sulle partite ${nomi[categoria]}. Letture autoriali data-driven dalla Redazione AnalisiTennis.`}>
+<Base titolo={`Analisi ${nomi[categoria]} - AnalisiTennis`} descrizione={`Analisi tennis quotidiane sulle partite ${nomi[categoria]}. Letture autoriali data-driven dalla Redazione AnalisiTennis.`} noindex={categoriaVuota}>
   <section class="homepage-hero">
     <div class="contenitore">
       <div class="articolo-eyebrow" style="justify-content: center; display: flex;">Categoria</div>

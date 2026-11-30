@@ -32,10 +32,20 @@ export async function getStaticPaths() {
 
 const { display, articoli } = Astro.props;
 const n = articoli.length;
+
+// Qualita' sopra quantita', la stessa regola gia' applicata agli articoli
+// (backend/noindex_policy.py). Una pagina tag con pochi pezzi e' quasi tutta
+// impalcatura: 154 di queste ne elencavano due. Erano indicizzabili e insieme
+// assenti dal sitemap, cioe' il secondo footprint di pagine sottili del sito,
+// mai passato dalla policy. Restano online e navigabili (follow), ma fuori
+// dall'indice finche' non hanno abbastanza contenuto.
+const MIN_ARTICOLI_INDEX = 8;
+const tagSottile = n < MIN_ARTICOLI_INDEX;
 ---
 <Base
   titolo={`${display} - analisi e pronostici tennis - AnalisiTennis`}
   descrizione={`Tutte le nostre analisi e pronostici tennis su ${display}: ${n} letture firmate dalla Redazione AnalisiTennis.`}
+  noindex={tagSottile}
 >
   <div class="contenitore" style="padding-top: 32px;">
     <Breadcrumbs items={[

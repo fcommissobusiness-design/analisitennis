@@ -1,3 +1,19 @@
+# Asset con hash nel nome: il nome cambia a ogni build, quindi si possono
+# tenere per sempre senza rischio di servire una versione vecchia.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cover: NON immutable. Il nome del file resta lo stesso anche quando la
+# pipeline rigenera l'immagine (succede: il 26/11 tre cover sono state
+# corrette dopo la pubblicazione). Un giorno di cache piu' una settimana di
+# riutilizzo durante il controllo in background: veloce, ma una correzione
+# arriva comunque a chi torna.
+/covers/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/products/*
+  Cache-Control: public, max-age=604800
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

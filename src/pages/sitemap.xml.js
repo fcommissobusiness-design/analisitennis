@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { isNoindexArticle } from '../lib/noindex.js';
+import { isAnalisiMatch } from '../lib/articoli.js';
 import h2hData from '../data/h2h.json';
 import profilesEn from '../data/profiles-en.json';
 
@@ -18,10 +19,19 @@ export async function GET(context) {
   const site = context.site?.toString().replace(/\/$/, '') || 'https://analisitennis.it';
   const today = new Date().toISOString().split('T')[0];
 
+  // Una categoria entra nel sitemap solo se ha davvero degli articoli.
+  // masters e slam erano vuote e venivano dichiarate lo stesso: due soft 404
+  // annunciati a Google di proposito. La pagina resta raggiungibile, non la si
+  // annuncia e basta. Stesso filtro della pagina categoria, editoriali esclusi.
+  const tuttiArticoli = await getCollection(
+    'articoli', ({ data }) => data.pubblicato !== false && isAnalisiMatch(data));
+  const categoriePiene = ['atp', 'wta', 'slam', 'challenger', 'masters', 'itf']
+    .filter(c => tuttiArticoli.some(a => (a.data.categoria || '').toLowerCase() === c))
+    .map(c => `/categoria/${c}`);
+
   const statiche = [
     '', '/oggi', '/pronostici', '/calendario', '/chi-siamo', '/contatti', '/privacy', '/cookie',
-    '/categoria/atp', '/categoria/wta', '/categoria/slam',
-    '/categoria/challenger', '/categoria/masters', '/categoria/itf',
+    ...categoriePiene,
     '/giocatori', '/italiani', '/news', '/tornei', '/guide', '/record', '/tag', '/metodo',
     '/classifica-atp', '/classifica-wta',
   ];
