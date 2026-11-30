@@ -89,7 +89,7 @@ Il grande dibattito del tennis contemporaneo è se i campioni raggiungano la pro
 
 ## Un record difficile da battere
 
-Per abbassare il primato di Alcaraz, un giocatore dovrebbe diventare numero uno a meno di 19 anni e 4 mesi. Significherebbe vincere almeno uno Slam a un'età inferiore, oppure accumulare punti in quantità sufficiente da un'intera stagione di tornei importanti. Oggi i giovani più brillanti sono entrati nel Top 20 attorno ai 19 anni, ma per salire dal numero 10 al numero 1 servono normalmente diciotto mesi di vittorie consistenti. Il record di Alcaraz è quindi probabilmente destinato a restare in piedi per diversi anni, anche se la nuova generazione in arrivo – con nomi come João Fonseca, i prospetti francesi e americani – ha mostrato segnali di una possibile risposta a questa impresa.
+Per abbassare il primato di Alcaraz, un giocatore dovrebbe diventare numero uno a meno di 19 anni e 4 mesi. Significherebbe vincere almeno uno Slam a un'età inferiore, oppure accumulare punti in quantità sufficiente da un'intera stagione di tornei importanti. Oggi i giovani più brillanti sono entrati nel Top 20 attorno ai 19 anni, ma per salire dal numero 10 al numero 1 servono normalmente diciotto mesi di vittorie consistenti. Il record di Alcaraz è quindi probabilmente destinato a restare in piedi per diversi anni, anche se la nuova generazione in arrivo - con nomi come João Fonseca, i prospetti francesi e americani - ha mostrato segnali di una possibile risposta a questa impresa.
 
 ## Il senso di un primato
 

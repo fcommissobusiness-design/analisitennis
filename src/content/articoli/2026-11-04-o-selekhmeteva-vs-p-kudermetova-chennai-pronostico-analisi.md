@@ -28,7 +28,7 @@ cover_credit: "Hameltion / CC BY-SA 4.0 / Wikimedia Commons"
 cover_file: "File:Polina Kudermetova (2025 DC Open) 03.jpg"
 ---
 
-Il tabellone del torneo WTA di **Chennai** regala agli ottavi di finale un confronto che porta con sè un piccolo passato recente. O. Selekhmeteva e P. Kudermetova tornano a incrociarsi sul **cemento** indiano dopo aver superato entrambe il proprio incontro d'apertura il 3 novembre, e lo fanno con la sensazione di chi sa già qualcosa dell'avversaria che si troverà davanti.
+Il tabellone del torneo WTA di **Chennai** regala agli ottavi di finale un confronto che porta con sé un piccolo passato recente. O. Selekhmeteva e P. Kudermetova tornano a incrociarsi sul **cemento** indiano dopo aver superato entrambe il proprio incontro d'apertura il 3 novembre, e lo fanno con la sensazione di chi sa già qualcosa dell'avversaria che si troverà davanti.
 
 ### Due vittorie all'apertura
 Selekhmeteva ha staccato il pass per questo turno battendo T. Kostovic nel suo primo match a Chennai, chiudendo l'incontro in due set. Dall'altra parte, Kudermetova ha regolato V. Morvayova al proprio debutto nel torneo, portando a casa anch'essa la partita. Entrambe, quindi, arrivano all'appuntamento con una vittoria fresca nelle gambe e con la fiducia che dà l'aver già preso le misure al campo e alle condizioni di gioco di questa settimana. Nei match d'esordio capita spesso di dover smaltire un po' di ruggine: quel passaggio, per tutte e due, sembra ormai alle spalle.

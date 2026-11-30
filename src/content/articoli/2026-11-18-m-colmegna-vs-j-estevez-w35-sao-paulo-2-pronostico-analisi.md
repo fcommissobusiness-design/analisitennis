@@ -1,6 +1,6 @@
 ---
 titolo: "Colmegna-Estevez: esperienza contro una striscia aperta"
-sottotitolo: "Negli ottavi del W35 Sao Paulo 2 si incontrano due percorsi opposti: chi arriva da categorie piu dure e chi da una lunga serie di vittorie."
+sottotitolo: "Negli ottavi del W35 Sao Paulo 2 si incontrano due percorsi opposti: chi arriva da categorie più dure e chi da una lunga serie di vittorie."
 data: "2026-11-18"
 autore: "Redazione AnalisiTennis"
 torneo: "W35 Sao Paulo 2"
@@ -16,7 +16,7 @@ tag:
   - "tennis femminile"
   - "circuito ITF"
   - "ottavi di finale"
-verdetto: "Oggi la puo spuntare Colmegna: l'abitudine a reggere i match lunghi e un'opposizione recente di categoria superiore pesano quanto la striscia di Estevez, costruita pero su tornei di livello inferiore. Possibile terzo set, con la veterana avanti di misura."
+verdetto: "Oggi la può spuntare Colmegna: l'abitudine a reggere i match lunghi e un'opposizione recente di categoria superiore pesano quanto la striscia di Estevez, costruita però su tornei di livello inferiore. Possibile terzo set, con la veterana avanti di misura."
 descrizione: "Colmegna contro Estevez negli ottavi del W35 Sao Paulo 2: la veterana reduce da tornei di categoria superiore sfida chi ha costruito una lunga striscia vincente."
 pubblicato: true
 noindex: true

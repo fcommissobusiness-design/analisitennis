@@ -1,6 +1,6 @@
 ---
 titolo: "Vlasselaer entra da qualificata, Rajecki cerca risposte"
-sottotitolo: "Al W50 Ortisei si ritrovano due giocatrici che si sono gia incrociate due volte: entrambe arrivano con partite recenti nelle gambe"
+sottotitolo: "Al W50 Ortisei si ritrovano due giocatrici che si sono già incrociate due volte: entrambe arrivano con partite recenti nelle gambe"
 data: "2026-11-24"
 autore: "Redazione AnalisiTennis"
 torneo: "W50 Ortisei"
@@ -17,7 +17,7 @@ tag:
   - "scontri diretti"
   - "sedicesimi di finale"
   - "ITF Women Singles"
-verdetto: "Oggi la puo spuntare Rajecki: due precedenti vinti senza lasciare set e una classifica aggiornata e vicina al proprio massimo contano piu della sua frenata di risultati. Il margine resta sottile, perche Vlasselaer non arriva da un periodo di inattivita ma da una qualificazione vinta al terzo, quindi ha la misura del campo e un bilancio recente in pari: deve solo strappare a questa avversaria il set che non le ha ancora tolto."
+verdetto: "Oggi la può spuntare Rajecki: due precedenti vinti senza lasciare set e una classifica aggiornata e vicina al proprio massimo contano più della sua frenata di risultati. Il margine resta sottile, perché Vlasselaer non arriva da un periodo di inattività ma da una qualificazione vinta al terzo, quindi ha la misura del campo e un bilancio recente in pari: deve solo strappare a questa avversaria il set che non le ha ancora tolto."
 descrizione: "C. Vlasselaer e A. Rajecki si ritrovano al W50 Ortisei: due precedenti, forma recente e carico di lavoro a confronto nei sedicesimi di finale del 24 novembre."
 pubblicato: true
 noindex: true
@@ -29,9 +29,9 @@ cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
 cover_file: "File:Tennis ball court"
 ---
 
-Alle 09:40 del 24 novembre il W50 Ortisei mette in programma, nei sedicesimi di finale, un incrocio che ha gia una piccola storia alle spalle: C. Vlasselaer e A. Rajecki si affrontano per la terza volta in meno di due anni, dopo essersi incontrate nel gennaio 2025 e nell'aprile 2026.
+Alle 09:40 del 24 novembre il W50 Ortisei mette in programma, nei sedicesimi di finale, un incrocio che ha già una piccola storia alle spalle: C. Vlasselaer e A. Rajecki si affrontano per la terza volta in meno di due anni, dopo essersi incontrate nel gennaio 2025 e nell'aprile 2026.
 
-Si conoscono, dunque, e arrivano a questo appuntamento entrambe con partite recenti nelle gambe. Il dettaglio piu evidente, prima ancora di qualunque considerazione tecnica, riguarda proprio il calendario delle ultime settimane: Vlasselaer scende in campo per il secondo giorno consecutivo.
+Si conoscono, dunque, e arrivano a questo appuntamento entrambe con partite recenti nelle gambe. Il dettaglio più evidente, prima ancora di qualunque considerazione tecnica, riguarda proprio il calendario delle ultime settimane: Vlasselaer scende in campo per il secondo giorno consecutivo.
 
 ### Gli scontri diretti
 
@@ -45,13 +45,13 @@ Vlasselaer entra in tabellone come qualificata: il 23 novembre ha superato R. La
 
 Prima di quel passaggio, l'ultima partita ufficiale risaliva al 29 ottobre: sconfitta al terzo set contro F. Curmi al W75 Poitiers, ventiquattro ore dopo aver superato in due set M. Teixido Garcia nello stesso torneo. Nel mese di ottobre anche due sconfitte decise al parziale conclusivo: contro A. Lukosiute il 13 ottobre al W35 Birmingham 2 e contro M. Thamm l'8 ottobre al W35 Villeneuve d'Ascq. Il bilancio delle sue ultime dodici partite disputate e di sei vittorie e sei sconfitte.
 
-La **forma recente** descrive quindi una giocatrice che resta agganciata alla partita a lungo, spesso fino alla fine, anche contro avversarie di fascia superiore alla propria. Quattro delle sue ultime cinque uscite si sono decise al terzo set, e gia a settembre aveva vinto in quel modo contro V. Ryser al W75 Le Neubourg.
+La **forma recente** descrive quindi una giocatrice che resta agganciata alla partita a lungo, spesso fino alla fine, anche contro avversarie di fascia superiore alla propria. Quattro delle sue ultime cinque uscite si sono decise al terzo set, e già a settembre aveva vinto in quel modo contro V. Ryser al W75 Le Neubourg.
 
 ### Il calendario di Rajecki
 
 Rajecki ha chiuso il suo blocco di meta novembre a Trnava, dove ha disputato tre partite in tre giorni: le qualificazioni vinte il 16 novembre su A. Sucha, 6-4 6-1, e il 17 novembre su I. Ivanova, 7-5 7-6, quindi la sconfitta del 18 novembre con E. Appleton, 4-6 5-7, al W75 Trnava 4. Da allora, sei giorni di pausa.
 
-L'autunno l'ha vista salire di livello con continuita. Il 20 ottobre e arrivata una sconfitta in due set contro S. Lamens al W100 Wrexham; il 29 ottobre un'altra, sempre in due set, contro E. Seidel al W75 Glasgow, dove due giorni prima aveva invece regolato R. Cho senza perdere parziali.
+L'autunno l'ha vista salire di livello con continuità. Il 20 ottobre e arrivata una sconfitta in due set contro S. Lamens al W100 Wrexham; il 29 ottobre un'altra, sempre in due set, contro E. Seidel al W75 Glasgow, dove due giorni prima aveva invece regolato R. Cho senza perdere parziali.
 
 Il quadro complessivo e di nove vittorie e sette sconfitte nelle ultime sedici partite, con tre affermazioni nelle ultime cinque uscite, due delle quali nel turno di qualificazione slovacco. A fine settembre aveva messo in fila un blocco positivo a Jingshan, con i successi su H. Kuwata e C. Yuan prima di fermarsi al terzo contro Y. Wang.
 
@@ -61,13 +61,13 @@ Le due morfologie di risultato sono quasi complementari. Rajecki, nel periodo re
 
 Il confronto tra le posizioni va maneggiato con prudenza. Rajecki risulta intorno alla 381 a fine ottobre 2026, a poca distanza dal proprio massimo in singolare, la 367 raggiunta il 10 agosto di quest'anno: la sua **classifica** fotografa il presente, non un ricordo.
 
-Per Vlasselaer le fonti disponibili non coincidono tra loro, e gia questo dice qualcosa; concordano invece su un massimo di carriera vicino alla posizione 398, raggiunto nel 2024. Qualunque riferimento si scelga, oggi e lontana da quel picco.
+Per Vlasselaer le fonti disponibili non coincidono tra loro, e già questo dice qualcosa; concordano invece su un massimo di carriera vicino alla posizione 398, raggiunto nel 2024. Qualunque riferimento si scelga, oggi e lontana da quel picco.
 
-C'e poi un elemento che spinge nella direzione opposta rispetto ai numeri del singolare: il rendimento di Rajecki in doppio, di area 134 a fine ottobre, con titoli di livello 125 conquistati in coppia nel 2025 e nel 2026. E un indizio affidabile di qualita nei fondamentali d'attacco. Dall'altra parte, le vittorie di Vlasselaer in eventi W75 valgono piu della sua posizione attuale.
+C'e poi un elemento che spinge nella direzione opposta rispetto ai numeri del singolare: il rendimento di Rajecki in doppio, di area 134 a fine ottobre, con titoli di livello 125 conquistati in coppia nel 2025 e nel 2026. E un indizio affidabile di qualità nei fondamentali d'attacco. Dall'altra parte, le vittorie di Vlasselaer in eventi W75 valgono più della sua posizione attuale.
 
 ### Ritmo partita e carico
 
-L'asimmetria del confronto non riguarda la freschezza ma il carico. Vlasselaer ha il riferimento piu immediato su un campo da gioco, ventiquattro ore e tre set risolti al tie-break, e quindi nessun dubbio su dove sia la misura del campo; porta pero nelle gambe una partita lunga giocata il giorno prima. Rajecki non disputa un match ufficiale dal 18 novembre: arriva con meno minuti recenti e con le gambe piu riposate.
+L'asimmetria del confronto non riguarda la freschezza ma il carico. Vlasselaer ha il riferimento più immediato su un campo da gioco, ventiquattro ore e tre set risolti al tie-break, e quindi nessun dubbio su dove sia la misura del campo; porta però nelle gambe una partita lunga giocata il giorno prima. Rajecki non disputa un match ufficiale dal 18 novembre: arriva con meno minuti recenti e con le gambe più riposate.
 
 Il **ritmo partita** di Rajecki resta dentro una stagione lunghissima, che a settembre l'ha portata a tre eventi consecutivi in Asia, tra Kyoto, Nanao e Jingshan, prima del rientro in Europa e della trasferta di meta novembre.
 

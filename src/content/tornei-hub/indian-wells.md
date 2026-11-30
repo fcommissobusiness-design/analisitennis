@@ -34,7 +34,7 @@ faq:
 
 ## La storia
 
-L'Indian Wells Masters nasce nel 1974 come American Airlines Tennis Games, un torneo maschile che si disputa a Tucson, in Arizona. Il torneo cambia sede diverse volte nei suoi primi venticinque anni – La Costa, Rancho Mirage, Palm Springs – prima di approdare nel 2000 all'Indian Wells Tennis Garden, un impianto nuovo costruito a pochi chilometri da Palm Springs, nel deserto della Coachella Valley. La svolta decisiva arriva a fine 2009, quando Larry Ellison, co-fondatore di Oracle e tifoso di tennis, acquista torneo e impianto, impegnandosi in una lunga serie di investimenti.
+L'Indian Wells Masters nasce nel 1974 come American Airlines Tennis Games, un torneo maschile che si disputa a Tucson, in Arizona. Il torneo cambia sede diverse volte nei suoi primi venticinque anni - La Costa, Rancho Mirage, Palm Springs - prima di approdare nel 2000 all'Indian Wells Tennis Garden, un impianto nuovo costruito a pochi chilometri da Palm Springs, nel deserto della Coachella Valley. La svolta decisiva arriva a fine 2009, quando Larry Ellison, co-fondatore di Oracle e tifoso di tennis, acquista torneo e impianto, impegnandosi in una lunga serie di investimenti.
 
 Da allora il torneo è stato ampliato, modernizzato, e trasformato in un appuntamento che i giocatori chiamano abitualmente "il quinto Slam". L'impianto include ora uno stadio principale da oltre sedicimila posti, un secondo campo da ottomila, decine di campi di allenamento e una delle migliori zone food del circuito, oltre a un sistema di ventilazione che consente di gestire le altissime escursioni termiche del deserto.
 

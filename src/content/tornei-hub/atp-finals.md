@@ -35,7 +35,7 @@ faq:
 
 ## La storia
 
-Il torneo di fine anno nasce nel 1970 come Masters Grand Prix: un'idea per riunire i migliori otto giocatori della stagione in una sorta di campionato del mondo tennistico. Il nome è cambiato più volte nel tempo – Masters Cup, Barclays ATP World Tour Finals, Nitto ATP Finals – ma la sostanza è rimasta la stessa: chi gioca lo ha fatto bene durante l'anno, e lo fa vedere nel tabellone finale.
+Il torneo di fine anno nasce nel 1970 come Masters Grand Prix: un'idea per riunire i migliori otto giocatori della stagione in una sorta di campionato del mondo tennistico. Il nome è cambiato più volte nel tempo - Masters Cup, Barclays ATP World Tour Finals, Nitto ATP Finals - ma la sostanza è rimasta la stessa: chi gioca lo ha fatto bene durante l'anno, e lo fa vedere nel tabellone finale.
 
 Nelle sue prime cinquant'anni il torneo ha girato il mondo. Nato a Tokyo, è passato per Parigi, Barcellona, Boston, Melbourne, Stoccolma, Houston, prima di stabilizzarsi a lungo al Madison Square Garden di New York, dal 1977 al 1989. Poi la lunga stagione europea: Francoforte dal 1990, Hannover dal 1996, l'intermezzo di Lisbona nel 2000 e di Sydney nel 2001, la Shanghai a oriente (2002 e poi 2005-2008), fino alle tre edizioni di Houston e alla casa londinese dal 2009 al 2020, l'O2 Arena. Dal 2021 l'appuntamento è a Torino, nella Inalpi Arena, con un contratto esteso fino al 2030: è il primo Masters italiano della storia.
 

@@ -46,7 +46,7 @@ Nilsson, invece, ha attraversato settimane più complicate: il suo bilancio rece
 
 C'è un'asimmetria interessante sul piano fisico. Zaar arriva da un periodo di attività intensa e compressa, con l'impegno in Coppa a ridosso del torneo e un viaggio da assorbire: più rodata, ma anche potenzialmente più affaticata nelle fasi di chiusura. Nilsson, al contrario, arriva da una pausa competitiva prolungata, quasi tre settimane senza match ufficiali.
 
-È una moneta a due facce. La sosta regala energie fresche, ma porta con sè il rischio della ruggine agonistica e di un ritmo-partita da ritrovare nei primi game. Chi gestirà meglio il proprio stato, l'una il serbatoio, l'altra l'accensione, avrà un vantaggio non banale nell'indirizzare il match.
+È una moneta a due facce. La sosta regala energie fresche, ma porta con sé il rischio della ruggine agonistica e di un ritmo-partita da ritrovare nei primi game. Chi gestirà meglio il proprio stato, l'una il serbatoio, l'altra l'accensione, avrà un vantaggio non banale nell'indirizzare il match.
 
 ### Come può girare
 

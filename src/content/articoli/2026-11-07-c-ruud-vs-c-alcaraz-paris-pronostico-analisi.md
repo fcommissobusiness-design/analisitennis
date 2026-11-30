@@ -48,7 +48,7 @@ Il **cemento indoor** di Parigi tende a premiare chi riesce a tenere alto il rit
 Dall'altra parte della rete c'è un tennista che sul veloce sa alternare profondità e accelerazioni improvvise, con una capacità di cambiare direzione allo scambio capace di mettere in difficoltà anche i ribattitori più ordinati. Il nodo tattico sarà proprio questo: se Ruud riuscirà a imporre i propri tempi dal centro del campo o se dovrà rincorrere, costretto a difendersi dagli affondi dell'avversario.
 
 ### La posta in palio
-Una semifinale in un torneo di questo livello porta con sè una pressione particolare: c'è in palio l'accesso all'ultimo atto di uno degli appuntamenti più prestigiosi della stagione indoor, in una fase dell'anno in cui ogni punto pesa anche in ottica di classifica e di preparazione agli impegni finali del calendario.
+Una semifinale in un torneo di questo livello porta con sé una pressione particolare: c'è in palio l'accesso all'ultimo atto di uno degli appuntamenti più prestigiosi della stagione indoor, in una fase dell'anno in cui ogni punto pesa anche in ottica di classifica e di preparazione agli impegni finali del calendario.
 
 Entrambi, inoltre, hanno speso energie nei turni precedenti, e la gestione della stanchezza potrebbe diventare un fattore nel caso in cui il match si allungasse sulla distanza. Il pubblico di Parigi, sempre caldo e competente, farà la sua parte nel rendere la cornice all'altezza dell'evento, in una serata che promette tennis di spessore.
 

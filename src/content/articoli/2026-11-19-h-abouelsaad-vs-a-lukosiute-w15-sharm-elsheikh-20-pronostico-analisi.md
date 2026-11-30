@@ -49,7 +49,7 @@ Il risultato è che il presunto vantaggio di energie non pende in modo netto da 
 
 ### Il primo confronto
 
-Tra le due non risultano precedenti: è a tutti gli effetti il loro primo incrocio. Non c'è quindi un'inerzia storica di scontri diretti da cui attingere, nè un copione tattico già sperimentato. A contare, in assenza di memoria comune, sono soprattutto il livello di base, la forma delle ultime settimane e la gestione delle condizioni del momento.
+Tra le due non risultano precedenti: è a tutti gli effetti il loro primo incrocio. Non c'è quindi un'inerzia storica di scontri diretti da cui attingere, né un copione tattico già sperimentato. A contare, in assenza di memoria comune, sono soprattutto il livello di base, la forma delle ultime settimane e la gestione delle condizioni del momento.
 
 ### Il peso del primo set
 

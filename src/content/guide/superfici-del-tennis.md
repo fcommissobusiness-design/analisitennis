@@ -25,7 +25,7 @@ Nel tennis la superficie non è un dettaglio: cambia la velocità della palla, l
 | Cemento | Media (variabile) | Medio-alto, regolare | Gioco completo, servizio | Australian Open, US Open |
 | Terra rossa | Lenta | Alto | Pazienza, top spin, resistenza | Roland Garros |
 | Erba | Veloce | Basso, irregolare | Servizio, anticipo, rete | Wimbledon |
-| Veloce indoor | Veloce | Regolare | Servizio, aggressività | — |
+| Veloce indoor | Veloce | Regolare | Servizio, aggressività |, |
 
 ## Cemento (hard)
 

@@ -38,7 +38,7 @@ Moeller, dal canto suo, è arrivato in semifinale con una regolarità quasi osti
 
 ### Scontri diretti
 
-Tra i due non risultano **precedenti diretti**: nè nell'archivio nè sulle fonti consultate emerge un confronto passato. È quindi una prima volta assoluta, senza ascendente psicologico da una parte o dall'altra e senza riferimenti tattici su cui appoggiarsi. In sfide di questo tipo, con due profili di valore simile e nessuna storia comune, tende a contare chi arriva con il ritmo partita più fresco e con la sensazione di avere il gioco nelle mani, ma è un vantaggio sottile, non una garanzia.
+Tra i due non risultano **precedenti diretti**: né nell'archivio né sulle fonti consultate emerge un confronto passato. È quindi una prima volta assoluta, senza ascendente psicologico da una parte o dall'altra e senza riferimenti tattici su cui appoggiarsi. In sfide di questo tipo, con due profili di valore simile e nessuna storia comune, tende a contare chi arriva con il ritmo partita più fresco e con la sensazione di avere il gioco nelle mani, ma è un vantaggio sottile, non una garanzia.
 
 ### La condizione fisica
 

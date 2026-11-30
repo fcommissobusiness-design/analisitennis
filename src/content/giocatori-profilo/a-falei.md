@@ -39,7 +39,7 @@ Questo non fa di lei una specialista di una sola superficie. Sul rosso ha comunq
 
 ## Trofei e momenti chiave
 
-Il palmarès di Falei è quello di una giocatrice ancora in piena costruzione: nessun titolo nel circuito maggiore, ma otto successi in singolare nel circuito ITF, maturati su tutta la scala delle categorie, dal W15 di Sharm El Sheikh nel 2022 fino al W75 dell'Open de l'Isère nel febbraio 2024, il più ricco della collezione. Sono proprio questi trofei la spina dorsale della sua crescita, perché le hanno permesso di accumulare punti, fiducia e soprattutto l'abitudine a vincere.
+Il palmarès di Falei è quello di una giocatrice ancora in piena costruzione: nessun titolo nel circuito maggiore, ma otto successi in singolare nel circuito ITF, maturati su tutta la scala delle categorie, dal W15 di Sharm El Sheikh nel 2022 fino al W75 dell'Open de l'Isére nel febbraio 2024, il più ricco della collezione. Sono proprio questi trofei la spina dorsale della sua crescita, perché le hanno permesso di accumulare punti, fiducia e soprattutto l'abitudine a vincere.
 
 Il 2024 è stato il suo anno di svolta: al titolo francese si è aggiunto il best ranking di maggio, e ad aprile si era spinta fino ai quarti di finale del WTA 125 di Oeiras, dove aveva battuto una testa di serie prima di cedere a Suzan Lamens. Le stagioni successive hanno confermato la tendenza, con altri tre titoli ITF in Cina e in Tunisia tra 2025 e 2026. Il quadro complessivo è quello di una ventiduenne che ha già dimostrato di saper vincere con regolarità ai piani intermedi e che ora affronta la fase più delicata di ogni carriera: trasformare la solidità acquisita nei tornei minori in continuità stabile ai livelli superiori.
 

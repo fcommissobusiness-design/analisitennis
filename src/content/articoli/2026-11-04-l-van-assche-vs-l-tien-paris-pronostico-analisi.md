@@ -1,5 +1,5 @@
 ---
-titolo: "Van Assche–Tien, il remake di Vienna dieci giorni dopo"
+titolo: "Van Assche-Tien, il remake di Vienna dieci giorni dopo"
 sottotitolo: "A Parigi i due si ritrovano al secondo turno a pochissimi giorni dall'ultimo incrocio sul veloce indoor di Vienna"
 data: "2026-11-04"
 autore: "Redazione AnalisiTennis"

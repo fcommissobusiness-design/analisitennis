@@ -18,7 +18,11 @@ tag:
   - "sedicesimi di finale"
 verdetto: "Oggi la può spuntare Brune: il bagaglio di partite e la maggiore continuità recente pesano più dei due soli match di Ferrer Perez. La stanchezza accumulata e la freschezza dell'esordiente, però, lasciano aperta la porta a un terzo set."
 descrizione: "W15 Alcala de Henares, sedicesimi di finale: A. Brune e C. Ferrer Perez si affrontano senza precedenti, tra esperienza accumulata e freschezza di chi inizia."
-pubblicato: true
+# Ritirato il 30/11/2026: il match è stato rinviato e il giorno dopo la
+# pipeline ha scritto un secondo articolo, identico al 97,8%. Restavano due URL
+# quasi uguali, entrambi indicizzabili. Vale la versione del 19/11, a cui
+# public/_redirects manda questo indirizzo con un 301.
+pubblicato: false
 probabilita_favorito: "Brune"
 probabilita_percent: 64
 generato_il: "2026-11-18T07:37+01:00"
@@ -42,6 +46,6 @@ Qui, però, la bilancia si muove in direzione opposta. Lo stesso calendario che 
 Un dettaglio utile emerge dai risultati di ottobre di Brune, quando a Chisinau ha portato a casa più di una partita andata al set decisivo, ad esempio contro A. L. Ebster e contro E. Iurina. È il segno di una giocatrice che non sempre chiude in scioltezza e che sa restare in piedi anche nelle partite sporche e combattute, trascinandole fino in fondo. Di contro, Ferrer Perez ha mostrato nella sua unica sconfitta, con Torner Sensano, quanto possa pesare il confronto con chi gestisce meglio i punti importanti: un'indicazione da maneggiare con prudenza, vista l'esiguità dei dati, non una condanna.
 
 ### Un match senza precedenti
-L'assenza di scontri diretti toglie a entrambe qualsiasi appiglio psicologico. Non ci sono torti da vendicare nè ascendenti da difendere: si parte davvero da zero. In queste situazioni contano molto l'avvio, la capacità di prendere le misure in fretta e la gestione dei primi game, quando ancora nessuna delle due ha un quadro chiaro dell'altra. Chi si adatta prima parte con un piccolo margine, e in un confronto così asimmetrico per vissuto il primo set può assumere un peso anche psicologico, indirizzando l'inerzia dell'intero incontro.
+L'assenza di scontri diretti toglie a entrambe qualsiasi appiglio psicologico. Non ci sono torti da vendicare né ascendenti da difendere: si parte davvero da zero. In queste situazioni contano molto l'avvio, la capacità di prendere le misure in fretta e la gestione dei primi game, quando ancora nessuna delle due ha un quadro chiaro dell'altra. Chi si adatta prima parte con un piccolo margine, e in un confronto così asimmetrico per vissuto il primo set può assumere un peso anche psicologico, indirizzando l'inerzia dell'intero incontro.
 
 Restano sedicesimi di finale dai significati diversi per le due protagoniste: per Brune un'occasione per capitalizzare continuità e partite nelle gambe contro un'avversaria ancora acerba a questo livello; per Ferrer Perez un banco di prova prezioso, da affrontare senza il peso delle aspettative e con la leggerezza di chi ha soprattutto da imparare. Gli ingredienti per un match più combattuto di quanto il semplice confronto dei curriculum suggerisca ci sono tutti: l'esperienza da una parte, la freschezza dall'altra, e un tabellone che a questo gradino del circuito riserva spesso sorprese.

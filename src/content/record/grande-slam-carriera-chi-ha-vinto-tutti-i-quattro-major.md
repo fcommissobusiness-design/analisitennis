@@ -61,7 +61,7 @@ faq:
 
 ## Che cosa significa Career Slam
 
-Il tennis riserva una ristretta vetrina di imprese che si raggiungono in carriera e che restano scolpite nei libri di storia. Il Career Grand Slam è una di queste: consiste nel vincere almeno una volta ciascuno dei quattro tornei del Grande Slam (Australian Open, Roland Garros, Wimbledon, US Open) nell'intero arco della propria vita professionale. Non serve riuscirci nello stesso anno – quella è l'impresa ancora più rara del Grande Slam puro – ma basta mettere in bacheca, prima del ritiro, un trofeo per ciascuno dei quattro Slam.
+Il tennis riserva una ristretta vetrina di imprese che si raggiungono in carriera e che restano scolpite nei libri di storia. Il Career Grand Slam è una di queste: consiste nel vincere almeno una volta ciascuno dei quattro tornei del Grande Slam (Australian Open, Roland Garros, Wimbledon, US Open) nell'intero arco della propria vita professionale. Non serve riuscirci nello stesso anno - quella è l'impresa ancora più rara del Grande Slam puro - ma basta mettere in bacheca, prima del ritiro, un trofeo per ciascuno dei quattro Slam.
 
 L'impresa è talmente rara che nei primi cinquant'anni dell'era Open, apertasi nel 1968, ci sono riusciti nel singolare maschile solo otto giocatori (compresi quelli che hanno iniziato la loro carriera prima del 1968), mentre dieci donne hanno completato l'impresa. Un dato che restituisce la misura della difficoltà di adattarsi a quattro superfici diverse in quattro contesti geografici e climatici diversi.
 

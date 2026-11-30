@@ -69,7 +69,7 @@ Il tennis femminile moderno ha portato al vertice assoluto Serena Williams. La g
 
 ## Il quartetto da più di diciassette Slam
 
-Al secondo posto c'è Steffi Graf, con ventidue titoli del Grande Slam. La tedesca ha avuto un vertice brevissimo ma di una densità senza eguali: nel 1988 vinse i quattro Slam nella stessa stagione e aggiunse l'oro olimpico di Seoul, in un'impresa – il Grande Slam dorato – mai più ripetuta. La sua carriera si chiuse nel 1999 con ventidue titoli e una delle statistiche di vittorie contro giocatrici del Top 10 più alta di sempre.
+Al secondo posto c'è Steffi Graf, con ventidue titoli del Grande Slam. La tedesca ha avuto un vertice brevissimo ma di una densità senza eguali: nel 1988 vinse i quattro Slam nella stessa stagione e aggiunse l'oro olimpico di Seoul, in un'impresa - il Grande Slam dorato - mai più ripetuta. La sua carriera si chiuse nel 1999 con ventidue titoli e una delle statistiche di vittorie contro giocatrici del Top 10 più alta di sempre.
 
 Al terzo posto, a pari merito, Chris Evert e Martina Navrátilová, entrambe con diciotto Slam. Le due americane (Navrátilová era nata in Cecoslovacchia ed è naturalizzata USA) sono state rivali per oltre un decennio e hanno giocato tra loro settanta volte, con uno score molto bilanciato. Evert era la regina della terra, con sette Roland Garros vinti in nove finali. Navrátilová è la recordwoman di Wimbledon con nove titoli, il primo nel 1978 e l'ultimo nel 1990. Il suo gioco di attacco al servizio e volée era di un'epoca che sarebbe diventata quasi residuale negli anni successivi.
 

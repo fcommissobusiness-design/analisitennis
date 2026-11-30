@@ -1,5 +1,5 @@
 ---
-titolo: "Moeller–Feldbausch, la rivincita di Troyes cambia superficie"
+titolo: "Moeller-Feldbausch, la rivincita di Troyes cambia superficie"
 sottotitolo: "A Monastir i due si ritrovano in finale quattro mesi dopo Troyes: stavolta però si gioca sul cemento tunisino, non più sulla terra battuta."
 data: "2026-11-15"
 autore: "Redazione AnalisiTennis"
