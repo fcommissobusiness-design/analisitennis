@@ -28,3 +28,16 @@ yarn-error.log*
 
 # generato dal prebuild (stamp-version), non committare
 public/version.txt
+
+# Artefatti di pipeline: file di lavoro che ogni run riscrive, nessuno fa da
+# memoria tra un giorno e l'altro (cover_vet.json viene letto da pronostici.sh
+# subito dopo essere stato scritto, nello stesso run). Fuori dal repo: sporcano
+# git status a ogni esecuzione e rischiano di finire in un commit per sbaglio.
+backend/cover_audit.json
+backend/cover_vet.json
+backend/news_scartate_*.json
+backend/out_*.json
+backend/profilo_*.json
+backend/scratchpad_*.json
+backend/skipped_factcheck_*.json
+backend/skipped_no_data_*.json
