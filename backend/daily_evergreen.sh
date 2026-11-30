@@ -204,14 +204,19 @@ fi
 
 # 2d. deploy incrementale
 cd "$REPO"
+# Solo il recap di oggi, non tutta src/content/articoli: con la cartella intera
+# questo blocco pubblicava anche i pronostici che la Fase B aveva bocciato e
+# lasciato su disco, per giunta sotto lo scope sanity "news", che guarda solo
+# src/content/news e quindi non li controlla nemmeno.
+RECAP_OGGI="src/content/articoli/${OGGI}-la-settimana-nel-tennis.md"
+PATHS_B2=("src/content/news" "src/data/player_entities.json" "src/data/risultati.json")
+[ -f "$REPO/$RECAP_OGGI" ] && PATHS_B2+=("$RECAP_OGGI")
+
 blocco_deploy \
     "BLOCCO 2" \
     "news" \
     "Evergreen $OGGI blocco 2 (news + entities + recap)" \
-    "src/content/news" \
-    "src/content/articoli" \
-    "src/data/player_entities.json" \
-    "src/data/risultati.json"
+    "${PATHS_B2[@]}"
 RC_B2=$?
 case $RC_B2 in
     0) STATO_BLOCCO_2="PUBBLICATO"; COMMIT_2=$(git -C "$REPO" rev-parse --short HEAD) ;;

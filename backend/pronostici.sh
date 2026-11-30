@@ -89,6 +89,9 @@ PUBBLICATI=()
 SKIPPATI_FACTCHECK=()
 SKIPPATI_NODATA=()
 SKIPPATI_ALTRO=()
+# Slug bocciati da un gate per-match. Il loro .md resta su disco, quindi vanno
+# tolti a mano dallo stage prima del commit batch, che fa "git add" di cartella.
+SCARTATI_SLUG=()
 
 # ============================================================
 # LOOP PER-MATCH: gate -> scrittura -> sanity -> deploy singolo
@@ -97,6 +100,13 @@ log_section "[LOOP] Pipeline per-match ($N_MATCH match)"
 
 cd "$BACKEND"
 mkdir -p analyses
+
+# Slate vuota: senza questo controllo "seq 0 -1" su macOS stampa "0" e "-1",
+# il loop gira due volte a vuoto e il report chiude con due scarti fantasma.
+if [ "$N_MATCH" -le 0 ]; then
+    log "Nessun match in slate per oggi: niente da pubblicare, esco."
+    exit 0
+fi
 
 # Itero ogni match (idx 0..N-1). Estrazione via python3 inline (no jq).
 for i in $(seq 0 $((N_MATCH - 1))); do
@@ -201,6 +211,7 @@ PY
     if [ "$RC_SANITY" = "2" ]; then
         log "  SANITY FAIL: articolo NON pushato (resta locale, batch finale potra' correggerlo)"
         SKIPPATI_ALTRO+=("$P1 vs $P2 [sanity FAIL]")
+        SCARTATI_SLUG+=("$SLUG")
         rm -f "$SINGLE"
         continue
     fi
@@ -234,6 +245,7 @@ PY
     if [ "$IMG_VERDICT" = "NO" ]; then
         log "  IMMAGINE NON PERTINENTE dopo auto-correzione: $P1 vs $P2 NON pushato (revisione manuale)"
         SKIPPATI_ALTRO+=("$P1 vs $P2 [cover non pertinente]")
+        SCARTATI_SLUG+=("$SLUG")
         rm -f "$SINGLE"
         continue
     fi
@@ -289,6 +301,18 @@ python3 vet_covers.py --date="${OGGI}" 2>&1 | tee -a "$LOG" || true
 # Se i gate batch hanno modificato qualcosa, UN commit di patch
 cd "$REPO"
 git add src/content/articoli public/covers 2>&1 | tee -a "$LOG" || true
+
+# Gli articoli bocciati da un gate per-match restano su disco: senza questo
+# passaggio il "git add" di cartella qui sopra li pubblicherebbe comunque, e il
+# gate servirebbe solo a rimandare la pubblicazione di qualche minuto.
+# E' successo davvero il 26/11: tre cover dichiarate NON pertinenti sono andate
+# live col commit 5679ca5 e sono poi state corrette a mano (126a5b3, e009c81).
+for s in ${SCARTATI_SLUG[@]+"${SCARTATI_SLUG[@]}"}; do
+    git reset -q -- "src/content/articoli/${s}.md" 2>/dev/null || true
+    git reset -q -- "public/covers/${s}".* 2>/dev/null || true
+    log "[BATCH] tenuto fuori dal commit (bocciato dai gate): $s"
+done
+
 if git diff --cached --quiet; then
     log "Nessuna correzione batch necessaria."
 else
