@@ -127,37 +127,57 @@ PY
 
     # 1. Generazione analisi (gate 3 pilastri + web factcheck)
     log "  [1] generate_analysis (gate + web factcheck)..."
-    python3 generate_analysis.py "$SINGLE" 2>&1 | tee -a "$LOG" || true
+    # L'output va nel log (streaming, per seguire il run) e in una copia usa-e-getta
+    # da cui ricaviamo il motivo di un eventuale skip: e' l'unica fonte sempre
+    # presente, vedi il blocco di classificazione piu' sotto.
+    GEN_OUT=$(mktemp -t analisi_gen)
+    python3 generate_analysis.py "$SINGLE" 2>&1 | tee -a "$LOG" > "$GEN_OUT" || true
 
     ANALYSIS_FILE="$BACKEND/analyses/analysis_${MID}.json"
     if [ ! -f "$ANALYSIS_FILE" ]; then
-        # L'analisi non esiste = match skippato (no-data o factcheck fail)
-        # Capiamo il motivo dai file di report generati da generate_analysis
-        # Capisco il motivo del skip leggendo i report via python
-        SKIP_REASON=$(python3 - "$BACKEND" "$OGGI" "$MID" <<'PY'
+        # L'analisi non esiste = match skippato (no-data o factcheck fail).
+        #
+        # Il motivo si legge PRIMA dall'output del generatore, che c'e' sempre.
+        # I file di report non bastano: generate_analysis.py li nomina dal file
+        # di INPUT, e qui l'input e' un file per singolo match, quindi escono
+        # come skipped_no_data_<ID_MATCH>.json mentre prima (fase unica, input
+        # selected_<data>.json) uscivano col nome della data. Cercare solo il
+        # nome con la data faceva finire OGNI skip in "motivo sconosciuto".
+        # In piu', quando il fact-check fallisce tutti i tentativi, il report
+        # non viene scritto affatto: resta solo il messaggio a video.
+        if grep -q "\[NO-DATA\]" "$GEN_OUT" 2>/dev/null; then
+            SKIP_REASON=NO_DATA
+        elif grep -qE "Impossibile generare articolo privo di problemi|Fact-check: FAIL" "$GEN_OUT" 2>/dev/null; then
+            SKIP_REASON=FACTCHECK
+        else
+            # Ripiego sui file di report, provando entrambi gli schemi di nome.
+            SKIP_REASON=$(python3 - "$BACKEND" "$OGGI" "$MID" <<'PY'
 import json, os, sys
 bk, oggi, mid = sys.argv[1:4]
 for kind, label in (('skipped_no_data', 'NO_DATA'), ('skipped_factcheck', 'FACTCHECK')):
-    p = os.path.join(bk, f'{kind}_{oggi}.json')
-    if not os.path.exists(p):
-        continue
-    try:
-        data = json.load(open(p))
-    except Exception:
-        continue
-    if any(str(x.get('event_key', '')) == mid for x in data):
-        print(label); sys.exit(0)
+    for suffisso in (mid, oggi):
+        p = os.path.join(bk, f'{kind}_{suffisso}.json')
+        if not os.path.exists(p):
+            continue
+        try:
+            data = json.load(open(p))
+        except Exception:
+            continue
+        if any(str(x.get('event_key', '')) == mid for x in data):
+            print(label); sys.exit(0)
 print('UNKNOWN')
 PY
 )
+        fi
         case "$SKIP_REASON" in
             NO_DATA)   log "  SKIP no-data: API Tennis senza dati su $P1 o $P2"; SKIPPATI_NODATA+=("$P1 vs $P2") ;;
             FACTCHECK) log "  SKIP factcheck: web-factcheck fallito";             SKIPPATI_FACTCHECK+=("$P1 vs $P2") ;;
             *)         log "  SKIP motivo sconosciuto";                           SKIPPATI_ALTRO+=("$P1 vs $P2") ;;
         esac
-        rm -f "$SINGLE"
+        rm -f "$SINGLE" "$GEN_OUT"
         continue
     fi
+    rm -f "$GEN_OUT"
 
     # 2. Scrittura articolo markdown + cover.
     #    Catturo lo stdout per leggere il path "Scritto: ..." emesso da write_article.

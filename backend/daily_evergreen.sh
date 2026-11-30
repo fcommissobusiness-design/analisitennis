@@ -210,7 +210,8 @@ blocco_deploy \
     "Evergreen $OGGI blocco 2 (news + entities + recap)" \
     "src/content/news" \
     "src/content/articoli" \
-    "src/data/player_entities.json"
+    "src/data/player_entities.json" \
+    "src/data/risultati.json"
 RC_B2=$?
 case $RC_B2 in
     0) STATO_BLOCCO_2="PUBBLICATO"; COMMIT_2=$(git -C "$REPO" rev-parse --short HEAD) ;;

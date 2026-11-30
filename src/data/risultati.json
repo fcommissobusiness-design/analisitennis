@@ -1,6 +1,36 @@
 {
-  "aggiornato": "2026-11-23",
+  "aggiornato": "2026-11-30",
   "risultati": [
+    {
+      "settimana": "2026-11-30",
+      "torneo": "Davis Cup - World Group Teams",
+      "torneo_display": "Davis Cup - World Group Teams",
+      "slug_torneo": "",
+      "categoria": "ATP",
+      "superficie": "",
+      "anno": 2026,
+      "vincitore": "Italia",
+      "vincitore_slug": "",
+      "finalista": "Spagna",
+      "finalista_slug": "",
+      "punteggio": "2-1",
+      "fonte": "https://www.daviscup.com/en/news/italy-v-spain-finals-recap"
+    },
+    {
+      "settimana": "2026-11-30",
+      "torneo": "Buenos Aires",
+      "torneo_display": "Buenos Aires",
+      "slug_torneo": "",
+      "categoria": "WTA",
+      "superficie": "",
+      "anno": 2026,
+      "vincitore": "Veronika Erjavec",
+      "vincitore_slug": "",
+      "finalista": "Guiomar Maristany",
+      "finalista_slug": "",
+      "punteggio": "6-4 6-4",
+      "fonte": "https://www.lanacion.com.ar/deportes/tenis/veronika-erjavec-se-quedo-con-el-wta-125-argentina-open-y-encontro-en-buenos-aires-la-confianza-que-nid29112026/"
+    },
     {
       "settimana": "2026-11-23",
       "torneo": "Nitto ATP Finals",
