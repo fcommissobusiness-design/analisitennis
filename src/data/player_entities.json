@@ -137,6 +137,13 @@
 "wikidata": "Q131278872",
 "wikipedia": "https://en.wikipedia.org/wiki/Aidan_Mayo"
 },
+"a-mazzola": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q114269598"
+],
+"wikidata": "Q114269598",
+"wikipedia": null
+},
 "a-mintegi-del-olmo": {
 "sameAs": [
 "https://www.wikidata.org/wiki/Q89288719",
@@ -207,6 +214,13 @@
 ],
 "wikidata": "Q84599634",
 "wikipedia": "https://it.wikipedia.org/wiki/Antonia_Ru%C5%BEi%C4%87"
+},
+"a-safta": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q120751040"
+],
+"wikidata": "Q120751040",
+"wikipedia": null
 },
 "a-santillan": {
 "image": "File:2017 US Open Tennis - Qualifying Rounds - Akira Santillan (AUS) def. Uladzimir Ignatik (BLR) (36213145704).jpg",
@@ -1087,6 +1101,13 @@
 "wikidata": "Q60416655",
 "wikipedia": "https://it.wikipedia.org/wiki/Elmer_M%C3%B8ller"
 },
+"e-perelygina": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q136688697"
+],
+"wikidata": "Q136688697",
+"wikipedia": null
+},
 "e-pridankina": {
 "image": "File:Elena Pridankina (2026 US Open) 01 (cropped).jpg",
 "sameAs": [
@@ -1507,6 +1528,13 @@
 "wikidata": "Q120668370",
 "wikipedia": "https://en.wikipedia.org/wiki/Henry_Searle_%28tennis%29"
 },
+"h-shaikh": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q134374280"
+],
+"wikidata": "Q134374280",
+"wikipedia": null
+},
 "h-shi": {
 "sameAs": [
 "https://www.wikidata.org/wiki/Q126089370",
@@ -1740,6 +1768,15 @@
 ],
 "wikidata": "Q117072118",
 "wikipedia": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Lucas_Reis_da_Silva"
+},
+"j-riera": {
+"image": "File:Road 2 Australia - Riera V Ortenzi Final - BugWarp 259 (cropped).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q108126658",
+"https://it.wikipedia.org/wiki/Julia_Riera"
+],
+"wikidata": "Q108126658",
+"wikipedia": "https://it.wikipedia.org/wiki/Julia_Riera"
 },
 "j-struplova": {
 "image": "File:Julie Štruplová (2026 US Open) 09 (cropped).jpg",
@@ -2666,6 +2703,15 @@
 ],
 "wikidata": "Q17478053",
 "wikipedia": "https://it.wikipedia.org/wiki/Marcos_Giron"
+},
+"maria-timofeeva": {
+"image": "File:Maria Timofeeva (2023 US Open) 01 (cropped).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q106367605",
+"https://it.wikipedia.org/wiki/Marija_Timofeeva"
+],
+"wikidata": "Q106367605",
+"wikipedia": "https://it.wikipedia.org/wiki/Marija_Timofeeva"
 },
 "mariano-navone": {
 "image": "File:Road 2 Australia - Navone V Burruchaga Final - BugWarp 206 (cropped).jpg",
