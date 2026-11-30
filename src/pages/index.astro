@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import FormEmail from '../components/FormEmail.astro';
 import { getCollection } from 'astro:content';
 import { playerSlug, displayPlayerName, tournamentDisplay } from '../lib/hubs.js';
+import { isAnalisiMatch } from '../lib/articoli.js';
 
 const tutti = await getCollection('articoli', ({ data }) => data.pubblicato !== false);
 // Tutti gli articoli (piu' recenti in alto). Lato pagina ne mostriamo un
@@ -12,7 +13,7 @@ const tutti = await getCollection('articoli', ({ data }) => data.pubblicato !== 
 // analisi dei match. L'editoriale e' una notizia tra le altre, non un
 // contenuto in evidenza in home.
 const articoli = tutti
-  .filter(a => a.data.giocatore1 !== 'Redazione')
+  .filter(a => isAnalisiMatch(a.data))
   .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
 const BATCH = 12;
 

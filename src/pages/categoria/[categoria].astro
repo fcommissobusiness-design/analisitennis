@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import FormEmail from '../../components/FormEmail.astro';
 import { getCollection } from 'astro:content';
 import { tournamentDisplay } from '../../lib/hubs.js';
+import { isAnalisiMatch } from '../../lib/articoli.js';
 
 export async function getStaticPaths() {
   const categorie = ['atp', 'wta', 'slam', 'challenger', 'masters', 'itf'];
@@ -11,8 +12,10 @@ export async function getStaticPaths() {
 
 const { categoria } = Astro.params;
 const normalizzata = categoria.toUpperCase();
+// La categoria di un editoriale e' un segnaposto: senza questo filtro
+// "La settimana nel tennis" finiva tra le analisi ATP (vedi src/lib/articoli.js).
 const tutti = await getCollection('articoli', ({ data }) =>
-  data.pubblicato !== false && data.categoria.toLowerCase() === categoria.toLowerCase()
+  data.pubblicato !== false && isAnalisiMatch(data) && data.categoria.toLowerCase() === categoria.toLowerCase()
 );
 const articoli = tutti.sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
 

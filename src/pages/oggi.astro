@@ -4,8 +4,11 @@ import FormEmail from '../components/FormEmail.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
 import { tournamentDisplay } from '../lib/hubs.js';
+import { isAnalisiMatch } from '../lib/articoli.js';
 
-const tutti = await getCollection('articoli', ({ data }) => data.pubblicato !== false);
+// Solo match: gli editoriali della Redazione non sono partite e non vanno
+// contati ne' mostrati qui (vedi src/lib/articoli.js).
+const tutti = await getCollection('articoli', ({ data }) => data.pubblicato !== false && isAnalisiMatch(data));
 // Trova la data piu' recente in archivio e mostra quei match (al build time)
 const latestDate = tutti
   .map(a => new Date(a.data.data).toISOString().split('T')[0])
