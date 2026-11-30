@@ -59,7 +59,14 @@ def _initial(name: str) -> str:
 _cache: dict[str, dict] = {}
 
 
-def _load(circ: str) -> dict:
+def _load(circ: str):
+    """LUT cognome -> rank, oppure None se la classifica non e' leggibile.
+
+    La distinzione conta: con una LUT vuota ogni giocatore risultava fuori
+    classifica, quindi OGNI match non marquee finiva in noindex, cioe' l'esatto
+    contrario di quello che promette should_noindex ("nel dubbio indicizza").
+    Bastava un file standings mancante, troncato o con lo schema cambiato.
+    """
     if circ in _cache:
         return _cache[circ]
     lut: dict[str, list] = {}
@@ -70,16 +77,25 @@ def _load(circ: str) -> dict:
             if not sn:
                 continue
             lut.setdefault(sn, []).append((_initial(r['player']), int(r['place'])))
-    except Exception:
-        pass
+    except Exception as e:
+        print(f'[noindex] classifica {circ} illeggibile ({e}): rank non valutabile')
+        _cache[circ] = None
+        return None
+    if not lut:
+        print(f'[noindex] classifica {circ} vuota: rank non valutabile')
+        _cache[circ] = None
+        return None
     _cache[circ] = lut
     return lut
 
 
-def player_rank(name: str, circ: str) -> int:
-    """Rank del giocatore (1..300) o 999 se fuori top 300 / non trovato.
+def player_rank(name: str, circ: str):
+    """Rank del giocatore (1..300), 999 se fuori top 300 o non trovato,
+    None se la classifica non e' disponibile (caso diverso da "non trovato").
     Match per cognome; a parita' di cognome preferisce l'iniziale giusta."""
     lut = _load(circ)
+    if lut is None:
+        return None
     cand = lut.get(_surname(name))
     if not cand:
         return 999
@@ -102,6 +118,10 @@ def should_noindex(match) -> tuple[bool, str]:
     circ = _circuit(match)
     r1 = player_rank(match.get('event_first_player', ''), circ)
     r2 = player_rank(match.get('event_second_player', ''), circ)
+    if r1 is None or r2 is None:
+        # Classifica non caricata: non sappiamo chi sono. Come dice il
+        # docstring, nel dubbio si indicizza, non il contrario.
+        return False, 'classifica non disponibile, indicizzo'
     best = min(r1, r2)
     keep = KEEP_WTA if circ == 'wta' else KEEP_ATP
     if best <= keep:

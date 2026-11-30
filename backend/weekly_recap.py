@@ -388,6 +388,16 @@ def scrivi(giorno: date, gruppi, verificati, inizio, fine):
     print('[recap] revisione factuale + copy...', flush=True)
     art = rivedi(art, data_block)
 
+    # Stessa normalizzazione tipografica degli articoli-match: accenti veri al
+    # posto di apostrofi e parole nude, trattini lunghi in virgole. Mancava, ed
+    # e' il motivo per cui i recap uscivano con "piu'", "piu", "lunedi" e
+    # "solidita" dentro titolo, verdetto, descrizione e corpo.
+    from write_article import normalizza_tipografia as _tipo
+    for _campo in ('titolo', 'sottotitolo', 'descrizione', 'corpo_markdown', 'chiusura'):
+        if art.get(_campo):
+            art[_campo] = _tipo(art[_campo])
+    art['tag'] = [_tipo(t) for t in art.get('tag', [])]
+
     slug = f'{giorno.isoformat()}-la-settimana-nel-tennis'
     fm = {
         'titolo': art['titolo'],
@@ -402,6 +412,10 @@ def scrivi(giorno: date, gruppi, verificati, inizio, fine):
         'tag': art.get('tag', []),
         'verdetto': art.get('chiusura', 'La settimana di tennis raccontata dalla Redazione.'),
         'descrizione': art['descrizione'],
+        # Il recap non lo scriveva mai: senza questo campo l'editoriale e'
+        # l'unico contenuto del sito privo di orario di generazione.
+        # Esce al mattino, poco prima delle analisi dei match (07:20 in su).
+        'generato_il': f'{giorno.isoformat()}T07:10+01:00',
         'pubblicato': True,
     }
     lines = ['---']

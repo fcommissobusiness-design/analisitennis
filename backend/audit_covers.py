@@ -257,7 +257,7 @@ def _audit_duplicates(articoli: list[Path]) -> dict[str, str]:
     diverso.
     """
     # Scan completo per hash
-    all_articoli = sorted(ARTICOLI.glob('2026-*.md'))
+    all_articoli = sorted(ARTICOLI.glob('[0-9][0-9][0-9][0-9]-*.md'))
     hash_to_arts = defaultdict(list)
     for art in all_articoli:
         fm, _ = parse_frontmatter(art)

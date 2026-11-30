@@ -47,7 +47,7 @@ def main():
     cut = today - datetime.timedelta(days=AGE_DAYS)
 
     tot = q_noindex = age_noindex = indexed = 0
-    for f in sorted(ART.glob('2026-*.md')):
+    for f in sorted(ART.glob('[0-9][0-9][0-9][0-9]-*.md')):
         if 'benvenuti' in f.name:
             continue
         date, noidx, unpub = _parse(f)

@@ -58,7 +58,7 @@ def set_noindex(txt, want):
 
 def main():
     apply = '--apply' in sys.argv
-    files = [f for f in sorted(ART.glob('2026-*.md')) if 'benvenuti' not in f.name]
+    files = [f for f in sorted(ART.glob('[0-9][0-9][0-9][0-9]-*.md')) if 'benvenuti' not in f.name]
     ni, changed, esempi = 0, 0, []
     for f in files:
         txt = f.read_text()

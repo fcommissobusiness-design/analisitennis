@@ -72,7 +72,7 @@ def process(path: Path) -> bool:
 
 def main():
     changed = 0
-    for art in sorted(ARTICOLI.glob('2026-*.md')):
+    for art in sorted(ARTICOLI.glob('[0-9][0-9][0-9][0-9]-*.md')):
         try:
             if process(art):
                 changed += 1

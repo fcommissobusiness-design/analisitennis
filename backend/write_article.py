@@ -64,10 +64,27 @@ _PROTECT_APOS = {"po'", "mo'", "be'", "to'"}
 _VOW_GRAVE = {'a': 'à', 'o': 'ò', 'i': 'ì', 'u': 'ù'}
 
 
+def _va_accentata(tok_low):
+    """True solo per parole italiane che l'accento ce l'hanno davvero.
+    Riceve il token CON l'apostrofo finale (es. "qualita'").
+
+    Serve perche' la regola "vocale + apostrofo" da sola e' troppo larga e
+    colpisce testo legittimo: il possessivo inglese ("Georgia's Rome Tennis
+    Open" diventava "Georgiàs") e la virgoletta di chiusura ("punti da
+    difendere'?" diventava "difenderè?"). Fuori da questa lista non si tocca.
+    """
+    base = tok_low[:-1] if tok_low.endswith("'") else tok_low
+    if base in _ACUTE_E or base in _SENZA_ACCENTO or base == 'e':
+        return True
+    # nomi astratti in -ita'/-eta' (qualita', eta', solidita') e futuri in
+    # -ra'/-ro' (sara', faro'): famiglie chiuse, non ambigue.
+    return len(base) > 3 and bool(re.search(r'(ita|eta|ra|ro)$', base))
+
+
 def _accenta_parola(tok):
     """'piu' -> 'più', 'perche' -> 'perché', protegge 'po''."""
     low = tok.lower()
-    if low in _PROTECT_APOS:
+    if low in _PROTECT_APOS or not _va_accentata(low):
         return tok
     lastv = tok[-2].lower()
     stem = tok[:-2]
@@ -82,15 +99,64 @@ def _accenta_parola(tok):
     return rep
 
 
+# Parole che la generazione ogni tanto scrive senza alcun accento (non con
+# l'apostrofo: proprio nude). Solo forme NON ambigue: fuori "meta", "si" e
+# "ne", che hanno un omografo senza accento, e fuori i nomi propri come
+# "Sara", "Dara", "Fara", trattati a parte o lasciati stare.
+_SENZA_ACCENTO = {
+    'puo': 'può', 'piu': 'più', 'perche': 'perché', 'poiche': 'poiché',
+    'benche': 'benché', 'finche': 'finché', 'gia': 'già', 'cosi': 'così',
+    'pero': 'però', 'citta': 'città', 'qualita': 'qualità',
+    'solidita': 'solidità', 'continuita': 'continuità',
+    'inattivita': 'inattività', 'regolarita': 'regolarità',
+    'intensita': 'intensità', 'velocita': 'velocità', 'liberta': 'libertà',
+    'difficolta': 'difficoltà', 'possibilita': 'possibilità',
+    'realta': 'realtà',
+    'lunedi': 'lunedì', 'martedi': 'martedì', 'mercoledi': 'mercoledì',
+    'giovedi': 'giovedì', 'venerdi': 'venerdì',
+    'riuscira': 'riuscirà', 'trovera': 'troverà', 'avra': 'avrà',
+    'potra': 'potrà', 'dovra': 'dovrà', 'restera': 'resterà', 'verra': 'verrà',
+}
+_RE_SENZA_ACCENTO = re.compile(r'\b(' + '|'.join(_SENZA_ACCENTO) + r')\b',
+                               re.IGNORECASE)
+
+
 def normalizza_tipografia(text):
     """Converte troncature con apostrofo ASCII in accenti veri e i trattini
     lunghi in virgole. Non tocca le elisioni (l', d', un', dell': finiscono in
     consonante) ne' le troncature legittime (po', mo')."""
     if not text:
         return text
-    # parola che finisce in vocale + apostrofo ASCII
-    text = re.sub(r"[A-Za-zàèéìòùÀÈÉÌÒÙ]*[aeiouAEIOU]'",
+    # parola che finisce in vocale + apostrofo ASCII. Il lookahead esclude il
+    # possessivo e le contrazioni inglesi ("Georgia's", "it's"): li' l'apostrofo
+    # e' seguito da una lettera e non va toccato.
+    text = re.sub(r"[A-Za-zàèéìòùÀÈÉÌÒÙ]*[aeiouAEIOU]'(?![a-zA-Z])",
                   lambda m: _accenta_parola(m.group(0)), text)
+
+    # parola nuda senza accento: l'apostrofo non c'e' proprio, quindi la regola
+    # qui sopra non la vede. Capitava su interi articoli (es. 26/11 Kuzmova,
+    # 24/11 Vlasselaer), accento perso in blocco anche in verdetto e
+    # descrizione, cioe' dentro H1, meta e JSON-LD.
+    def _parola(m):
+        trovata = m.group(0)
+        giusta = _SENZA_ACCENTO[trovata.lower()]
+        return giusta[0].upper() + giusta[1:] if trovata[0].isupper() else giusta
+    text = _RE_SENZA_ACCENTO.sub(_parola, text)
+
+    # "sara" e' anche un nome proprio (Sara Sorribes Tormo): accento solo se
+    # NON e' seguito da una parola con l'iniziale maiuscola, cioe' quando non
+    # puo' essere un nome seguito dal cognome.
+    text = re.sub(r'\b([Ss])ara\b(\s+(?![A-Z]))',
+                  lambda m: ('S' if m.group(1).isupper() else 's') + 'arà' + m.group(2),
+                  text)
+
+    # refusi di accento ricorrenti
+    text = text.replace('nè', 'né').replace('sè', 'sé')
+
+    # firma in coda: la generazione ogni tanto chiude il pezzo con il nome
+    # della redazione, che sta gia' nel frontmatter (autore). Nel corpo e' un
+    # refuso visibile al lettore (visto il 29 e il 30/11).
+    text = re.sub(r"[,\s]*Redazione\s+AnalisiTennis\.?\s*$", "", text)
     # trattino medio (en dash U+2013) -> trattino corto (punteggi, nomi, intervalli)
     text = text.replace('–', '-')
     # trattino lungo (em dash U+2014) -> virgola, preservando la spaziatura
@@ -165,6 +231,16 @@ def superficie(torneo_name, tipo, anno=None):
 
 
 def write(match, analysis, out_dir):
+    # "analysis" arriva da un modello: i campi obbligatori vanno controllati
+    # prima di usarli. Senza questo, un campo omesso (succede dopo la
+    # correzione web, che puo' restituire un JSON incompleto) solleva KeyError,
+    # il chiamante lo ingoia con "|| true" e il match finisce classificato
+    # "md not found", cioe' con un motivo di scarto che non dice niente.
+    _obbligatori = ('titolo', 'sottotitolo', 'descrizione', 'corpo_markdown', 'verdetto')
+    _mancanti = [k for k in _obbligatori if not analysis.get(k)]
+    if _mancanti:
+        raise ValueError(f'analisi incompleta, campi mancanti o vuoti: {_mancanti}')
+
     titolo = normalizza_tipografia(analysis['titolo'])
     sottotitolo = normalizza_tipografia(analysis['sottotitolo'])
     descrizione = normalizza_tipografia(analysis['descrizione'])
@@ -352,7 +428,11 @@ def write(match, analysis, out_dir):
         if isinstance(v, list):
             frontmatter_lines.append(f"{k}:")
             for item in v:
-                frontmatter_lines.append(f'  - "{item}"')
+                # Stesso escape degli scalari qui sotto: un tag con una
+                # virgoletta doppia produce YAML non valido e fa fallire
+                # l'intero astro build, cioe' blocca la pubblicazione di tutto
+                # il sito, non solo di questo articolo.
+                frontmatter_lines.append(f'  - "{str(item).replace(chr(34), chr(39))}"')
         elif isinstance(v, bool):
             frontmatter_lines.append(f"{k}: {str(v).lower()}")
         elif isinstance(v, int) and not isinstance(v, bool):

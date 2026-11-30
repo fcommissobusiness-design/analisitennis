@@ -79,7 +79,7 @@ def main():
 
     # Coppie uniche dagli articoli (nome completo + chiave).
     coppie = {}
-    for art in sorted(ARTICOLI.glob('2026-*.md')):
+    for art in sorted(ARTICOLI.glob('[0-9][0-9][0-9][0-9]-*.md')):
         fm, _ = parse_frontmatter(art)
         if not fm:
             continue
@@ -123,6 +123,16 @@ def main():
             'bilancio': {'p1': win1, 'p2': win2},
             'precedenti': prec,
         }
+
+    # Non sovrascrivere con niente: se l'API delle classifiche cade, la mappa
+    # delle chiavi resta vuota, nessuna coppia viene risolta e "data" esce {}.
+    # Scriverlo cancellerebbe tutti gli scontri diretti del sito, e il sanity
+    # check lo segnala solo come WARN, quindi finirebbe in produzione.
+    # Stessa cautela che fetch_standings.py applica gia' alle classifiche.
+    if not data:
+        print(f'[h2h] 0 coppie risolte, salto (non sovrascrivo {OUT.name})',
+              file=sys.stderr)
+        return
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2))

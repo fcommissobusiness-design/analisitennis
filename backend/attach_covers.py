@@ -482,7 +482,7 @@ def all_used_cover_files(skip_slug: str = '') -> set:
     Legge il campo cover_file se presente, altrimenti il primo segmento del
     vecchio cover_credit (filename)."""
     used = set()
-    for art in ARTICOLI.glob('2026-*.md'):
+    for art in ARTICOLI.glob('[0-9][0-9][0-9][0-9]-*.md'):
         if skip_slug and art.stem == skip_slug:
             continue
         try:
@@ -510,7 +510,7 @@ def cover_file_counts(skip_slug: str = '') -> dict:
     Con i conteggi si spalma il carico invece di ripescare sempre la stessa."""
     from collections import Counter
     c: Counter = Counter()
-    for art in ARTICOLI.glob('2026-*.md'):
+    for art in ARTICOLI.glob('[0-9][0-9][0-9][0-9]-*.md'):
         if skip_slug and art.stem == skip_slug:
             continue
         try:
@@ -539,7 +539,7 @@ def used_covers_for_player(last_name: str, skip_slug: str = '') -> set:
     if len(last) < 3:
         return set()
     used = set()
-    for art in ARTICOLI.glob('2026-*.md'):
+    for art in ARTICOLI.glob('[0-9][0-9][0-9][0-9]-*.md'):
         if skip_slug and art.stem == skip_slug:
             continue
         try:

@@ -92,7 +92,7 @@ def _set_cover_fields(path: Path, credit: str, cover_file: str):
 
 
 def main():
-    arts = sorted(ARTICOLI.glob('2026-*.md'), reverse=True)  # piu' recenti prima
+    arts = sorted(ARTICOLI.glob('[0-9][0-9][0-9][0-9]-*.md'), reverse=True)  # piu' recenti prima
     used = set()          # File titles gia' assegnati (dedup globale)
     cambiati = 0
     tenuti = 0

@@ -956,6 +956,12 @@ def genera(match, max_tentativi=2):
             print(f'  Dossier analitico non eseguito ({str(e)[:160]}): procedo coi soli dati API', flush=True)
 
     last_err = None
+    # Gli errori del tentativo precedente vanno rimessi nel prompt, altrimenti
+    # il secondo giro e' identico al primo e ripete lo stesso sbaglio: il
+    # 30/11 Lazarov-Misolic e' stato bocciato due volte su due sullo stesso
+    # rilievo ("il piu' giovane dei due", eta' non verificata) e il pezzo e'
+    # andato perso. generate_profiles.py fa gia' cosi'.
+    feedback = ''
     for tentativo in range(1, max_tentativi + 1):
         print(f'  Tentativo generazione {tentativo}/{max_tentativi}...', flush=True)
         prompt = PROMPT_PIPELINE.format(
@@ -963,7 +969,7 @@ def genera(match, max_tentativi=2):
             today_short=today_short,
             match_block=match_block,
             data_block=data_block,
-        )
+        ) + feedback
         article = _claude_call(prompt)
 
         print(f'  Fact-check (3 pilastri: completezza/anti-allucinazione/anti-bias)...', flush=True)
@@ -993,6 +999,13 @@ def genera(match, max_tentativi=2):
         print(f'  Fact-check: FAIL con {len(errors)} problemi:', flush=True)
         for e in errors[:5]:
             print(f'    - {e}', flush=True)
+
+        feedback = (
+            '\n\nIMPORTANTE. La stesura precedente e\' stata RESPINTA dal '
+            'controllo fattuale per questi motivi. Riscrivi evitandoli, senza '
+            'reintrodurli in altra forma:\n'
+            + json.dumps(errors, ensure_ascii=False, indent=2)
+        )
 
     raise RuntimeError(f'Impossibile generare articolo privo di problemi dopo {max_tentativi} tentativi. Ultimi errori: {last_err}')
 

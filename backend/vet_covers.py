@@ -367,7 +367,7 @@ def main():
             date = a.split('=', 1)[1]
         elif a.startswith('--only='):
             only = a.split('=', 1)[1].lower()
-    pattern = f'{date}-*.md' if date else '2026-*.md'
+    pattern = f'{date}-*.md' if date else '[0-9][0-9][0-9][0-9]-*.md'
     articoli = [a for a in sorted(ARTICOLI.glob(pattern)) if 'benvenuti' not in a.name]
     if only:
         articoli = [a for a in articoli if only in a.stem.lower()]
