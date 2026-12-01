@@ -482,6 +482,15 @@
 "wikidata": "Q39074494",
 "wikipedia": "https://it.wikipedia.org/wiki/Ann_Li"
 },
+"anna-blinkova": {
+"image": "File:Transylvania Open 2022 WTA 250 (52503045148) (cropped2).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q20676027",
+"https://it.wikipedia.org/wiki/Anna_Blinkova"
+],
+"wikidata": "Q20676027",
+"wikipedia": "https://it.wikipedia.org/wiki/Anna_Blinkova"
+},
 "anna-kalinskaya": {
 "image": "File:Anna Kalinskaya (2025 DC Open) 01 (cropped).jpg",
 "sameAs": [
@@ -676,6 +685,13 @@
 "wikidata": "Q127421027",
 "wikipedia": "https://en.wikipedia.org/wiki/Cezar_Cre%C8%9Bu"
 },
+"c-diaz-adrover": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q134005837"
+],
+"wikidata": "Q134005837",
+"wikipedia": null
+},
 "c-ferrer-perez": {
 "sameAs": [
 "https://www.wikidata.org/wiki/Q139496453"
@@ -699,6 +715,15 @@
 ],
 "wikidata": "Q131524026",
 "wikipedia": "https://en.wikipedia.org/wiki/Cruz_Hewitt"
+},
+"c-ilkel": {
+"image": "File:Ilkel WMQ22 (10) (52190138502).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q19560809",
+"https://it.wikipedia.org/wiki/Cem_%C4%B0lkel"
+],
+"wikidata": "Q19560809",
+"wikipedia": "https://it.wikipedia.org/wiki/Cem_%C4%B0lkel"
 },
 "c-liu": {
 "image": "File:Claire Liu (2026 US Open) 01 (cropped).jpg",
@@ -877,6 +902,15 @@
 ],
 "wikidata": "Q56702741",
 "wikipedia": "https://it.wikipedia.org/wiki/Cristina_Buc%C8%99a"
+},
+"d-astakhova": {
+"image": "File:Астахова Дарья Игоревна.jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q60320578",
+"https://it.wikipedia.org/wiki/Dar%27ja_Astachova"
+],
+"wikidata": "Q60320578",
+"wikipedia": "https://it.wikipedia.org/wiki/Dar%27ja_Astachova"
 },
 "d-cherubini": {
 "sameAs": [
@@ -1415,6 +1449,14 @@
 ],
 "wikidata": "Q121300724",
 "wikipedia": "https://en.wikipedia.org/wiki/Gina_Feistel"
+},
+"g-kravchenko": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q141333716",
+"https://en.wikipedia.org/wiki/Georgii_Kravchenko"
+],
+"wikidata": "Q141333716",
+"wikipedia": "https://en.wikipedia.org/wiki/Georgii_Kravchenko"
 },
 "g-maristany": {
 "image": "File:Maristany Zuleta de Reales BIA21 (21) (51379103429).jpg",
