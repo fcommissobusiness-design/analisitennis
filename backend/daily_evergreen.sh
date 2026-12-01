@@ -27,7 +27,11 @@ set -uo pipefail
 
 cd "$(dirname "$0")"
 
-OGGI=$(date +%F)
+# Data dell'edizione. ANALISITENNIS_OGGI=YYYY-MM-DD la forza: serve quando si
+# prepara la Fase A del giorno dopo (palinsesto, recap, profili, sentinella e
+# commit parlano tutti di quella giornata). Stessa convenzione gia' usata da
+# pronostici.sh. Senza env: data di sistema, comportamento invariato.
+OGGI=${ANALISITENNIS_OGGI:-$(date +%F)}
 BACKEND="$HOME/analisitennis/backend"
 REPO="$HOME/analisitennis"
 LOG_DIR="$BACKEND/logs"
