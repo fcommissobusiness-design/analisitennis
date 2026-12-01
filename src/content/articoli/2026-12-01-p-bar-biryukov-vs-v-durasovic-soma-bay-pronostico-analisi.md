@@ -25,8 +25,8 @@ probabilita_favorito: "Bar Biryukov"
 probabilita_percent: 63
 generato_il: "2026-12-01T07:16+01:00"
 cover_image: "/covers/2026-12-01-p-bar-biryukov-vs-v-durasovic-soma-bay-pronostico-analisi.jpg"
-cover_credit: "Heru Irawan / CC0 1.0 / WordPress Photos"
-cover_file: "File:Tenis Balls at the court."
+cover_credit: "Miscellaneous contributor / CC0 / Wikimedia Commons"
+cover_file: "File:Closeup of a tennis ball (2).jpg"
 ---
 
 Le dieci del mattino del 1 dicembre mettono P. Bar Biryukov e V. Durasovic in apertura di programma a Soma Bay, e il loro ingresso in tabellone arriva con due curricoli recenti costruiti in posti diversi e con materiali diversi. Si sono incontrati una sola volta, venti mesi fa, e da allora le rispettive traiettorie si sono invertite: chi all'epoca era il più accreditato dei due oggi è quello che rincorre, e viceversa. È il motivo per cui la distanza di classifica, che l'elenco degli iscritti indica in oltre 220 posizioni, va maneggiata con prudenza: quell'elenco è una fotografia scattata settimane prima e racconta l'ordine di merito all'iscrizione, non la gerarchia di questa mattina.
