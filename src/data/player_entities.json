@@ -1543,6 +1543,14 @@
 "wikidata": "Q2418165",
 "wikipedia": "https://it.wikipedia.org/wiki/Hiroki_Moriya"
 },
+"h-naw": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q108091714",
+"https://en.wikipedia.org/wiki/Hazem_Naw"
+],
+"wikidata": "Q108091714",
+"wikipedia": "https://en.wikipedia.org/wiki/Hazem_Naw"
+},
 "h-rocha": {
 "image": "File:Henrique Rocha (2026 US Open) 01 (cropped).jpg",
 "sameAs": [
@@ -2045,6 +2053,22 @@
 ],
 "wikidata": "Q119686125",
 "wikipedia": "https://en.wikipedia.org/wiki/Katherine_Hui"
+},
+"k-ivanovski": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q107493230",
+"https://en.wikipedia.org/wiki/Kalin_Ivanovski"
+],
+"wikidata": "Q107493230",
+"wikipedia": "https://en.wikipedia.org/wiki/Kalin_Ivanovski"
+},
+"k-kuzmova": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q118495400",
+"https://en.wikipedia.org/wiki/Katar%C3%ADna_Ku%C5%BEmov%C3%A1"
+],
+"wikidata": "Q118495400",
+"wikipedia": "https://en.wikipedia.org/wiki/Katar%C3%ADna_Ku%C5%BEmov%C3%A1"
 },
 "k-okamura": {
 "image": "File:Kyoka Okamura.jpg",
