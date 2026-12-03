@@ -58,6 +58,7 @@ _ACUTE_E = {
     'affinche': 'affinché', 'benche': 'benché', 'nonche': 'nonché',
     'giacche': 'giacché', 'sicche': 'sicché', 'cosicche': 'cosicché',
     'allorche': 'allorché', 'anziche': 'anziché', 'fuorche': 'fuorché',
+    'habitue': 'habitué',  # prestito francese, e acuta
 }
 # Troncature che MANTENGONO l'apostrofo (non sono accenti caduti).
 _PROTECT_APOS = {"po'", "mo'", "be'", "to'"}
@@ -111,7 +112,7 @@ _SENZA_ACCENTO = {
     'inattivita': 'inattività', 'regolarita': 'regolarità',
     'intensita': 'intensità', 'velocita': 'velocità', 'liberta': 'libertà',
     'difficolta': 'difficoltà', 'possibilita': 'possibilità',
-    'realta': 'realtà',
+    'realta': 'realtà', 'habitue': 'habitué',
     'lunedi': 'lunedì', 'martedi': 'martedì', 'mercoledi': 'mercoledì',
     'giovedi': 'giovedì', 'venerdi': 'venerdì',
     'riuscira': 'riuscirà', 'trovera': 'troverà', 'avra': 'avrà',

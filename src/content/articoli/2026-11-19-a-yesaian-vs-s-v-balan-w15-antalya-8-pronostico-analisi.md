@@ -1,6 +1,6 @@
 ---
 titolo: "Balan e Yesaian: il mestiere contro l'incognita ad Antalya"
-sottotitolo: "Una habitue delle settimane itineranti del circuito contro un profilo appena tracciato: pochi riferimenti comuni, letture tutte da costruire."
+sottotitolo: "Una habitué delle settimane itineranti del circuito contro un profilo appena tracciato: pochi riferimenti comuni, letture tutte da costruire."
 data: "2026-11-19"
 autore: "Redazione AnalisiTennis"
 torneo: "W15 Antalya 8"

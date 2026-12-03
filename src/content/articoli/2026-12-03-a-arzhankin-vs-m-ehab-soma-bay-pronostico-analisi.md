@@ -1,6 +1,6 @@
 ---
 titolo: "Arzhankin ed Ehab a Soma Bay: ritmo corto contro lotta lunga"
-sottotitolo: "Due habitue' dello stesso circuito tornano a incrociarsi negli ottavi, con un solo precedente alle spalle e momenti di forma in evoluzione."
+sottotitolo: "Due habitué dello stesso circuito tornano a incrociarsi negli ottavi, con un solo precedente alle spalle e momenti di forma in evoluzione."
 data: "2026-12-03"
 autore: "Redazione AnalisiTennis"
 torneo: "Soma Bay"
