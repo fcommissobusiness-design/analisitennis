@@ -189,6 +189,44 @@ def _gia_pubblicata(chiave):
     return False
 
 
+# Dedup per EVENTO, non per chiave esatta. La chiave (categoria+entita+data) e'
+# fragile: lo stesso fatto riscoperto in un altro giorno, con un titolo diverso o
+# entita' estratte diverse, genera una chiave nuova e sfugge. Qui confronto le
+# parole-SOGGETTO (nomi di giocatori/nazioni) dei titoli dello stesso giorno,
+# scartando le parole di CONTESTO (torneo, fasi, verbi, sedi) che due notizie
+# distinte dello stesso torneo condividono per forza.
+_CTX_NEWS = set("""coppa davis cup atp wta finals nitto final finale finali semifinale
+semifinali quarti ottavi girone torneo match partita batte sconfigge elimina vince perde
+supera prima volta torino bologna malaga fila quarto quarta terzo terza suo posto dopo
+contro per and the of 2026 2027""".split())
+_STOP_NEWS = set("""a e o ad al un una uno che non si ne la il lo gli le dei del di da in
+con su tra fra ed""".split())
+
+
+def _soggetti(titolo):
+    t = unicodedata.normalize('NFKD', (titolo or '').lower()).encode('ascii', 'ignore').decode()
+    t = re.sub(r'[^a-z0-9 ]', ' ', t)
+    return set(w for w in t.split()
+               if len(w) > 2 and w not in _CTX_NEWS and w not in _STOP_NEWS)
+
+
+def _evento_gia_coperto(titolo, data_fatto):
+    """Stesso evento gia' pubblicato oggi? Due titoli che condividono >=2 parole
+    soggetto (nomi) sono lo stesso fatto ridetto. Testato su 2 mesi di news reali:
+    prende i doppioni veri (Davis Italia-Spagna, forfait Fokina/Shapovalov,
+    Sinner-allenatore) con zero falsi positivi sui match distinti di uno stesso
+    torneo (Pegula vs Svitolina alle Finals restano separate). Ritorna il nome
+    del file che copre gia' l'evento, oppure None."""
+    nuovi = _soggetti(titolo)
+    if len(nuovi) < 2:
+        return None  # troppe poche parole-soggetto per decidere: non blocco
+    for f in NEWS_DIR.glob(f'{data_fatto}-*.md'):
+        m = re.search(r'^titolo:\s*"?(.*?)"?\s*$', f.read_text(), re.M)
+        if m and len(nuovi & _soggetti(m.group(1))) >= 2:
+            return f.name
+    return None
+
+
 def scopri(data_iso):
     txt = _claude_call(PROMPT_SCOPERTA.format(data=data_iso), timeout=600, web=True)
     try:
@@ -286,10 +324,15 @@ def run(data_iso):
     for item in candidate:
         hd = item.get('headline', '?')
         print(f'[news] verifico: {hd[:70]}', flush=True)
+        data_ev = item.get('date') or data_iso
         chiave_prelim = _chiave_notizia(item.get('category', 'altro'),
-                                        item.get('entities'), item.get('date') or data_iso)
+                                        item.get('entities'), data_ev)
         if _gia_pubblicata(chiave_prelim):
-            print('[news]   gia pubblicata, skip', flush=True)
+            print('[news]   gia pubblicata (chiave), skip', flush=True)
+            continue
+        dup = _evento_gia_coperto(hd, data_ev)
+        if dup:
+            print(f'[news]   stesso evento gia coperto da {dup}, skip', flush=True)
             continue
         v = verifica(item)
         if not v or v.get('verdict') != 'CONFERMATA':
