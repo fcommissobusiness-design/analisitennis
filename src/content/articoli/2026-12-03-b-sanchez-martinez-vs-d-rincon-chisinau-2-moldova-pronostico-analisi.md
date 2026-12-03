@@ -21,10 +21,10 @@ pubblicato: true
 noindex: true
 probabilita_favorito: "Rincon"
 probabilita_percent: 53
-cover_image: "/covers/2026-12-03-b-sanchez-martinez-vs-d-rincon-chisinau-2-moldova-pronostico-analisi.jpg"
-cover_credit: "cogdogblog / CC BY 2.0 / Wikimedia Commons"
-cover_file: "File:2012-366-325 Along the Net (8205151336).jpg"
 generato_il: "2026-12-03T07:22+01:00"
+cover_image: "/covers/2026-12-03-b-sanchez-martinez-vs-d-rincon-chisinau-2-moldova-pronostico-analisi.jpg"
+cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
+cover_file: "File:Tennis racket"
 ---
 
 A Chisinau 2 gli ottavi di finale mettono di fronte **B. Sanchez Martinez** e **D. Rincon**, due giocatori arrivati a questo turno con un percorso di stagione diverso ma con lo stesso biglietto staccato lo stesso giorno: entrambi hanno superato il proprio incontro del 1 dicembre e si ritrovano ora uno di fronte all'altro, senza alcun precedente diretto a fare da guida.

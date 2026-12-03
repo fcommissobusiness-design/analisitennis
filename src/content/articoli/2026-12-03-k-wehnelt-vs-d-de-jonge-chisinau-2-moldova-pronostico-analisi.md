@@ -24,8 +24,8 @@ probabilita_favorito: "Wehnelt"
 probabilita_percent: 56
 generato_il: "2026-12-03T07:52+01:00"
 cover_image: "/covers/2026-12-03-k-wehnelt-vs-d-de-jonge-chisinau-2-moldova-pronostico-analisi.jpg"
-cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
-cover_file: "File:Free tennis racket ball photo"
+cover_credit: "Heru Irawan / CC0 1.0 / WordPress Photos"
+cover_file: "File:Tenis Balls at the court."
 ---
 
 Il torneo di **Chisinau 2**, in Moldova, arriva agli ottavi di finale e mette uno di fronte all'altro due giocatori del circuito challenger maschile che, per quanto da lontano, si conoscono già. Entrambi hanno superato il proprio incontro del primo dicembre e si presentano a questo turno con la stessa freschezza di risultato, ma con percorsi recenti e modalità di vittoria piuttosto diverse. È un match in programma nella sessione mattutina, un dettaglio che nel tennis non è mai del tutto neutro: entrare subito in ritmo, con braccio e gambe ancora da scaldare, è una variabile capace di pesare sui primi game, quando le misure non sono ancora trovate e un break arrivato in fretta può indirizzare l'intero parziale.

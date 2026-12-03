@@ -1,6 +1,6 @@
 ---
 titolo: "Angers, Podrez contro Falkowska: due stagioni a confronto"
-sottotitolo: "Una reduce da settimane di vittorie quasi ininterrotte, l'altra da un cammino più altalenante: agli ottavi si incrociano due momenti diversi."
+sottotitolo: "Una reduce da settimane di vittorie quasi ininterrotte, l'altra da un cammino più altalenante: al secondo turno si incrociano due momenti diversi."
 data: "2026-12-03"
 autore: "Redazione AnalisiTennis"
 torneo: "Angers"
@@ -15,9 +15,9 @@ tag:
   - "Challenger femminile"
   - "singolare femminile"
   - "WTA"
-  - "ottavi di finale"
+  - "secondo turno"
 verdetto: "Oggi la può spuntare Podrez: arriva con una striscia di risultati più solida e con maggiore continuità nel chiudere i match, mentre Falkowska deve ritrovare la regolarità che le è mancata nelle ultime settimane."
-descrizione: "Agli ottavi di Angers si affrontano V. Podrez e W. Falkowska: forma recente, stile e freschezza a confronto in un incontro senza confronti diretti alle spalle."
+descrizione: "Al secondo turno di Angers si affrontano V. Podrez e W. Falkowska: forma recente, stile e freschezza a confronto in un incontro senza confronti diretti alle spalle."
 pubblicato: true
 noindex: true
 probabilita_favorito: "Podrez"
@@ -28,7 +28,7 @@ cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
 cover_file: "File:Free tennis racket & ball"
 ---
 
-Agli **ottavi di finale** del torneo di Angers si incrociano V. Podrez e W. Falkowska, due giocatrici arrivate a questo appuntamento da percorsi recenti piuttosto diversi. Entrambe hanno superato il turno d'apertura, Podrez il 2 dicembre, Falkowska il giorno prima, e si contendono un posto tra le migliori otto del tabellone. Tra le due non risultano confronti precedenti: per quanto emerge dall'archivio, si affrontano per la prima volta.
+Al **secondo turno** del torneo di Angers si incrociano V. Podrez e W. Falkowska, due giocatrici arrivate a questo appuntamento da percorsi recenti piuttosto diversi. Entrambe hanno superato il turno d'apertura, Podrez il 2 dicembre, Falkowska il giorno prima, e si contendono l'accesso al turno successivo del tabellone. Tra le due non risultano confronti precedenti: per quanto emerge dall'archivio, si affrontano per la prima volta.
 
 ### Il momento di forma
 V. Podrez attraversa una fase molto positiva. Nelle ultime quindici partite ha raccolto **tredici vittorie e due sole sconfitte**, costruendo lunghe serie di successi nelle settimane precedenti su diversi tornei europei. Tra gli avversari superati di recente figurano nomi come J. Ponchet e A. Siskova, oltre alla rivincita contro K. Zavatska, l'unica ad averla fermata in una di quelle settimane.
@@ -37,7 +37,7 @@ Ad Angers ha aperto il suo cammino battendo M. Bolkvadze, confermando il buon mo
 
 W. Falkowska presenta invece un andamento più altalenante. Nello stesso arco di quindici incontri il suo bilancio è di **nove vittorie e sei sconfitte**, con risultati alterni raccolti tra tornei disputati in India e in Italia. Accanto a successi di valore, come quello su L. Fruhvirtova, si sono alternate uscite anticipate, segno di una condizione meno lineare rispetto a quella della rivale.
 
-Al primo turno di Angers ha comunque risposto presente, superando R. Dencheva e guadagnandosi l'accesso a questo ottavo. Il suo è il profilo di una giocatrice capace di spunti importanti, che però fatica a tenerli insieme per più settimane consecutive.
+Al primo turno di Angers ha comunque risposto presente, superando R. Dencheva e guadagnandosi l'accesso a questo secondo turno. Il suo è il profilo di una giocatrice capace di spunti importanti, che però fatica a tenerli insieme per più settimane consecutive.
 
 ### Stile di gioco
 Falkowska è una giocatrice polacca di impostazione classica, destra e con rovescio a due mani, cresciuta nel circuito maggiore WTA. Il suo tennis si fonda sulla costruzione paziente dello scambio da fondocampo, con la ricerca del ritmo negli scambi prolungati.

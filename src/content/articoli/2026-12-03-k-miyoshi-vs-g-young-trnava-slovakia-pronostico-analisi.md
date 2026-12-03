@@ -24,8 +24,8 @@ probabilita_favorito: "Young"
 probabilita_percent: 62
 generato_il: "2026-12-03T07:22+01:00"
 cover_image: "/covers/2026-12-03-k-miyoshi-vs-g-young-trnava-slovakia-pronostico-analisi.jpg"
-cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
-cover_file: "File:Tennis ball court"
+cover_credit: "cogdogblog / CC BY 2.0 / Wikimedia Commons"
+cover_file: "File:2012-366-325 Along the Net (8205151336).jpg"
 ---
 
 Gli ottavi di finale di Trnava mettono di fronte **K. Miyoshi** e **G. Young**, due giocatori che si conoscono già: il loro unico confronto risale a poco più di un mese fa, e ritrovarsi così presto, per di più in un torneo che li ha visti approdare entrambi a questo turno, aggiunge un filo di continuità a una partita che sulla carta nasce apertissima. Entrambi arrivano da un calendario fitto e da esperienze recenti molto diverse, ed è proprio dal confronto tra i rispettivi momenti che conviene partire.

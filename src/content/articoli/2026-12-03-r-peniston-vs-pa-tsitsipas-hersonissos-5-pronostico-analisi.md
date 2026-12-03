@@ -12,12 +12,12 @@ tag:
   - "Ryan Peniston"
   - "Pa. Tsitsipas"
   - "Hersonissos 5"
-  - "ottavi di finale"
+  - "secondo turno"
   - "tennis maschile"
   - "anteprima match"
   - "scontri diretti"
 verdetto: "Oggi la può spuntare Peniston: ha già regolato Tsitsipas in due set netti nell'unico precedente e porta in campo una qualità di palla di livello superiore. La forma altalenante e il match lungo speso al turno prima, però, lasciano spiragli aperti."
-descrizione: "R. Peniston contro Pa. Tsitsipas negli ottavi di Hersonissos 5: forma delle ultime settimane, unico precedente e stile a confronto nell'anteprima del match."
+descrizione: "R. Peniston contro Pa. Tsitsipas nel secondo turno di Hersonissos 5: forma delle ultime settimane, unico precedente e stile a confronto nell'anteprima del match."
 pubblicato: true
 probabilita_favorito: "Peniston"
 probabilita_percent: 62
@@ -27,7 +27,7 @@ cover_file: "File:Ryan Peniston (2023 Cary) 06.jpg"
 generato_il: "2026-12-03T07:32+01:00"
 ---
 
-Gli ottavi di finale di **Hersonissos 5** mettono di fronte R. Peniston e Pa. Tsitsipas in un incrocio che si gioca stamattina alle 10:30 italiane. Non è un debutto reciproco: i due si erano già trovati sulla stessa rete quasi due anni fa, e questo basta a dare al confronto un piccolo retrogusto di rivincita. Entrambi, oltretutto, scendono in campo oggi con una vittoria freschissima nelle gambe, incassata lo stesso giorno, il primo dicembre, in questo stesso torneo.
+Il secondo turno di **Hersonissos 5** mette di fronte R. Peniston e Pa. Tsitsipas in un incrocio che si gioca stamattina alle 10:30 italiane. Non è un debutto reciproco: i due si erano già trovati sulla stessa rete quasi due anni fa, e questo basta a dare al confronto un piccolo retrogusto di rivincita. Entrambi, oltretutto, scendono in campo oggi con una vittoria freschissima nelle gambe, incassata lo stesso giorno, il primo dicembre, in questo stesso torneo.
 
 ### Il momento di forma
 Peniston arriva da un successo ottenuto in tre set contro G. Kravchenko: una partita lunga, portata a casa con fatica ma portata a casa. Allargando lo sguardo alle ultime settimane, però, il quadro è discontinuo. Prima di quel successo era arrivata una sconfitta al terzo set contro I. Xilas, mentre poco oltre spiccano una vittoria netta in due set su O. Krutykh e, risalendo ancora, i ko contro H. Searle e M. Walters. Un andamento altalenante, con la capacità di reggere i match che si allungano ma senza una vera serie positiva aperta.
