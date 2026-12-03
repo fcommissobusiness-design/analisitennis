@@ -15,7 +15,7 @@ tag:
   - "Andrea Vavassori"
   - "Carlos Alcaraz"
 generato_il: "2026-11-30T07:13+01:00"
-pubblicato: true
+pubblicato: false
 ---
 
 L'Italia ha vinto la Coppa Davis 2026. Il 29 novembre a Bologna gli azzurri hanno battuto la Spagna 2-1 nella finale, conquistando il trofeo grazie al doppio decisivo. Lorenzo Musetti e Andrea Vavassori hanno superato Carlos Alcaraz e Marcel Granollers con il punteggio di 6-2, 7-5, chiudendo la sfida a favore dell'Italia.

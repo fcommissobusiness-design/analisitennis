@@ -15,7 +15,7 @@ tag:
   - "Lorenzo Musetti"
   - "Bologna"
 generato_il: "2026-11-29T07:33+01:00"
-pubblicato: true
+pubblicato: false
 ---
 
 Oggi, 29 novembre 2026, alla SuperTennis Arena di Bologna si gioca la finale di Coppa Davis tra Italia e Spagna. Gli azzurri, campioni in carica e padroni di casa, affrontano gli spagnoli in quella che è la rivincita della finale 2025, vinta proprio dall'Italia. Al momento della verifica la sfida non è ancora stata disputata.

@@ -15,7 +15,7 @@ tag:
   - "Spagna"
   - "Filippo Volandri"
 generato_il: "2026-12-02T07:26+01:00"
-pubblicato: true
+pubblicato: false
 ---
 
 L'Italia ha vinto la Coppa Davis 2026 battendo la Spagna 2-1 nella finale di Bologna, conquistando il quarto titolo consecutivo e il quinto nella storia. La sfida decisiva si è giocata domenica 29 novembre 2026 davanti al pubblico di casa.

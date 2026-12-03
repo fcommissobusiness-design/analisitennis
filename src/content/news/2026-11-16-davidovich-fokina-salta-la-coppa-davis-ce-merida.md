@@ -14,7 +14,7 @@ tag:
   - "Spagna"
   - "forfait"
 generato_il: "2026-11-17T07:17+01:00"
-pubblicato: true
+pubblicato: false
 ---
 
 Alejandro Davidovich Fokina ha dato forfait per le Finals (Final 8) di Coppa Davis in programma a Bologna. Il numero 16 ATP ha rinunciato alla convocazione con la Spagna a causa di problemi fisici e della necessità di recuperare dopo una stagione segnata dagli infortuni. Al suo posto nella squadra spagnola entra Daniel Mérida.

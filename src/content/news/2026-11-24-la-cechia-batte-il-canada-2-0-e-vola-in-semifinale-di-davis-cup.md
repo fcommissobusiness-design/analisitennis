@@ -15,7 +15,7 @@ tag:
   - "Coppa Davis"
   - "Davis Cup Finals 2026"
 generato_il: "2026-11-26T07:07+01:00"
-pubblicato: true
+pubblicato: false
 ---
 
 La Cechia è la prima semifinalista delle Davis Cup Finals 2026. Nei quarti disputati il 24 novembre 2026 alla SuperTennis Arena di Bologna, la squadra ceca ha battuto il Canada per 2-0, chiudendo la sfida senza bisogno di giocare il doppio.

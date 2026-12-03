@@ -15,7 +15,7 @@ tag:
   - "Diallo"
   - "Bologna 2026"
 generato_il: "2026-11-18T07:12+01:00"
-pubblicato: true
+pubblicato: false
 ---
 
 In vista delle Finals di Coppa Davis, la Final 8 in programma a Bologna dal 24 al 29 novembre 2026, si è accumulata una serie di forfait per infortunio che tocca diverse nazionali. Danno forfait Denis Shapovalov, fermato da un problema all'adduttore, e Gabriel Diallo per il Canada, mentre la Spagna perde Alejandro Davidovich Fokina, out per problemi fisici alla schiena. A queste assenze si aggiunge quella di Jannik Sinner per l'Italia, che ha chiuso in anticipo la stagione 2026 per un problema al ginocchio.

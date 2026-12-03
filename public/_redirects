@@ -15,3 +15,12 @@
 /giocatori/o-selekhmeteva            /giocatori/oksana-selekhmeteva          301
 /articoli/2026-11-06-a-tubello-vs-b-andreescu-cali-pronostico-analisi   /articoli/2026-11-07-a-tubello-vs-b-andreescu-cali-pronostico-analisi   301
 /articoli/2026-11-18-a-brune-vs-c-ferrer-perez-w15-alcala-de-henares-pronostico-analisi   /articoli/2026-11-19-a-brune-vs-c-ferrer-perez-w15-alcala-de-henares-pronostico-analisi   301
+# Dedup news doppioni stesso evento (03/12): tengo un articolo per evento
+/news/2026-11-29-coppa-davis-2026-litalia-batte-la-spagna-e-fa-il-poker                    /news/2026-11-29-litalia-batte-la-spagna-e-vince-la-quarta-coppa-davis-di-fila             301
+/news/2026-11-29-coppa-davis-italia-spagna-in-finale-a-bologna-e-la-rivincita              /news/2026-11-29-litalia-batte-la-spagna-e-vince-la-quarta-coppa-davis-di-fila             301
+/news/2026-11-29-coppa-davis-litalia-batte-la-spagna-quarto-titolo-di-fila                 /news/2026-11-29-litalia-batte-la-spagna-e-vince-la-quarta-coppa-davis-di-fila             301
+/news/2026-11-29-musetti-trascina-litalia-quarta-coppa-davis-di-fila-spagna-battuta        /news/2026-11-29-litalia-batte-la-spagna-e-vince-la-quarta-coppa-davis-di-fila             301
+/news/2026-11-16-coppa-davis-forfait-per-shapovalov-diallo-e-davidovich-fokina             /news/2026-11-16-davidovich-fokina-salta-la-coppa-davis-al-suo-posto-merida                301
+/news/2026-11-16-coppa-davis-forfait-shapovalov-e-davidovich-fokina-a-bologna              /news/2026-11-16-davidovich-fokina-salta-la-coppa-davis-al-suo-posto-merida                301
+/news/2026-11-16-davidovich-fokina-salta-la-coppa-davis-ce-merida                          /news/2026-11-16-davidovich-fokina-salta-la-coppa-davis-al-suo-posto-merida                301
+/news/2026-11-24-la-cechia-batte-il-canada-2-0-e-vola-in-semifinale-di-davis-cup           /news/2026-11-24-cechia-in-semifinale-di-davis-lehecka-e-machac-battono-il-canada          301

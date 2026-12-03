@@ -15,7 +15,7 @@ tag:
   - "Canada"
   - "Spagna"
 generato_il: "2026-11-19T07:13+01:00"
-pubblicato: true
+pubblicato: false
 ---
 
 In vista del Davis Cup Final 8 di Bologna, in programma dal 24 al 29 novembre 2026, Canada e Spagna si presentano con le squadre rimaneggiate. Il Canada perde Denis Shapovalov e Gabriel Diallo per infortunio, mentre la Spagna rinuncia ad Alejandro Davidovich Fokina, che ha chiuso la stagione per recupero fisico.
