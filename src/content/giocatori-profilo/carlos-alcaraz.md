@@ -1,5 +1,5 @@
 ---
-nome: "Carlos Alcaraz Garfia"
+nome: "Carlos Alcaraz"
 slug_profilo: "carlos-alcaraz"
 titoli: "Sette titoli Slam, Grande Slam in carriera completato, già numero 1 del mondo"
 stile_gioco: "Esplosività atletica, dritto pesante, smorzate e discese a rete"

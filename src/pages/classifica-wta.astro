@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import FormEmail from '../components/FormEmail.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ClassificaTavola from '../components/ClassificaTavola.astro';
+import ClassificaIntro from '../components/ClassificaIntro.astro';
 import { getCollection } from 'astro:content';
 import data from '../data/standings-wta.json';
 
@@ -65,6 +66,7 @@ const faq = {
           <a href="/classifica-atp">ATP</a>
           <a href="/classifica-wta" class="attivo">WTA</a>
         </div>
+        <ClassificaIntro data={data} tour="WTA" profili={profili} />
         <ClassificaTavola data={data} profili={profili} />
       </div>
       <aside><div class="side-sticky"><FormEmail /></div></aside>

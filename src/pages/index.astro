@@ -16,6 +16,15 @@ const articoli = tutti
   .filter(a => isAnalisiMatch(a.data))
   .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
 const BATCH = 12;
+// La home e' la pagina piu' autorevole del sito: emettere in markup TUTTE le
+// analisi (centinaia) spargeva il suo peso di link interni su schede effimere
+// (molte thin/noindex) invece di concentrarlo sulle pagine che vogliamo far
+// salire (classifiche, profili, guide). Mostriamo solo le piu' recenti; le
+// altre restano raggiungibili dagli hub /categoria, /tornei, /giocatori e dalla
+// sitemap. articoli INTERO resta per i calcoli sotto (data piu' recente,
+// protagonisti del momento su finestra 10 giorni).
+const HOME_MAX = 48;
+const articoliHome = articoli.slice(0, HOME_MAX);
 
 // Strip "match di oggi": conteggio dei match della data piu' recente in
 // archivio, con link a /oggi. Segnale di freschezza in cima alla home.
@@ -145,7 +154,7 @@ const faqHome = {
       <div class="colonna-articoli">
         <h2 class="sezione-eyebrow">Ultime analisi</h2>
         <div class="griglia-articoli" id="home-griglia" data-batch={BATCH} style="padding: 0;">
-          {articoli.map((art, i) => (
+          {articoliHome.map((art, i) => (
             <article class="card-articolo" hidden={i >= BATCH}>
               {art.data.cover_image && (
                 <a class="card-cover" href={`/articoli/${art.slug}`} aria-label={art.data.titolo}>
@@ -173,7 +182,7 @@ const faqHome = {
             </article>
           ))}
         </div>
-        {articoli.length > BATCH && (
+        {articoliHome.length > BATCH && (
           <div class="home-piu-wrap">
             <button type="button" id="home-piu" class="home-piu">
               Visualizza altre analisi
@@ -182,6 +191,14 @@ const faqHome = {
             <p class="home-conteggio" id="home-conteggio"></p>
           </div>
         )}
+        <nav class="home-archivi" aria-label="Sfoglia l'archivio completo">
+          <span>Tutto l'archivio:</span>
+          <a href="/categoria/atp">ATP</a>
+          <a href="/categoria/wta">WTA</a>
+          <a href="/categoria/challenger">Challenger</a>
+          <a href="/tornei">Tornei</a>
+          <a href="/giocatori">Giocatori</a>
+        </nav>
       </div>
       <aside>
         <div class="side-sticky">
@@ -203,8 +220,9 @@ const faqHome = {
   </div>
 
   <script>
-    // Home: rivela gli articoli piu' vecchi a blocchi. Tutte le card sono
-    // gia' nel markup (bene per SEO), qui mostriamo solo il blocco corrente.
+    // Home: rivela a blocchi le analisi recenti gia' nel markup (fino a
+    // HOME_MAX). L'archivio completo sta sugli hub /categoria, /tornei,
+    // /giocatori, linkati qui sotto e nella sitemap.
     (function () {
       const grid = document.getElementById('home-griglia');
       if (!grid) return;
@@ -261,6 +279,28 @@ const faqHome = {
     font-size: 0.8rem;
     color: var(--testo-secondario, #8a94a3);
     margin: 0;
+  }
+  .home-archivi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin: 4px 0 40px;
+    font-size: 0.85rem;
+  }
+  .home-archivi span {
+    color: var(--testo-secondario, #8a94a3);
+    font-weight: 600;
+  }
+  .home-archivi a {
+    color: var(--testo, #1a1a1a);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .home-archivi a:hover {
+    color: var(--verde, #2a7f3e);
+    border-bottom-color: var(--verde, #39d453);
   }
   .oggi-strip {
     display: flex;

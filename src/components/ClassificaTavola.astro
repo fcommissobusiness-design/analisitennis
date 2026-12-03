@@ -29,6 +29,14 @@ const PAESI = {
   'Bosnia and Herzegovina': 'Bosnia', 'North Macedonia': 'Macedonia del Nord',
 };
 const paese = (c) => c === 'World' ? 'Neutrale' : (PAESI[c] || c);
+// Tendenza settimanale (movement dal JSON): freschezza + utilita' che
+// distingue la pagina da una tabella statica. 4 stati: su, giu', nuovo, stabile.
+const TREND = {
+  up:   { s: '▲', cls: 'trend-up',   lab: 'in salita' },
+  down: { s: '▼', cls: 'trend-down', lab: 'in discesa' },
+  new:  { s: 'NEW', cls: 'trend-new', lab: 'nuovo ingresso' },
+};
+const trend = (m) => TREND[m] || { s: '–', cls: 'trend-same', lab: 'posizione stabile' };
 const agg = data.aggiornato_il
   ? new Date(data.aggiornato_il).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
   : '';
@@ -37,15 +45,17 @@ const agg = data.aggiornato_il
 <div class="classifica-wrap">
   <table class="classifica">
     <thead>
-      <tr><th class="c-pos">#</th><th class="c-gioc">Giocatore</th><th class="c-naz">Paese</th><th class="c-pt">Punti</th></tr>
+      <tr><th class="c-pos">#</th><th class="c-tr" title="Variazione rispetto alla settimana scorsa">Tend.</th><th class="c-gioc">Giocatore</th><th class="c-naz">Paese</th><th class="c-pt">Punti</th></tr>
     </thead>
     <tbody>
       {data.righe.map(r => {
         const slug = slugify(r.player);
         const haProfilo = profili.has(slug);
+        const t = trend(r.movement);
         return (
           <tr>
             <td class="c-pos">{r.place}</td>
+            <td class="c-tr"><span class={t.cls} aria-label={t.lab} title={t.lab}>{t.s}</span></td>
             <td class="c-gioc">{haProfilo ? <a href={`/giocatori/${slug}`}>{r.player}</a> : r.player}</td>
             <td class="c-naz">{paese(r.country)}</td>
             <td class="c-pt">{r.points}</td>
@@ -66,6 +76,15 @@ const agg = data.aggiornato_il
     color: var(--testo-secondario, #6b7280); font-weight: 700;
   }
   .classifica .c-pos { width: 48px; font-variant-numeric: tabular-nums; color: var(--testo-secondario, #6b7280); font-weight: 700; }
+  .classifica .c-tr { width: 44px; text-align: center; font-size: 0.8rem; }
+  .classifica .trend-up { color: #2a7f3e; font-weight: 700; }
+  .classifica .trend-down { color: #c0392b; font-weight: 700; }
+  .classifica .trend-same { color: var(--testo-secondario, #b2b8c0); }
+  .classifica .trend-new {
+    font-size: 0.6rem; letter-spacing: 0.5px; font-weight: 800;
+    color: var(--verde, #2a7f3e); border: 1px solid var(--verde, #39d453);
+    border-radius: 4px; padding: 1px 4px;
+  }
   .classifica .c-pt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
   .classifica .c-gioc a { color: var(--verde, #2a7f3e); text-decoration: none; font-weight: 600; }
   .classifica .c-gioc a:hover { text-decoration: underline; }

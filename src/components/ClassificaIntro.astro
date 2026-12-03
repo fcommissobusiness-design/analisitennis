@@ -1,0 +1,113 @@
+---
+import { slugify } from '../lib/hubs.js';
+
+// Blocco di contesto + dati strutturati sopra la tavola del ranking.
+// Scopo: la pagina classifica e' la query a piu' alto volume del sito
+// ("ranking atp"/"classifica atp"), ma una tabella spoglia la hanno tutti.
+// Qui aggiungiamo (1) una lettura editoriale data-driven (E-E-A-T, differenzia
+// da atptour.com/livetennis) e (2) un ItemList JSON-LD della classifica
+// (leva GEO: i motori AI citano contenuto ordinato e strutturato).
+// Tutto calcolato dal JSON standings (place, player, points, country,
+// movement), nessun contenuto da mantenere a mano.
+// Props: data = {circuito, aggiornato_il, righe:[...]}, tour = 'ATP'|'WTA',
+//        profili = Set di slug_profilo esistenti (per i link nell'ItemList).
+const { data, tour, profili } = Astro.props;
+const righe = data.righe || [];
+const site = 'https://analisitennis.it';
+
+const n1 = righe[0];
+const n2 = righe[1];
+const pts = (r) => Number(String(r?.points ?? '').replace(/[^\d]/g, '')) || 0;
+const gap = n1 && n2 ? pts(n1) - pts(n2) : 0;
+const fmt = (n) => n.toLocaleString('it-IT');
+
+const italiani = righe.filter(r => r.country === 'Italy');
+const nuoviIngressi = righe.filter(r => r.movement === 'new').length;
+const inSalita = righe.filter(r => r.movement === 'up').length;
+
+// Prossimo aggiornamento: il ranking ufficiale esce ogni lunedi'.
+const base = data.aggiornato_il ? new Date(data.aggiornato_il) : new Date();
+const prossimoLunedi = new Date(base);
+const giorno = prossimoLunedi.getDay(); // 0 dom ... 1 lun
+const aLun = ((8 - giorno) % 7) || 7;
+prossimoLunedi.setDate(prossimoLunedi.getDate() + aLun);
+const prossimoLunediIt = prossimoLunedi.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+
+const classificaTour = tour === 'WTA' ? 'WTA femminile' : 'ATP maschile';
+
+// ItemList: la classifica come lista ordinata leggibile dalle macchine.
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `Classifica ${tour} ${righe.length ? 'top ' + righe.length : ''}`.trim(),
+  description: `Ranking ${classificaTour} aggiornato${data.aggiornato_il ? ' al ' + new Date(data.aggiornato_il).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}.`,
+  numberOfItems: righe.length,
+  itemListElement: righe.map(r => {
+    const slug = slugify(r.player);
+    const item = {
+      '@type': 'ListItem',
+      position: r.place,
+      name: r.player,
+    };
+    if (profili && profili.has(slug)) item.url = `${site}/giocatori/${slug}`;
+    return item;
+  }),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(itemList)} />
+{n1 && (
+  <section class="classifica-intro" aria-label={`Lettura della classifica ${tour}`}>
+    <p class="classifica-intro-testo">
+      In vetta al ranking {classificaTour} c'è <strong>{n1.player}</strong> con {fmt(pts(n1))} punti{n2 ? (
+        <>, {gap > 0 ? <>davanti a <strong>{n2.player}</strong> di {fmt(gap)} punti</> : <>in parità di punti con <strong>{n2.player}</strong></>}</>
+      ) : ''}.
+      {italiani.length > 0 && (
+        <> Nella top {righe.length} ci sono <strong>{italiani.length} italiani</strong>, guidati da {italiani[0].player} (n. {italiani[0].place}).</>
+      )}
+      {(nuoviIngressi + inSalita) > 0 && (
+        <> Questa settimana{nuoviIngressi > 0 ? ` ${nuoviIngressi} ${nuoviIngressi === 1 ? 'nuovo ingresso' : 'nuovi ingressi'}` : ''}{nuoviIngressi > 0 && inSalita > 0 ? ' e' : ''}{inSalita > 0 ? ` ${inSalita} ${inSalita === 1 ? 'giocatore in risalita' : 'giocatori in risalita'}` : ''}.</>
+      )}
+      {' '}Prossimo aggiornamento lunedì {prossimoLunediIt}.
+    </p>
+    <div class="classifica-chips">
+      <span class="classifica-chip"><span class="chip-k">N. 1</span><span class="chip-v">{n1.player}</span></span>
+      {n2 && gap > 0 && <span class="classifica-chip"><span class="chip-k">Distacco n.2</span><span class="chip-v">{fmt(gap)} pt</span></span>}
+      {italiani.length > 0 && <span class="classifica-chip"><span class="chip-k">Italiani top {righe.length}</span><span class="chip-v">{italiani.length}</span></span>}
+      {nuoviIngressi > 0 && <span class="classifica-chip"><span class="chip-k">Nuovi ingressi</span><span class="chip-v">{nuoviIngressi}</span></span>}
+    </div>
+  </section>
+)}
+
+<style>
+  .classifica-intro { margin: 0 0 20px; }
+  .classifica-intro-testo {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--testo, #1a1a1a);
+    margin: 0 0 14px;
+  }
+  .classifica-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .classifica-chip {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 14px;
+    background: var(--sfondo-card, #fff);
+    border: 1px solid var(--linea, #e5e5e5);
+    border-left: 3px solid var(--verde, #39d453);
+    border-radius: 8px;
+    min-width: 0;
+  }
+  .classifica-chip .chip-k {
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--testo-secondario, #8a94a3);
+    font-weight: 700;
+  }
+  .classifica-chip .chip-v {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--testo, #1a1a1a);
+  }
+</style>
