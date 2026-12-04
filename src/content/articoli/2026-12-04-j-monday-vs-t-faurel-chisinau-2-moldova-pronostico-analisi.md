@@ -24,8 +24,9 @@ probabilita_favorito: "Faurel"
 probabilita_percent: 57
 generato_il: "2026-12-04T07:26+01:00"
 cover_image: "/covers/2026-12-04-j-monday-vs-t-faurel-chisinau-2-moldova-pronostico-analisi.jpg"
-cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
-cover_file: "File:Closeup tennis court lines"
+cover_credit: "Monday WMQ23 (53062186073).jpg | si.robi | CC BY-SA 2.0"
+cover_file: "File:Monday WMQ23 (53062186073).jpg"
+cover_focus: 10
 ---
 
 Il tabellone di Chisinau consegna ai **quarti di finale** un confronto tra due giocatori che si presentano al via con stati di forma quasi opposti e nessun passato in comune. Johannus Monday, britannico classe 2002, e T. Faurel non si sono mai incontrati prima: è un primo confronto assoluto, senza memoria tattica ne' psicologica a cui appigliarsi. A pesare, allora, sono soprattutto la condizione del momento e il modo in cui ciascuno dei due arriva all'appuntamento.

@@ -22,10 +22,10 @@ pubblicato: true
 noindex: true
 probabilita_favorito: "Feldbausch"
 probabilita_percent: 72
-cover_image: "/covers/2026-12-04-k-feldbausch-vs-k-wehnelt-chisinau-2-moldova-pronostico-analisi.jpg"
-cover_credit: "Hameltion / CC BY-SA 4.0 / Wikimedia Commons"
-cover_file: "File:Kilian Feldbausch (2026 US Open) 01.jpg"
 generato_il: "2026-12-03T07:46+01:00"
+cover_image: "/covers/2026-12-04-k-feldbausch-vs-k-wehnelt-chisinau-2-moldova-pronostico-analisi.jpg"
+cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
+cover_file: "File:Tennis ball court"
 ---
 
 Il challenger di Chisinau regala ai quarti un confronto già visto in stagione: **Kilian Feldbausch** e K. **Wehnelt** tornano uno di fronte all'altro a poche settimane dal loro primo incrocio. Entrambi hanno guadagnato l'accesso al penultimo turno del tabellone superando due partite, e arrivano all'appuntamento con la stessa fotografia di giornata, due vittorie nette incamerate nel corso di questa settimana.

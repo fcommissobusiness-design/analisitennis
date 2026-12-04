@@ -24,8 +24,8 @@ probabilita_favorito: "Young"
 probabilita_percent: 58
 generato_il: "2026-12-04T07:51+01:00"
 cover_image: "/covers/2026-12-04-g-young-vs-d-siniakov-trnava-slovakia-pronostico-analisi.jpg"
-cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
-cover_file: "File:Free tennis racket & ball"
+cover_credit: "Miscellaneous contributor / CC0 / Wikimedia Commons"
+cover_file: "File:Closeup of a tennis ball (2).jpg"
 ---
 
 Il tabellone del Challenger di Trnava è arrivato ai quarti di finale e tra gli ultimi otto si incrociano **Gavin Young** e **D. Siniakov**, due giocatori che hanno costruito il loro cammino turno dopo turno e che adesso si contendono un posto in semifinale. È uno di quei confronti in cui la classifica racconta solo metà della storia: per leggere davvero il match conviene partire da ciò che i due hanno fatto sul campo nelle ultime settimane, perché è lì che si misura la condizione reale con cui si presentano a questo appuntamento di fine stagione.
