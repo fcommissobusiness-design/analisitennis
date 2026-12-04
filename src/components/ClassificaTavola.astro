@@ -1,9 +1,13 @@
 ---
+import { displayPlayerName } from '../lib/hubs.js';
+
 // Props: data = {circuito, aggiornato_il, righe:[{place,player,points,country,movement}]}
 //        slugByPlayer = Map nome-classifica -> slug profilo (o null), gia'
 //        risolta a monte con hubs.resolveProfileSlug: cosi' linkiamo anche i
 //        giocatori il cui profilo ha slug "iniziale-cognome" (es. j-lehecka)
 //        o nome scambiato dall'API, che un semplice slugify non agganciava.
+// displayPlayerName: corregge i nomi che l'API scrive coi cognomi fuori ordine
+// (es. "Agustin Tirante Thiago" -> "Thiago Agustin Tirante", via FULL_NAMES).
 const { data, slugByPlayer } = Astro.props;
 
 // Nazioni in italiano: l'API restituisce il nome in inglese (Germany, Spain...),
@@ -51,12 +55,13 @@ const agg = data.aggiornato_il
     <tbody>
       {data.righe.map(r => {
         const slug = slugByPlayer && slugByPlayer.get(r.player);
+        const nome = displayPlayerName(r.player);
         const t = trend(r.movement);
         return (
           <tr>
             <td class="c-pos">{r.place}</td>
             <td class="c-tr"><span class={t.cls} aria-label={t.lab} title={t.lab}>{t.s}</span></td>
-            <td class="c-gioc">{slug ? <a href={`/giocatori/${slug}`}>{r.player}</a> : r.player}</td>
+            <td class="c-gioc">{slug ? <a href={`/giocatori/${slug}`}>{nome}</a> : nome}</td>
             <td class="c-naz">{paese(r.country)}</td>
             <td class="c-pt">{r.points}</td>
           </tr>

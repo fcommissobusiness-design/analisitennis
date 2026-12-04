@@ -1,4 +1,5 @@
 ---
+import { displayPlayerName } from '../lib/hubs.js';
 // Blocco di contesto + dati strutturati sopra la tavola del ranking.
 // Scopo: la pagina classifica e' la query a piu' alto volume del sito
 // ("ranking atp"/"classifica atp"), ma una tabella spoglia la hanno tutti.
@@ -47,7 +48,7 @@ const itemList = {
     const item = {
       '@type': 'ListItem',
       position: r.place,
-      name: r.player,
+      name: displayPlayerName(r.player),
     };
     if (slug) item.url = `${site}/giocatori/${slug}`;
     return item;

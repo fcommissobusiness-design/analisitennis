@@ -11,6 +11,18 @@ import NAME_MAP_BACKEND from '../data/name-map.json';
 // Override/aggiunte locali al volo. Il backend (NAME_MAP_BACKEND) ha la
 // precedenza: e' la fonte di verita' allineata alla generazione dei profili.
 const FULL_NAMES_LOCAL = {
+  // Nomi che l'API Tennis scrive con i cognomi FUORI ORDINE (cognome in mezzo):
+  // li rimappiamo alla forma corretta della scheda del giocatore. Appaiono cosi'
+  // nelle righe classifica, dove il profilo ESISTE ma il nome era illeggibile
+  // ("Agustin Tirante Thiago" invece di "Thiago Agustin Tirante"). displayPlayerName
+  // li corregge alla resa (match esatto sulla stringa grezza).
+  'Martin Etcheverry Tomas': 'Tomas Martin Etcheverry',
+  'Agustin Tirante Thiago': 'Thiago Agustin Tirante',
+  'Manuel Cerundolo Juan': 'Juan Manuel Cerundolo',
+  'Daniel Vallejo Adolfo': 'Adolfo Daniel Vallejo',
+  'Andres Burruchaga Roman': 'Román Andrés Burruchaga',
+  'Gabriela Ruse Elena': 'Elena-Gabriela Ruse',
+  'Pablo Carreno-Busta': 'Pablo Carreño Busta',
   'A. Fils': 'Arthur Fils',
   'J-L. Struff': 'Jan-Lennard Struff',
   'A. Molcan': 'Alex Molcan',
