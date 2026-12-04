@@ -1,6 +1,4 @@
 ---
-import { slugify } from '../lib/hubs.js';
-
 // Blocco di contesto + dati strutturati sopra la tavola del ranking.
 // Scopo: la pagina classifica e' la query a piu' alto volume del sito
 // ("ranking atp"/"classifica atp"), ma una tabella spoglia la hanno tutti.
@@ -10,8 +8,10 @@ import { slugify } from '../lib/hubs.js';
 // Tutto calcolato dal JSON standings (place, player, points, country,
 // movement), nessun contenuto da mantenere a mano.
 // Props: data = {circuito, aggiornato_il, righe:[...]}, tour = 'ATP'|'WTA',
-//        profili = Set di slug_profilo esistenti (per i link nell'ItemList).
-const { data, tour, profili } = Astro.props;
+//        slugByPlayer = Map nome-classifica -> slug profilo (o null), gia'
+//        risolta a monte con hubs.resolveProfileSlug (robusta su slug
+//        "iniziale-cognome" e nomi scambiati dall'API).
+const { data, tour, slugByPlayer } = Astro.props;
 const righe = data.righe || [];
 const site = 'https://analisitennis.it';
 
@@ -43,13 +43,13 @@ const itemList = {
   description: `Ranking ${classificaTour} aggiornato${data.aggiornato_il ? ' al ' + new Date(data.aggiornato_il).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}.`,
   numberOfItems: righe.length,
   itemListElement: righe.map(r => {
-    const slug = slugify(r.player);
+    const slug = slugByPlayer && slugByPlayer.get(r.player);
     const item = {
       '@type': 'ListItem',
       position: r.place,
       name: r.player,
     };
-    if (profili && profili.has(slug)) item.url = `${site}/giocatori/${slug}`;
+    if (slug) item.url = `${site}/giocatori/${slug}`;
     return item;
   }),
 };

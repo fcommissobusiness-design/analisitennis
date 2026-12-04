@@ -5,10 +5,17 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ClassificaTavola from '../components/ClassificaTavola.astro';
 import ClassificaIntro from '../components/ClassificaIntro.astro';
 import { getCollection } from 'astro:content';
+import { resolveProfileSlug } from '../lib/hubs.js';
 import data from '../data/standings-wta.json';
 
 const profiliColl = await getCollection('giocatori-profilo', ({ data }) => data.pubblicato !== false);
-const profili = new Set(profiliColl.map(p => p.data.slug_profilo));
+// Aggancio robusto nome-classifica -> slug profilo (hubs.resolveProfileSlug):
+// l'API scrive i nomi in modo incoerente (ordine invertito, cognomi multipli) e
+// diversi profili hanno slug "iniziale-cognome". Un semplice slugify spegneva il
+// link a ~21 top-100 WTA che il profilo CE L'HANNO. Risolto una volta per riga e
+// passato ai due componenti (tavola + ItemList JSON-LD).
+const profiliList = profiliColl.map(p => ({ slug: p.data.slug_profilo, nome: p.data.nome }));
+const slugByPlayer = new Map(data.righe.map(r => [r.player, resolveProfileSlug(r.player, profiliList)]));
 const top = data.righe.slice(0, 5).map(r => `${r.place}. ${r.player}`).join(', ');
 // Data del ranking (dal JSON) in italiano, come su classifica-atp:
 // la freschezza nel title/meta differenzia da wtatennis.com / livetennis.it.
@@ -66,8 +73,8 @@ const faq = {
           <a href="/classifica-atp">ATP</a>
           <a href="/classifica-wta" class="attivo">WTA</a>
         </div>
-        <ClassificaIntro data={data} tour="WTA" profili={profili} />
-        <ClassificaTavola data={data} profili={profili} />
+        <ClassificaIntro data={data} tour="WTA" slugByPlayer={slugByPlayer} />
+        <ClassificaTavola data={data} slugByPlayer={slugByPlayer} />
       </div>
       <aside><div class="side-sticky"><FormEmail /></div></aside>
     </div>
