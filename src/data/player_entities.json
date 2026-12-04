@@ -25,6 +25,14 @@
 "wikidata": "Q47536566",
 "wikipedia": "https://en.wikipedia.org/wiki/Adrian_Andreev"
 },
+"a-binda": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q137161103",
+"https://en.wikipedia.org/wiki/Alexander_Binda"
+],
+"wikidata": "Q137161103",
+"wikipedia": "https://en.wikipedia.org/wiki/Alexander_Binda"
+},
 "a-bolt": {
 "image": "File:Bolt WMQ14 (3) (14603792851).jpg",
 "sameAs": [
@@ -920,6 +928,14 @@
 "wikidata": "Q113698912",
 "wikipedia": "https://en.wikipedia.org/wiki/Diletta_Cherubini"
 },
+"d-de-jonge": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q140302855",
+"https://en.wikipedia.org/wiki/Daniel_de_Jonge"
+],
+"wikidata": "Q140302855",
+"wikipedia": "https://en.wikipedia.org/wiki/Daniel_de_Jonge"
+},
 "d-dietrich": {
 "sameAs": [
 "https://www.wikidata.org/wiki/Q119265585",
@@ -990,6 +1006,15 @@
 ],
 "wikidata": "Q106102103",
 "wikipedia": "https://it.wikipedia.org/wiki/Dino_Pri%C5%BEmi%C4%87"
+},
+"d-rincon": {
+"image": "File:Daniel Rincón (2026 US Open) 02 (cropped).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q108517831",
+"https://en.wikipedia.org/wiki/Daniel_Rinc%C3%B3n_%28tennis%29"
+],
+"wikidata": "Q108517831",
+"wikipedia": "https://en.wikipedia.org/wiki/Daniel_Rinc%C3%B3n_%28tennis%29"
 },
 "d-semenistaja": {
 "image": "File:Seministaja WMQ23 (53061113097).jpg",
