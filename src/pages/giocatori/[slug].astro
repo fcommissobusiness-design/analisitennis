@@ -7,8 +7,14 @@ import SupportaRedazione from '../../components/SupportaRedazione.astro';
 import { getCollection } from 'astro:content';
 import { findRanking, samePersonLoose, tournamentDisplay } from '../../lib/hubs.js';
 import profilesEn from '../../data/profiles-en.json';
-import standingsAtp from '../../data/standings-atp.json';
-import standingsWta from '../../data/standings-wta.json';
+// Classifiche ESTESE (fino a #300): i profili che vincono le query di ricerca
+// sono giocatori di nicchia, spesso fuori dalla top-100. Usando le -ext il
+// banner ranking, il titolo e la FAQ "che posizione occupa" compaiono anche per
+// loro, con dato attuale (aggiornato ogni settimana) = freschezza + query-match
+// ("<giocatore> ranking") sull'asset che gia' porta traffico. Stessa struttura
+// del file top-100, e' un superset: i top-100 mantengono il rank corretto.
+import standingsAtp from '../../data/standings-atp-ext.json';
+import standingsWta from '../../data/standings-wta-ext.json';
 import playerEntities from '../../data/player_entities.json';
 import h2hData from '../../data/h2h.json';
 
