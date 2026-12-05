@@ -1,5 +1,5 @@
 ---
-titolo: "Peniston-Krutykh, rivincita cretese a undici giorni dall'ultima"
+titolo: "Peniston ritrova Krutykh ai quarti, undici giorni dopo"
 sottotitolo: "I due si ritrovano nello stesso ciclo di tornei a Creta dopo il recente confronto: forma, precedenti e tenuta sulla distanza raccontano un equilibrio sottile."
 data: "2026-12-05"
 autore: "Redazione AnalisiTennis"

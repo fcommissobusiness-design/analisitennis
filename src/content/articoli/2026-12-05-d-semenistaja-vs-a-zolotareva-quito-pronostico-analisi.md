@@ -24,8 +24,9 @@ probabilita_favorito: "Semeņistaja"
 probabilita_percent: 64
 generato_il: "2026-12-05T07:51+01:00"
 cover_image: "/covers/2026-12-05-d-semenistaja-vs-a-zolotareva-quito-pronostico-analisi.jpg"
-cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
-cover_file: "File:Free tennis ball court photo"
+cover_credit: "Seministaja WMQ23 (53061113097).jpg | si.robi | CC BY-SA 2.0"
+cover_file: "File:Seministaja WMQ23 (53061113097).jpg"
+cover_focus: 10
 ---
 
 Il tabellone di Quito regala una semifinale dal sapore internazionale: da una parte la lettone **Darja Semeņistaja**, dall'altra la russa **Anastasia Zolotareva**, due giocatrici classe 2002 che si ritrovano una di fronte all'altra a più di quattro anni dall'unica volta in cui si erano incrociate. Entrambe hanno superato il proprio turno il 4 dicembre e tornano in campo oggi, 5 dicembre, con un solo giorno di riposo alle spalle, nella mattinata locale ecuadoriana.

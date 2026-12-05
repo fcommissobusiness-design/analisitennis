@@ -1,5 +1,5 @@
 ---
-titolo: "Henning-Sanchez Quilez, la rivincita a otto giorni di distanza"
+titolo: "Henning e Sanchez Quilez di nuovo ai quarti a Hersonissos"
 sottotitolo: "Ai quarti di Hersonissos 5 torna un confronto già visto pochissimi giorni fa: due in gran forma e carichi di partite."
 data: "2026-12-05"
 autore: "Redazione AnalisiTennis"

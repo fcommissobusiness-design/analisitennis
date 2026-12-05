@@ -24,8 +24,8 @@ probabilita_favorito: "Ivanov"
 probabilita_percent: 53
 generato_il: "2026-12-05T07:31+01:00"
 cover_image: "/covers/2026-12-05-g-young-vs-i-ivanov-trnava-slovakia-pronostico-analisi.jpg"
-cover_credit: "Autore sconosciuto / CC0 1.0 / Rawpixel"
-cover_file: "File:Free tennis racket & ball"
+cover_credit: "Carine06 from UK / CC BY-SA 2.0 / Wikimedia Commons"
+cover_file: "File:On the line (35996058600).jpg"
 ---
 
 A Trnava la semifinale del Challenger maschile mette di fronte **G. Young** e **I. Ivanov**, due giocatori arrivati a questo appuntamento da strade molto diverse ma con un dato che li accomuna: non si sono mai incontrati prima. È un confronto senza memoria tattica, in cui conteranno molto la lettura reciproca dei primi game e il modo in cui ciascuno riuscirà a imporre i propri tempi fin dall'avvio.
