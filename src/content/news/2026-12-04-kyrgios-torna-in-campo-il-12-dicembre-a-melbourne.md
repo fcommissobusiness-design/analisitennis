@@ -1,10 +1,10 @@
 ---
 titolo: "Kyrgios torna in campo il 12 dicembre a Melbourne"
 sommario: "Nick Kyrgios annuncia il rientro agonistico il 12 dicembre 2026 a Melbourne, in un evento a squadre dopo la squalifica per doping."
-data: "2026-12-12"
+data: "2026-12-04"
 autore: "Redazione AnalisiTennis"
 categoria: "rientro"
-chiave: "2026-12-12-rientro-australian-open-nick-kyrgios"
+chiave: "2026-12-04-rientro-australian-open-nick-kyrgios"
 fonte_nome: "France24 (AFP)"
 fonte_url: "https://www.france24.com/en/live-news/20261204-kyrgios-set-for-comeback-from-doping-ban-at-low-level-australia-event"
 tag:
