@@ -23,7 +23,12 @@ from __future__ import annotations
 import json, os, sys
 
 # Property GA4 di AnalisiTennis (override via env GA4_PROPERTY_ID).
-PROPERTY_ID = os.environ.get('GA4_PROPERTY_ID', '560566482')
+# NB: `or` e non il default di .get(): su GitHub Actions la variabile
+# vars.GA4_PROPERTY_ID non impostata arriva come STRINGA VUOTA (la chiave
+# esiste), e con .get('...', default) la stringa vuota vince sul default,
+# producendo .../properties/:runReport -> 404. Con `or` il vuoto ricade sul
+# valore giusto.
+PROPERTY_ID = os.environ.get('GA4_PROPERTY_ID') or '560566482'
 GA4_API = f'https://analyticsdata.googleapis.com/v1beta/properties/{PROPERTY_ID}:runReport'
 SCOPES = ['https://www.googleapis.com/auth/analytics.readonly']
 LOOKBACK_DAYS = 7
