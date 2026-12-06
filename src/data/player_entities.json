@@ -284,6 +284,14 @@
 "wikidata": "Q106294729",
 "wikipedia": "https://it.wikipedia.org/wiki/Alice_Tubello"
 },
+"a-vasilev": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q136126413",
+"https://en.wikipedia.org/wiki/Alexander_Vasilev_%28tennis%29"
+],
+"wikidata": "Q136126413",
+"wikipedia": "https://en.wikipedia.org/wiki/Alexander_Vasilev_%28tennis%29"
+},
 "a-zolotareva": {
 "sameAs": [
 "https://www.wikidata.org/wiki/Q110724841",
@@ -595,6 +603,15 @@
 ],
 "wikidata": "Q56223431",
 "wikipedia": "https://it.wikipedia.org/wiki/Borna_Gojo"
+},
+"b-sanchez-martinez": {
+"image": "File:Benito Sanchez 1603223.jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q135940295",
+"https://en.wikipedia.org/wiki/Benito_Sanchez_Martinez"
+],
+"wikidata": "Q135940295",
+"wikipedia": "https://en.wikipedia.org/wiki/Benito_Sanchez_Martinez"
 },
 "barbora-krejcikova": {
 "image": "File:Barbora Krejčíková (2023 US Open) 03 (cropped).jpg",
@@ -2687,6 +2704,14 @@
 "wikidata": "Q132101756",
 "wikipedia": "https://en.wikipedia.org/wiki/Maaya_Rajeshwaran_Revathi"
 },
+"m-ribecai": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q142177094",
+"https://en.wikipedia.org/wiki/Michele_Ribecai"
+],
+"wikidata": "Q142177094",
+"wikipedia": "https://en.wikipedia.org/wiki/Michele_Ribecai"
+},
 "m-sakkari": {
 "image": "File:Maria Sakkari (2023 DC Open) 01a (cropped).jpg",
 "sameAs": [
@@ -3144,6 +3169,14 @@
 ],
 "wikidata": "Q140381690",
 "wikipedia": "https://en.wikipedia.org/wiki/Pedro_Vives_Marcos"
+},
+"pa-tsitsipas": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q136791478",
+"https://en.wikipedia.org/wiki/Pavlos_Tsitsipas"
+],
+"wikidata": "Q136791478",
+"wikipedia": "https://en.wikipedia.org/wiki/Pavlos_Tsitsipas"
 },
 "pablo-carreno-busta": {
 "image": "File:Carreno Busta RG19 (11) (48199369451).jpg",
