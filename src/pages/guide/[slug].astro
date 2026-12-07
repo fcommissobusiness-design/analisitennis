@@ -16,6 +16,18 @@ const { Content } = await guida.render();
 const d = guida.data;
 const site = 'https://analisitennis.it';
 
+// Guide correlate: risolvo gli slug dichiarati in frontmatter a {slug, titolo}.
+// Ignoro gli slug inesistenti o non pubblicati (robusto ai refusi).
+const correlateSlugs = Array.isArray(d.correlate) ? d.correlate : [];
+let correlate = [];
+if (correlateSlugs.length) {
+  const tutteGuide = await getCollection('guide', ({ data }) => data.pubblicato !== false);
+  const titoloBySlug = new Map(tutteGuide.map(g => [g.slug, g.data.titolo]));
+  correlate = correlateSlugs
+    .filter(s => s !== guida.slug && titoloBySlug.has(s))
+    .map(s => ({ slug: s, titolo: titoloBySlug.get(s) }));
+}
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -73,6 +85,17 @@ const faqSchema = faqItems.length ? {
                   <p style="margin-top: 8px;">{f.a}</p>
                 </details>
               ))}
+            </section>
+          )}
+
+          {correlate.length > 0 && (
+            <section class="guida-correlate" style="margin-top: 32px;">
+              <h2>Guide correlate</h2>
+              <ul>
+                {correlate.map(g => (
+                  <li><a href={`/guide/${g.slug}`}>{g.titolo}</a></li>
+                ))}
+              </ul>
             </section>
           )}
 

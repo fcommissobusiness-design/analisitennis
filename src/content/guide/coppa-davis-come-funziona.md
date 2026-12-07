@@ -5,6 +5,10 @@ sommario: "La Coppa Davis è il più importante torneo di tennis a squadre nazio
 ordine: 20
 aggiornato: "2026-11-24"
 pubblicato: true
+correlate:
+  - "billie-jean-king-cup-come-funziona"
+  - "united-cup-come-funziona"
+  - "laver-cup-come-funziona"
 faq:
   - q: "Cos'è la Coppa Davis?"
     a: "La Coppa Davis è il più importante torneo di tennis maschile per squadre nazionali. Nasce nel 1900 ed è organizzata dalla Federazione Internazionale Tennis (ITF). A differenza dei tornei individuali, qui i giocatori non competono per sé stessi ma per la propria nazione: ogni sfida è un confronto tra due Paesi, deciso da una serie di partite di singolare e di doppio."

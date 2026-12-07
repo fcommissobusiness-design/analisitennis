@@ -5,6 +5,10 @@ sommario: "Il più importante torneo a squadre nazionali del tennis femminile, e
 ordine: 23
 aggiornato: "2026-12-06"
 pubblicato: true
+correlate:
+  - "coppa-davis-come-funziona"
+  - "laver-cup-come-funziona"
+  - "united-cup-come-funziona"
 faq:
   - q: "Cos'è la Billie Jean King Cup?"
     a: "La Billie Jean King Cup è la massima competizione a squadre nazionali del tennis femminile, organizzata dalla Federazione Internazionale Tennis. È l'equivalente femminile della Coppa Davis: le nazioni si affrontano schierando le proprie giocatrici in incontri di singolare e doppio. Fino al 2020 si chiamava Fed Cup, ed è una delle manifestazioni a squadre più antiche e prestigiose dello sport."

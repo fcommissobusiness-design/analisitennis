@@ -5,6 +5,10 @@ sommario: "L'evento misto a squadre nazionali che inaugura l'anno tennistico: co
 ordine: 22
 aggiornato: "2026-12-06"
 pubblicato: true
+correlate:
+  - "coppa-davis-come-funziona"
+  - "laver-cup-come-funziona"
+  - "billie-jean-king-cup-come-funziona"
 faq:
   - q: "Come funziona la United Cup?"
     a: "La United Cup è un torneo a squadre nazionali miste: ogni Paese schiera uomini e donne nella stessa formazione. Si gioca in Australia all'inizio di gennaio e apre la stagione tennistica. Le nazioni vengono divise in gironi e ogni sfida tra due squadre si decide con tre incontri: un singolare maschile, un singolare femminile e un doppio misto. Si passa il turno vincendo il girone, poi si procede a eliminazione diretta fino alla finale."

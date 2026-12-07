@@ -5,6 +5,10 @@ sommario: "L'evento a squadre che mette l'Europa contro il resto del mondo: come
 ordine: 21
 aggiornato: "2026-12-06"
 pubblicato: true
+correlate:
+  - "coppa-davis-come-funziona"
+  - "united-cup-come-funziona"
+  - "billie-jean-king-cup-come-funziona"
 faq:
   - q: "Come funziona la Laver Cup?"
     a: "La Laver Cup è un torneo a squadre che oppone il Team Europe al Team World, la formazione del resto del mondo. Ogni squadra schiera sei giocatori e la sfida dura tre giorni, dal venerdì alla domenica. Ogni giornata prevede tre singolari e un doppio, per un totale di dodici match. Vince la squadra che raggiunge per prima 13 punti sui 24 complessivi in palio."

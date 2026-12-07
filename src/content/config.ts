@@ -177,6 +177,10 @@ const guide = defineCollection({
       q: z.string(),
       a: z.string(),
     })).optional(),
+    // Guide correlate: elenco di slug di altre guide. Se presente, la pagina
+    // mostra un blocco "Guide correlate" con i link interni (cluster topico
+    // per utenti, Google e motori AI). Gli slug inesistenti sono ignorati.
+    correlate: z.array(z.string()).optional(),
   }),
 });
 
