@@ -67,9 +67,15 @@ fi
 log_section "[SETUP 0] Fetch palinsesto (se manca)"
 cd "$BACKEND"
 if [ ! -f "fixtures_${OGGI}.json" ]; then
-    python3 fetch_fixtures.py "$OGGI" 2>&1 | tee -a "$LOG" || {
-        log "ERRORE fetch_fixtures"; exit 75
-    }
+    # Con la pipe il codice d'uscita e' quello di tee: leggere PIPESTATUS,
+    # altrimenti un'API giu' sembra una giornata senza partite.
+    python3 fetch_fixtures.py "$OGGI" 2>&1 | tee -a "$LOG"
+    if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+        log "!! API TENNIS KO: nessun palinsesto per $OGGI."
+        log "!! Non e' una giornata vuota: senza fixtures non si possono"
+        log "!! generare pronostici. Controllare l'abbonamento su api-tennis.com."
+        exit 75
+    fi
 else
     log "Palinsesto gia' presente: fixtures_${OGGI}.json"
 fi

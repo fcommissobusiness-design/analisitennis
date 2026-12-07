@@ -154,7 +154,14 @@ log_section "[BLOCCO 1] Fondamenta rapide (fixtures + standings + H2H)"
 cd "$BACKEND"
 
 # 1a. fetch palinsesto (asset backend, non pubblica)
-python3 fetch_fixtures.py "$OGGI" 2>&1 | tee -a "$LOG" || log "WARN fetch_fixtures"
+# NB: con la pipe il codice d'uscita e' quello di tee (sempre 0), quindi va
+# letto PIPESTATUS, altrimenti un fallimento dell'API passa inosservato.
+API_KO=0
+python3 fetch_fixtures.py "$OGGI" 2>&1 | tee -a "$LOG"
+if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+    API_KO=1
+    log "WARN fetch_fixtures: palinsesto NON aggiornato (vedi [API-KO] sopra)"
+fi
 
 # 1b. classifiche ATP/WTA
 python3 fetch_standings.py 2>&1 | tee -a "$LOG" || log "WARN fetch_standings"
@@ -361,6 +368,11 @@ esac
 # REPORT FINALE
 # ============================================================
 log_section "REPORT Fase A v2 - $(date)"
+if [ "${API_KO:-0}" -ne 0 ]; then
+    log "!! API TENNIS KO: palinsesto e classifiche NON aggiornati."
+    log "!! Senza API non ci sono fixtures, quindi la Fase B non produce"
+    log "!! pronostici. Controllare l'abbonamento su api-tennis.com."
+fi
 log "Blocco 1 (classifiche + H2H):           $STATO_BLOCCO_1 ${COMMIT_1}"
 log "Blocco 2 (news + entities + recap):     $STATO_BLOCCO_2 ${COMMIT_2}"
 log "Blocco 3 (profili prioritari):          $STATO_BLOCCO_3 ${COMMIT_3}"

@@ -41,11 +41,32 @@ def _correggi_nome_torneo(m):
     return m
 
 
+class ApiTennisError(RuntimeError):
+    """L'API ha risposto HTTP 200 ma con un errore nel corpo.
+
+    API Tennis non usa i codici HTTP per gli errori di account: quando la
+    chiave e' scaduta o non pagata risponde 200 con
+    {"error":"1","result":[{"msg":"Please make the payment...","cod":1006}]}.
+    Senza questo controllo l'oggetto di errore finiva salvato come se fosse un
+    match, la pipeline usciva con codice 0 e il guasto appariva come
+    "nessuna novita'" (visto il 06-07/12/2026, cod 1006).
+    """
+
+
 def fetch(method, **params):
     params.update(method=method, APIkey=K)
     r = requests.get(BASE, params=params, timeout=30)
     r.raise_for_status()
-    return r.json()
+    data = r.json()
+    # L'API segnala l'errore con error != "0" e un result che contiene 'cod'.
+    if isinstance(data, dict) and str(data.get('error', '0')) not in ('0', ''):
+        res = data.get('result')
+        det = res[0] if isinstance(res, list) and res and isinstance(res[0], dict) else {}
+        raise ApiTennisError(
+            f"API Tennis ha rifiutato la richiesta '{method}': "
+            f"{det.get('msg') or data.get('error')} (cod {det.get('cod')})"
+        )
+    return data
 
 
 def fetch_fixtures(d=None):
@@ -59,7 +80,16 @@ def fetch_fixtures(d=None):
 
 if __name__ == '__main__':
     d = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
-    matches = fetch_fixtures(d)
     out = Path(__file__).parent / f'fixtures_{d}.json'
+    try:
+        matches = fetch_fixtures(d)
+    except ApiTennisError as e:
+        # Niente scrittura: meglio nessun file (o quello vecchio) che un file
+        # con dentro l'errore, che a valle passa per un palinsesto vuoto.
+        print(f'[API-KO] {e}', file=sys.stderr)
+        print('[API-KO] palinsesto NON aggiornato: controllare l\'abbonamento '
+              'su api-tennis.com. Pronostici e classifiche restano ai dati '
+              'precedenti.', file=sys.stderr)
+        sys.exit(1)
     out.write_text(json.dumps(matches, indent=2, ensure_ascii=False))
     print(f'Salvati {len(matches)} match in {out}')
