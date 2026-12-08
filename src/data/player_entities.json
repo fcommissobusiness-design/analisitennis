@@ -1049,6 +1049,14 @@
 "wikidata": "Q120751132",
 "wikipedia": null
 },
+"d-siniakov": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q102228004",
+"https://en.wikipedia.org/wiki/Daniel_Siniakov"
+],
+"wikidata": "Q102228004",
+"wikipedia": "https://en.wikipedia.org/wiki/Daniel_Siniakov"
+},
 "d-svrcina": {
 "image": "File:2022 Roland Garros Qualifying Tournament - 73 Dalibor Svrčina (cropped).jpg",
 "sameAs": [
@@ -1500,6 +1508,14 @@
 ],
 "wikidata": "Q121300724",
 "wikipedia": "https://en.wikipedia.org/wiki/Gina_Feistel"
+},
+"g-hussey": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q126943969",
+"https://en.wikipedia.org/wiki/Giles_Hussey_%28tennis%29"
+],
+"wikidata": "Q126943969",
+"wikipedia": "https://en.wikipedia.org/wiki/Giles_Hussey_%28tennis%29"
 },
 "g-kravchenko": {
 "sameAs": [
