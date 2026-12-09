@@ -227,14 +227,40 @@ def _evento_gia_coperto(titolo, data_fatto):
     return None
 
 
-def scopri(data_iso):
+def _scopri_una_volta(data_iso, tentativo):
+    """Un singolo giro di scoperta. Logga SEMPRE la dimensione della risposta:
+    senza quel dato uno zero e' indiagnosticabile a posteriori (una ricerca
+    che non ha trovato nulla e una chiamata fallita scrivono la stessa riga)."""
     txt = _claude_call(PROMPT_SCOPERTA.format(data=data_iso), timeout=600, web=True)
+    print(f'[news] scoperta tentativo {tentativo}: risposta {len(txt or "")} caratteri',
+          flush=True)
     try:
         items = _estrai_json(txt, array=True)
     except Exception as e:
-        print(f'[news] scoperta: nessun JSON valido ({e})', flush=True)
+        print(f'[news] scoperta tentativo {tentativo}: nessun JSON valido ({e})',
+              flush=True)
         return []
-    out = [i for i in items if i.get('headline') and i.get('sources')]
+    return [i for i in items if i.get('headline') and i.get('sources')]
+
+
+def scopri(data_iso):
+    """Scoperta notizie, con un secondo tentativo se il primo torna a mani vuote.
+
+    La scoperta e' una singola chiamata non deterministica: a parita' di
+    prompt un giro puo' rispondere con una lista vuota mentre notizie vere
+    esistono (visto il 09 e 10/12/2026: il report diceva "scoperte 0" e la
+    stessa chiamata rifatta a mano trovava i forfait di Tsitsipas e Fonseca).
+    Uno zero senza ritentativo era indistinguibile da "non e' successo nulla".
+    Il secondo giro non abbassa l'asta: verifica, gate e dedup restano quelli.
+    """
+    out = _scopri_una_volta(data_iso, 1)
+    if not out:
+        print('[news] zero candidate al primo giro: ritento una volta '
+              '(la scoperta non e\' deterministica)', flush=True)
+        out = _scopri_una_volta(data_iso, 2)
+        if not out:
+            print('[news] zero candidate anche al secondo giro: '
+                  'con due giri a vuoto lo zero e\' credibile', flush=True)
     print(f'[news] scoperte {len(out)} notizie candidate', flush=True)
     return out
 
