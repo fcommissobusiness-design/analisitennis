@@ -230,6 +230,14 @@
 "wikidata": "Q120751040",
 "wikipedia": null
 },
+"a-sanchez-quilez": {
+"sameAs": [
+"https://www.wikidata.org/wiki/Q140619757",
+"https://en.wikipedia.org/wiki/Alejo_S%C3%A1nchez_Qu%C3%ADlez"
+],
+"wikidata": "Q140619757",
+"wikipedia": "https://en.wikipedia.org/wiki/Alejo_S%C3%A1nchez_Qu%C3%ADlez"
+},
 "a-santillan": {
 "image": "File:2017 US Open Tennis - Qualifying Rounds - Akira Santillan (AUS) def. Uladzimir Ignatik (BLR) (36213145704).jpg",
 "sameAs": [
@@ -1349,6 +1357,15 @@
 ],
 "wikidata": "Q26924390",
 "wikipedia": "https://it.wikipedia.org/wiki/Felipe_Meligeni_Alves"
+},
+"f-misolic": {
+"image": "File:Misolic WMQ22 (10) (52191620475).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q111995880",
+"https://it.wikipedia.org/wiki/Filip_Misolic"
+],
+"wikidata": "Q111995880",
+"wikipedia": "https://it.wikipedia.org/wiki/Filip_Misolic"
 },
 "f-romano": {
 "sameAs": [
