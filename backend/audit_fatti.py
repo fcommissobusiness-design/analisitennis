@@ -216,10 +216,14 @@ def controlla(a: Audit):
     # Qui cerchiamo solo i termini inequivocabili, e saltiamo le occorrenze
     # negate, perche' la riga editoriale del sito dice proprio di scrivere
     # "senza quote, senza linguaggio da scommesse".
-    # "quota" entra solo se accompagnata da un numero, cioe' quando e' davvero
-    # una quota da bookmaker e non l'altitudine di Queretaro o di Cali.
+    # "quota" + un numero NON basta: in italiano "a quota 183 centimetri" o
+    # "la prima squadra a toccare quota 13" sono soglie, non scommesse. Il
+    # segno vero di una quota da bookmaker e' il DECIMALE (1.85, 2,10): le
+    # quote intere praticamente non esistono, le soglie sono sempre intere.
+    # Senza questa distinzione il gate bocciava 4 contenuti scritti in
+    # italiano corretto e metteva l'esito a NON PULITO (fix 11/12/2026).
     VIETATE = re.compile(r'\b(bookmaker|schedina|multipla|value bet|stake|'
-                         r'scommess\w*|quot[ae] (a |di )?\d)', re.I)
+                         r'scommess\w*|quot[ae] (?:a |di )?\d+[.,]\d)', re.I)
     NEGATA = re.compile(r'(senza|nessun\w*|niente|mai|non|anziche|invece di)\s+'
                         r'[\w\s,]{0,30}$', re.I)
     for d in (ART, GIOC, TORN, GUIDE):
