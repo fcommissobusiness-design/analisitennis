@@ -224,6 +224,20 @@ const faqSchema = faqItems.length >= 2 ? {
           </section>
         )}
 
+        {profilesEn[d.slug_profilo] && (
+          <p class="profilo-en">
+            {/* Link VISIBILE alla versione inglese. Prima c'era solo
+                l'hreflang nell'head, e Search Console il 10/12/2026 diceva
+                "Nessuna pagina di referral rilevata": dopo cinque settimane
+                Google non aveva mai scoperto le pagine EN. L'hreflang dichiara
+                la relazione fra due pagine, non serve a farle trovare: per
+                quello serve un link seguibile. */}
+            <a href={`/en/players/${d.slug_profilo}`} hreflang="en" lang="en">
+              Read this profile in English
+            </a>
+          </p>
+        )}
+
         <ConsigliatiTennis contesto="profilo" superficie={d.superficie_preferita || ''} seed={d.slug_profilo} />
 
         <SupportaRedazione stile="breve" />
@@ -250,6 +264,11 @@ const faqSchema = faqItems.length >= 2 ? {
 </Base>
 
 <style>
+  .profilo-en {
+    margin: 28px 0 0;
+    font-size: 0.92rem;
+  }
+  .profilo-en a { color: var(--brand-verde-scuro, #1e9c37); }
   .profilo-stats {
     display: flex;
     flex-wrap: wrap;
