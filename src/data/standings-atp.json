@@ -1,6 +1,7 @@
 {
   "circuito": "ATP",
-  "aggiornato_il": "2026-12-04T22:55",
+  "aggiornato_il": "2026-12-10T16:23",
+  "fonte": "Tennis Explorer",
   "righe": [
     {
       "place": 1,
@@ -34,7 +35,7 @@
       "place": 5,
       "player": "Daniil Medvedev",
       "points": "4220",
-      "country": "World",
+      "country": "Russia",
       "movement": "same"
     },
     {
@@ -42,14 +43,14 @@
       "player": "Arthur Fils",
       "points": "3825",
       "country": "France",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 7,
       "player": "Flavio Cobolli",
       "points": "3680",
       "country": "Italy",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 8,
@@ -63,77 +64,77 @@
       "player": "Taylor Fritz",
       "points": "3300",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 10,
       "player": "Rafael Jodar",
       "points": "3234",
       "country": "Spain",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 11,
       "player": "Alex De Minaur",
       "points": "3170",
       "country": "Australia",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 12,
       "player": "Novak Djokovic",
       "points": "2940",
       "country": "Serbia",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 13,
       "player": "Tommy Paul",
       "points": "2925",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 14,
       "player": "Jiri Lehecka",
       "points": "2540",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 15,
       "player": "Jakub Mensik",
       "points": "2500",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 16,
       "player": "Alejandro Davidovich Fokina",
       "points": "2500",
       "country": "Spain",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 17,
       "player": "Felix Auger-Aliassime",
       "points": "2465",
       "country": "Canada",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 18,
       "player": "Casper Ruud",
       "points": "2435",
       "country": "Norway",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 19,
       "player": "Brandon Nakashima",
       "points": "2360",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 20,
@@ -154,42 +155,42 @@
       "player": "Learner Tien",
       "points": "2145",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 23,
       "player": "Andrey Rublev",
       "points": "2085",
-      "country": "World",
-      "movement": "down"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 24,
       "player": "Karen Khachanov",
       "points": "1980",
-      "country": "World",
-      "movement": "up"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 25,
       "player": "Alexander Bublik",
       "points": "1885",
       "country": "Kazakhstan",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 26,
       "player": "Valentin Vacherot",
       "points": "1790",
       "country": "Monaco",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 27,
       "player": "Lorenzo Musetti",
       "points": "1785",
       "country": "Italy",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 28,
@@ -210,7 +211,7 @@
       "player": "Hubert Hurkacz",
       "points": "1625",
       "country": "Poland",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 31,
@@ -224,21 +225,21 @@
       "player": "Ignacio Buse",
       "points": "1495",
       "country": "Peru",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 33,
       "player": "Luca van Assche",
       "points": "1492",
       "country": "France",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 34,
       "player": "Arthur Fery",
       "points": "1485",
-      "country": "United Kingdom",
-      "movement": "down"
+      "country": "Great Britain",
+      "movement": "same"
     },
     {
       "place": 35,
@@ -252,126 +253,126 @@
       "player": "Stefanos Tsitsipas",
       "points": "1430",
       "country": "Greece",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 37,
       "player": "Matteo Arnaldi",
       "points": "1321",
       "country": "Italy",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 38,
       "player": "Ugo Humbert",
       "points": "1320",
       "country": "France",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 39,
       "player": "Jan-Lennard Struff",
       "points": "1296",
       "country": "Germany",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 40,
       "player": "Botic Van De Zandschulp",
       "points": "1280",
       "country": "Netherlands",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 41,
       "player": "Nuno Borges",
       "points": "1241",
       "country": "Portugal",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 42,
       "player": "Matteo Berrettini",
       "points": "1223",
       "country": "Italy",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 43,
       "player": "Daniel Merida Aguilar",
       "points": "1220",
       "country": "Spain",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 44,
       "player": "Zizou Bergs",
       "points": "1220",
       "country": "Belgium",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 45,
       "player": "Quentin Halys",
       "points": "1214",
       "country": "France",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 46,
       "player": "Joao Fonseca",
       "points": "1200",
       "country": "Brazil",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 47,
       "player": "Agustin Tirante Thiago",
       "points": "1197",
       "country": "Argentina",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 48,
       "player": "Arthur Gea",
       "points": "1146",
       "country": "France",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 49,
       "player": "Mariano Navone",
       "points": "1095",
       "country": "Argentina",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 50,
       "player": "Tallon Griekspoor",
       "points": "1075",
       "country": "Netherlands",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 51,
       "player": "Denis Shapovalov",
       "points": "1055",
       "country": "Canada",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 52,
       "player": "Cameron Norrie",
       "points": "1045",
-      "country": "United Kingdom",
-      "movement": "up"
+      "country": "Great Britain",
+      "movement": "same"
     },
     {
       "place": 53,
       "player": "Sebastian Baez",
       "points": "1040",
       "country": "Argentina",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 54,
@@ -392,189 +393,189 @@
       "player": "Jaime Faria",
       "points": "941",
       "country": "Portugal",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 57,
       "player": "Arthur Rinderknech",
       "points": "920",
       "country": "France",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 58,
       "player": "Tomas Machac",
       "points": "899",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 59,
       "player": "Adrian Mannarino",
       "points": "898",
       "country": "France",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 60,
       "player": "Daniel Vallejo Adolfo",
       "points": "897",
       "country": "Paraguay",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 61,
       "player": "Mattia Bellucci",
       "points": "879",
       "country": "Italy",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 62,
       "player": "Fabian Marozsan",
       "points": "875",
       "country": "Hungary",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 63,
       "player": "Miomir Kecmanovic",
       "points": "871",
       "country": "Serbia",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 64,
       "player": "Rinky Hijikata",
       "points": "848",
       "country": "Australia",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 65,
       "player": "Camilo Ugo Carabelli",
       "points": "845",
       "country": "Argentina",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 66,
       "player": "Yannick Hanfmann",
       "points": "835",
       "country": "Germany",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 67,
       "player": "Ethan Quinn",
       "points": "831",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 68,
       "player": "Vit Kopriva",
       "points": "828",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 69,
       "player": "Facundo Diaz Acosta",
       "points": "828",
       "country": "Argentina",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 70,
       "player": "Jaume Munar",
       "points": "825",
       "country": "Spain",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 71,
       "player": "Martin Landaluce",
       "points": "822",
       "country": "Spain",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 72,
       "player": "Daniel Altmaier",
       "points": "822",
       "country": "Germany",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 73,
       "player": "Alex Molcan",
       "points": "820",
       "country": "Slovakia",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 74,
       "player": "Roman Safiullin",
       "points": "807",
-      "country": "World",
-      "movement": "down"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 75,
       "player": "Terence Atmane",
       "points": "787",
       "country": "France",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 76,
       "player": "Pablo Carreno-Busta",
       "points": "773",
       "country": "Spain",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 77,
       "player": "Zachary Svajda",
       "points": "759",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 78,
       "player": "Hamad Medjedovic",
       "points": "751",
       "country": "Serbia",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 79,
       "player": "Andres Burruchaga Roman",
       "points": "735",
       "country": "Argentina",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 80,
       "player": "Titouan Droguet",
       "points": "732",
       "country": "France",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 81,
       "player": "Kamil Majchrzak",
       "points": "725",
       "country": "Poland",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 82,
       "player": "Nikoloz Basilashvili",
       "points": "696",
       "country": "Georgia",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 83,
@@ -588,119 +589,119 @@
       "player": "Aleksandar Kovacevic",
       "points": "693",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 85,
-      "player": "Coleman Wong Chak Lam",
+      "player": "Coleman Wong",
       "points": "692",
       "country": "Hong Kong",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 86,
       "player": "Kyrian Jacquet",
       "points": "688",
       "country": "France",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 87,
       "player": "Thiago Seyboth Wild",
       "points": "680",
       "country": "Brazil",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 88,
       "player": "Dino Prizmic",
       "points": "679",
       "country": "Croatia",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 89,
       "player": "Toby Samuel",
       "points": "679",
-      "country": "United Kingdom",
-      "movement": "down"
+      "country": "Great Britain",
+      "movement": "same"
     },
     {
       "place": 90,
       "player": "Jacob Fearnley",
       "points": "671",
-      "country": "United Kingdom",
-      "movement": "down"
+      "country": "Great Britain",
+      "movement": "same"
     },
     {
       "place": 91,
       "player": "Damir Dzumhur",
       "points": "661",
-      "country": "Bosnia and Herzegovina",
-      "movement": "down"
+      "country": "Bosnia and Herzeg.",
+      "movement": "same"
     },
     {
       "place": 92,
       "player": "Marco Trungelliti",
       "points": "660",
       "country": "Argentina",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 93,
       "player": "Benjamin Bonzi",
       "points": "657",
       "country": "France",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 94,
       "player": "Yunchaokete Bu",
       "points": "646",
       "country": "China",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 95,
       "player": "Jenson Brooksby",
       "points": "638",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 96,
       "player": "Marcos Giron",
       "points": "638",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 97,
       "player": "Otto Virtanen",
       "points": "634",
       "country": "Finland",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 98,
       "player": "Zsombor Piros",
       "points": "624",
       "country": "Hungary",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 99,
       "player": "Adam Walton",
       "points": "619",
       "country": "Australia",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 100,
       "player": "Michael Zheng",
       "points": "616",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "circuito": "WTA",
-  "aggiornato_il": "2026-12-04T22:55",
+  "aggiornato_il": "2026-12-10T16:24",
+  "fonte": "Tennis Explorer",
   "righe": [
     {
       "place": 1,
@@ -13,15 +14,15 @@
       "place": 2,
       "player": "Mirra Andreeva",
       "points": "7806",
-      "country": "World",
-      "movement": "down"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 3,
       "player": "Aryna Sabalenka",
       "points": "6685",
-      "country": "World",
-      "movement": "up"
+      "country": "Belarus",
+      "movement": "same"
     },
     {
       "place": 4,
@@ -49,21 +50,21 @@
       "player": "Linda Noskova",
       "points": "4743",
       "country": "Czech Republic",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 8,
       "player": "Karolina Muchova",
       "points": "4665",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 9,
       "player": "Iga Swiatek",
       "points": "4188",
       "country": "Poland",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 10,
@@ -76,13 +77,13 @@
       "place": 11,
       "player": "Diana Shnaider",
       "points": "3238",
-      "country": "World",
-      "movement": "down"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 12,
       "player": "Maja Chwalinska",
-      "points": "3001",
+      "points": "2987",
       "country": "Poland",
       "movement": "same"
     },
@@ -91,147 +92,147 @@
       "player": "Iva Jovic",
       "points": "2941",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 14,
       "player": "Elise Mertens",
       "points": "2540",
       "country": "Belgium",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 15,
       "player": "Alexandra Eala",
       "points": "2392",
       "country": "Philippines",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 16,
-      "player": "Sorana Cirstea",
+      "player": "Sorana-Mihaela Cirstea",
       "points": "2386",
       "country": "Romania",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 17,
       "player": "Naomi Osaka",
       "points": "2315",
       "country": "Japan",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 18,
       "player": "Leylah Fernandez",
       "points": "2201",
       "country": "Canada",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 19,
       "player": "Madison Keys",
       "points": "2175",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 20,
       "player": "Belinda Bencic",
       "points": "2168",
       "country": "Switzerland",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 21,
       "player": "Victoria Mboko",
       "points": "2143",
       "country": "Canada",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 22,
       "player": "Qinwen Zheng",
       "points": "2017",
       "country": "China",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 23,
       "player": "Amanda Anisimova",
       "points": "1963",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 24,
       "player": "Marie Bouzkova",
       "points": "1959",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 25,
       "player": "Jelena Ostapenko",
       "points": "1916",
       "country": "Latvia",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 26,
       "player": "Anna Kalinskaya",
       "points": "1913",
-      "country": "World",
-      "movement": "up"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 27,
       "player": "Emma Navarro",
       "points": "1819",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 28,
       "player": "Anastasia Potapova",
       "points": "1814",
       "country": "Austria",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 29,
       "player": "Maria Sakkari",
       "points": "1779",
       "country": "Greece",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 30,
       "player": "Nikola Bartunkova",
       "points": "1711",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 31,
       "player": "Ann Li",
       "points": "1681",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 32,
       "player": "Ekaterina Alexandrova",
       "points": "1641",
-      "country": "World",
-      "movement": "down"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 33,
       "player": "Sara Bejlek",
       "points": "1614",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 34,
@@ -252,7 +253,7 @@
       "player": "Peyton Stearns",
       "points": "1316",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 37,
@@ -266,28 +267,28 @@
       "player": "Xinyu Wang",
       "points": "1288",
       "country": "China",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 39,
       "player": "Donna Vekic",
       "points": "1281",
       "country": "Croatia",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 40,
       "player": "Liudmila Samsonova",
       "points": "1234",
-      "country": "World",
-      "movement": "down"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 41,
       "player": "Ashlyn Krueger",
       "points": "1233",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 42,
@@ -301,357 +302,357 @@
       "player": "Magda Linette",
       "points": "1176",
       "country": "Poland",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 44,
       "player": "Cristina Bucsa",
       "points": "1176",
       "country": "Spain",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 45,
-      "player": "Kamilla Rakhimova",
-      "points": "1164",
-      "country": "Uzbekistan",
-      "movement": "up"
-    },
-    {
-      "place": 46,
       "player": "Hailey Baptiste",
       "points": "1153",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 47,
+      "place": 46,
       "player": "Katerina Siniakova",
       "points": "1143",
       "country": "Czech Republic",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 48,
+      "place": 47,
       "player": "Kimberly Birrell",
       "points": "1137",
       "country": "Australia",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 49,
+      "place": 48,
       "player": "Barbora Krejcikova",
       "points": "1133",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 49,
+      "player": "Katie Boulter",
+      "points": "1125",
+      "country": "Great Britain",
+      "movement": "same"
     },
     {
       "place": 50,
-      "player": "Katie Boulter",
-      "points": "1125",
-      "country": "United Kingdom",
-      "movement": "up"
+      "player": "Sonay Kartal",
+      "points": "1124",
+      "country": "Great Britain",
+      "movement": "same"
     },
     {
       "place": 51,
       "player": "Magdalena Frech",
       "points": "1110",
       "country": "Poland",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 52,
       "player": "Karolina Pliskova",
       "points": "1105",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 53,
-      "player": "Sonay Kartal",
-      "points": "1097",
-      "country": "United Kingdom",
-      "movement": "up"
-    },
-    {
-      "place": 54,
       "player": "Lilli Tagger",
       "points": "1091",
       "country": "Austria",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 54,
+      "player": "Yulia Starodubtseva",
+      "points": "1090",
+      "country": "Ukraine",
+      "movement": "same"
     },
     {
       "place": 55,
-      "player": "Yuliia Starodubtseva",
-      "points": "1090",
-      "country": "Ukraine",
-      "movement": "up"
-    },
-    {
-      "place": 56,
       "player": "Anhelina Kalinina",
       "points": "1087",
       "country": "Ukraine",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 57,
+      "place": 56,
       "player": "Paula Badosa",
       "points": "1076",
       "country": "Spain",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 58,
+      "place": 57,
       "player": "Clara Tauson",
       "points": "1074",
       "country": "Denmark",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 59,
+      "place": 58,
       "player": "Alycia Parks",
       "points": "1064",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
+    },
+    {
+      "place": 59,
+      "player": "Kamilla Rakhimova",
+      "points": "1059",
+      "country": "Uzbekistan",
+      "movement": "same"
     },
     {
       "place": 60,
       "player": "Janice Tjen",
       "points": "1033",
       "country": "Indonesia",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 61,
       "player": "Zeynep Sonmez",
       "points": "1011",
       "country": "Turkey",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 62,
       "player": "Yulia Putintseva",
       "points": "1000",
       "country": "Kazakhstan",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 63,
       "player": "Lanlana Tararudee",
       "points": "1000",
       "country": "Thailand",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 64,
       "player": "Caty McNally",
       "points": "999",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 65,
       "player": "Tatjana Maria",
       "points": "996",
       "country": "Germany",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 66,
-      "player": "Tamara Korpatsch",
-      "points": "996",
-      "country": "Germany",
+      "player": "Claire Liu",
+      "points": "972",
+      "country": "USA",
       "movement": "same"
     },
     {
       "place": 67,
-      "player": "Claire Liu",
-      "points": "972",
-      "country": "USA",
-      "movement": "down"
-    },
-    {
-      "place": 68,
       "player": "Gabriela Ruse Elena",
       "points": "968",
       "country": "Romania",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 69,
+      "place": 68,
       "player": "Camila Osorio",
       "points": "953",
       "country": "Colombia",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 70,
+      "place": 69,
       "player": "Kaitlin Quevedo",
       "points": "937",
       "country": "Spain",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 71,
+      "place": 70,
       "player": "Maria Timofeeva",
       "points": "932",
       "country": "Uzbekistan",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 72,
+      "place": 71,
       "player": "Elisabetta Cocciaretto",
       "points": "931",
       "country": "Italy",
-      "movement": "down"
+      "movement": "same"
+    },
+    {
+      "place": 72,
+      "player": "Tamara Korpatsch",
+      "points": "930",
+      "country": "Germany",
+      "movement": "same"
     },
     {
       "place": 73,
-      "player": "Daria Kasatkina",
+      "player": "Darya Kasatkina",
       "points": "928",
       "country": "Australia",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 74,
       "player": "Anna Bondar",
       "points": "913",
       "country": "Hungary",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 75,
       "player": "Mayar Sherif",
       "points": "911",
       "country": "Egypt",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 76,
-      "player": "Bianca Andreescu",
+      "player": "Bianca Vanessa Andreescu",
       "points": "900",
       "country": "Canada",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 77,
-      "player": "Antonia Ruzic",
-      "points": "898",
-      "country": "Croatia",
-      "movement": "down"
+      "player": "Alina Korneeva",
+      "points": "895",
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 78,
-      "player": "Alina Korneeva",
-      "points": "895",
-      "country": "World",
-      "movement": "down"
-    },
-    {
-      "place": 79,
       "player": "Oleksandra Oliynykova",
       "points": "886",
       "country": "Ukraine",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 80,
+      "place": 79,
       "player": "Mananchaya Sawangkaew",
       "points": "886",
       "country": "Thailand",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 81,
+      "place": 80,
       "player": "Katie Volynets",
       "points": "874",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 82,
+      "place": 81,
       "player": "Jaqueline Cristian",
       "points": "869",
       "country": "Romania",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 83,
+      "place": 82,
       "player": "Xiyu Wang",
       "points": "868",
       "country": "China",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 83,
+      "player": "Antonia Ruzic",
+      "points": "867",
+      "country": "Croatia",
+      "movement": "same"
     },
     {
       "place": 84,
       "player": "Alina Charaeva",
       "points": "859",
       "country": "Armenia",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 85,
-      "player": "Harriet Dart",
-      "points": "854",
-      "country": "United Kingdom",
-      "movement": "up"
-    },
-    {
-      "place": 86,
       "player": "Tereza Valentova",
       "points": "853",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 86,
+      "player": "Harriet Dart",
+      "points": "853",
+      "country": "Great Britain",
+      "movement": "same"
     },
     {
       "place": 87,
       "player": "Polina Kudermetova",
       "points": "852",
       "country": "Uzbekistan",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 88,
       "player": "Aliaksandra Sasnovich",
       "points": "839",
-      "country": "World",
-      "movement": "down"
+      "country": "Belarus",
+      "movement": "same"
     },
     {
       "place": 89,
       "player": "Maya Joint",
       "points": "832",
       "country": "Australia",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 90,
       "player": "Taylor Townsend",
       "points": "831",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 91,
       "player": "Viktorija Golubic",
       "points": "831",
       "country": "Switzerland",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 92,
       "player": "Sinja Kraus",
       "points": "814",
       "country": "Austria",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 93,
       "player": "Darja Vidmanova",
       "points": "812",
       "country": "Czech Republic",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 94,
@@ -662,1445 +663,1445 @@
     },
     {
       "place": 95,
-      "player": "Fiona Ferro",
-      "points": "795",
-      "country": "France",
-      "movement": "down"
+      "player": "Shuai Zhang",
+      "points": "791",
+      "country": "China",
+      "movement": "same"
     },
     {
       "place": 96,
-      "player": "Petra Marcinko",
-      "points": "785",
-      "country": "Croatia",
-      "movement": "up"
+      "player": "Fiona Ferro",
+      "points": "782",
+      "country": "France",
+      "movement": "same"
     },
     {
       "place": 97,
       "player": "Francesca Jones",
       "points": "778",
-      "country": "United Kingdom",
-      "movement": "down"
+      "country": "Great Britain",
+      "movement": "same"
     },
     {
       "place": 98,
       "player": "Anna Blinkova",
       "points": "776",
       "country": "France",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 99,
       "player": "Anastasia Zakharova",
       "points": "772",
-      "country": "World",
-      "movement": "down"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 100,
       "player": "Dayana Yastremska",
       "points": "770",
       "country": "Ukraine",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 101,
       "player": "Jessica Bouzas Maneiro",
       "points": "769",
       "country": "Spain",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 102,
-      "player": "Leolia Jeanjean",
-      "points": "762",
-      "country": "France",
-      "movement": "down"
-    },
-    {
-      "place": 103,
       "player": "Leyre Romero Gormaz",
       "points": "761",
       "country": "Spain",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 104,
-      "player": "Shuai Zhang",
-      "points": "757",
-      "country": "China",
-      "movement": "up"
-    },
-    {
-      "place": 105,
+      "place": 103,
       "player": "Panna Udvardy",
       "points": "753",
       "country": "Hungary",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 106,
+      "place": 104,
       "player": "Solana Sierra",
       "points": "730",
       "country": "Argentina",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 105,
+      "player": "Kristina Liutova",
+      "points": "725",
+      "country": "Russia",
+      "movement": "same"
+    },
+    {
+      "place": 106,
+      "player": "Leolia Jeanjean",
+      "points": "714",
+      "country": "France",
+      "movement": "same"
     },
     {
       "place": 107,
-      "player": "Kristina Liutova",
-      "points": "725",
-      "country": "World",
-      "movement": "up"
+      "player": "Emma Raducanu",
+      "points": "709",
+      "country": "Great Britain",
+      "movement": "same"
     },
     {
       "place": 108,
-      "player": "Emma Raducanu",
-      "points": "709",
-      "country": "United Kingdom",
-      "movement": "up"
-    },
-    {
-      "place": 109,
       "player": "McCartney Kessler",
       "points": "699",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
+    },
+    {
+      "place": 109,
+      "player": "Petra Marcinko",
+      "points": "698",
+      "country": "Croatia",
+      "movement": "same"
     },
     {
       "place": 110,
-      "player": "Laura Samson",
-      "points": "697",
-      "country": "Czech Republic",
-      "movement": "up"
-    },
-    {
-      "place": 111,
       "player": "Lucrezia Stefanini",
       "points": "696",
       "country": "Italy",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 112,
-      "player": "Noma Noha Akugue",
-      "points": "694",
-      "country": "Germany",
-      "movement": "down"
-    },
-    {
-      "place": 113,
+      "place": 111,
       "player": "Hanne Vandewinkel",
       "points": "690",
       "country": "Belgium",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 114,
+      "place": 112,
       "player": "Julia Grabher",
       "points": "685",
       "country": "Austria",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 115,
+      "place": 113,
       "player": "Renata Zarazua",
       "points": "685",
       "country": "Mexico",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 114,
+      "player": "Laura Samson",
+      "points": "684",
+      "country": "Czech Republic",
+      "movement": "same"
+    },
+    {
+      "place": 115,
+      "player": "Lisa Pigato",
+      "points": "679",
+      "country": "Italy",
+      "movement": "same"
     },
     {
       "place": 116,
-      "player": "Sloane Stephens",
+      "player": "Sloane A. Stephens",
       "points": "675",
       "country": "USA",
       "movement": "same"
     },
     {
       "place": 117,
-      "player": "Lisa Pigato",
-      "points": "675",
-      "country": "Italy",
-      "movement": "up"
-    },
-    {
-      "place": 118,
       "player": "Katarzyna Kawa",
       "points": "672",
       "country": "Poland",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 118,
+      "player": "Noma Noha Akugue",
+      "points": "670",
+      "country": "Germany",
+      "movement": "same"
     },
     {
       "place": 119,
       "player": "Moyuka Uchijima",
       "points": "660",
       "country": "Japan",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 120,
-      "player": "Veronika Podrez",
-      "points": "654",
-      "country": "Ukraine",
-      "movement": "down"
+      "player": "Tatiana Prozorova",
+      "points": "648",
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 121,
-      "player": "Tatiana Prozorova",
+      "player": "Veronika Podrez",
       "points": "648",
-      "country": "World",
-      "movement": "down"
+      "country": "Ukraine",
+      "movement": "same"
     },
     {
       "place": 122,
       "player": "Oksana Selekhmeteva",
       "points": "647",
-      "country": "Spain",
-      "movement": "up"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 123,
       "player": "Mia Pohankova",
       "points": "645",
       "country": "Slovakia",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 124,
-      "player": "Elvina Kalieva",
-      "points": "638",
-      "country": "USA",
-      "movement": "down"
+      "player": "Clara Burel",
+      "points": "637",
+      "country": "France",
+      "movement": "same"
     },
     {
       "place": 125,
       "player": "Kayla Day",
       "points": "635",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 126,
       "player": "Alexandra Shubladze",
       "points": "629",
-      "country": "World",
-      "movement": "down"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 127,
-      "player": "Mary Stoiana",
-      "points": "616",
+      "player": "Elvina Kalieva",
+      "points": "624",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 128,
-      "player": "Elizara Yaneva",
-      "points": "615",
-      "country": "Bulgaria",
-      "movement": "down"
+      "player": "Mary Stoiana",
+      "points": "616",
+      "country": "USA",
+      "movement": "same"
     },
     {
       "place": 129,
-      "player": "Lucia Bronzetti",
-      "points": "603",
-      "country": "Italy",
-      "movement": "up"
+      "player": "Elizara Yaneva",
+      "points": "615",
+      "country": "Bulgaria",
+      "movement": "same"
     },
     {
       "place": 130,
-      "player": "Marina Bassols Ribera",
-      "points": "599",
-      "country": "Spain",
-      "movement": "up"
+      "player": "Julia Riera",
+      "points": "607",
+      "country": "Argentina",
+      "movement": "same"
     },
     {
       "place": 131,
-      "player": "Dominika Salkova",
-      "points": "597",
-      "country": "Czech Republic",
-      "movement": "up"
+      "player": "Lucia Bronzetti",
+      "points": "603",
+      "country": "Italy",
+      "movement": "same"
     },
     {
       "place": 132,
-      "player": "Julia Riera",
-      "points": "595",
-      "country": "Argentina",
-      "movement": "down"
+      "player": "Elsa Jacquemot",
+      "points": "602",
+      "country": "France",
+      "movement": "same"
     },
     {
       "place": 133,
-      "player": "Rebeka Masarova",
-      "points": "592",
-      "country": "Switzerland",
-      "movement": "up"
+      "player": "Marina Bassols Ribera",
+      "points": "599",
+      "country": "Spain",
+      "movement": "same"
     },
     {
       "place": 134,
-      "player": "Elsa Jacquemot",
-      "points": "591",
-      "country": "France",
-      "movement": "up"
+      "player": "Rebeka Masarova",
+      "points": "592",
+      "country": "Switzerland",
+      "movement": "same"
     },
     {
       "place": 135,
       "player": "Guiomar Maristany Zuleta De Reales",
       "points": "591",
       "country": "Spain",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 136,
       "player": "Robin Montgomery",
       "points": "584",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 137,
-      "player": "Joanna Garland",
-      "points": "569",
-      "country": "Taiwan",
-      "movement": "up"
+      "player": "Dominika Salkova",
+      "points": "572",
+      "country": "Czech Republic",
+      "movement": "same"
     },
     {
       "place": 138,
-      "player": "Andrea Lazaro Garcia",
-      "points": "566",
-      "country": "Spain",
-      "movement": "up"
+      "player": "Joanna Garland",
+      "points": "569",
+      "country": "Chinese Taipei",
+      "movement": "same"
     },
     {
       "place": 139,
-      "player": "Katie Swan",
-      "points": "565",
-      "country": "United Kingdom",
-      "movement": "down"
+      "player": "Andrea Lazaro Garcia",
+      "points": "566",
+      "country": "Spain",
+      "movement": "same"
     },
     {
       "place": 140,
-      "player": "Simona Waltert",
-      "points": "561",
-      "country": "Switzerland",
-      "movement": "up"
+      "player": "Katie Swan",
+      "points": "565",
+      "country": "Great Britain",
+      "movement": "same"
     },
     {
       "place": 141,
-      "player": "Veronika Erjavec",
-      "points": "556",
-      "country": "Slovenia",
-      "movement": "down"
+      "player": "Teodora Kostovic",
+      "points": "562",
+      "country": "Serbia",
+      "movement": "same"
     },
     {
       "place": 142,
-      "player": "Jeline Vandromme",
-      "points": "555",
-      "country": "Belgium",
-      "movement": "up"
+      "player": "Simona Waltert",
+      "points": "561",
+      "country": "Switzerland",
+      "movement": "same"
     },
     {
       "place": 143,
-      "player": "Alice Tubello",
-      "points": "543",
-      "country": "France",
-      "movement": "up"
+      "player": "Jeline Vandromme",
+      "points": "555",
+      "country": "Belgium",
+      "movement": "same"
     },
     {
       "place": 144,
-      "player": "Youngsuh Lee Carol",
-      "points": "539",
-      "country": "USA",
-      "movement": "up"
+      "player": "Alice Tubello",
+      "points": "543",
+      "country": "France",
+      "movement": "same"
     },
     {
       "place": 145,
-      "player": "Han Shi",
-      "points": "531",
-      "country": "China",
-      "movement": "up"
+      "player": "Carol Young Suh Lee",
+      "points": "539",
+      "country": "USA",
+      "movement": "same"
     },
     {
       "place": 146,
-      "player": "Emerson Jones",
-      "points": "531",
-      "country": "Australia",
-      "movement": "up"
+      "player": "Darja Semenistaja",
+      "points": "533",
+      "country": "Latvia",
+      "movement": "same"
     },
     {
       "place": 147,
-      "player": "Martyna Kubka",
-      "points": "528",
-      "country": "Poland",
-      "movement": "up"
+      "player": "Han Shi",
+      "points": "531",
+      "country": "China",
+      "movement": "same"
     },
     {
       "place": 148,
-      "player": "Tamara Zidansek",
-      "points": "527",
-      "country": "Slovenia",
-      "movement": "up"
+      "player": "Emerson Jones",
+      "points": "531",
+      "country": "Australia",
+      "movement": "same"
     },
     {
       "place": 149,
-      "player": "Ajla Tomljanovic",
-      "points": "516",
-      "country": "Australia",
-      "movement": "up"
+      "player": "Veronika Erjavec",
+      "points": "531",
+      "country": "Slovenia",
+      "movement": "same"
     },
     {
       "place": 150,
-      "player": "Teodora Kostovic",
-      "points": "515",
-      "country": "Serbia",
-      "movement": "up"
+      "player": "Tamara Zidansek",
+      "points": "527",
+      "country": "Slovenia",
+      "movement": "same"
     },
     {
       "place": 151,
-      "player": "Himeno Sakatsume",
-      "points": "514",
-      "country": "Japan",
-      "movement": "up"
+      "player": "Ajla Tomljanovic",
+      "points": "516",
+      "country": "Australia",
+      "movement": "same"
     },
     {
       "place": 152,
-      "player": "Clara Burel",
-      "points": "512",
-      "country": "France",
-      "movement": "up"
+      "player": "Himeno Sakatsume",
+      "points": "514",
+      "country": "Japan",
+      "movement": "same"
     },
     {
       "place": 153,
-      "player": "Jil Teichmann",
+      "player": "Jil Belen Teichmann",
       "points": "507",
       "country": "Switzerland",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 154,
       "player": "Rebecca Sramkova",
       "points": "507",
       "country": "Slovakia",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 155,
       "player": "Maddison Inglis",
       "points": "500",
       "country": "Australia",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 156,
       "player": "Elina Avanesyan",
       "points": "498",
       "country": "Armenia",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 157,
       "player": "Suzan Lamens",
       "points": "497",
       "country": "Netherlands",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 158,
       "player": "Anna Siskova",
       "points": "494",
       "country": "Czech Republic",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 159,
       "player": "Ayla Aksu",
       "points": "493",
       "country": "Turkey",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 160,
       "player": "Dalma Galfi",
       "points": "486",
       "country": "Hungary",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 161,
       "player": "Mai Hontama",
       "points": "486",
       "country": "Japan",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 162,
-      "player": "Caterina Grant Tyra",
-      "points": "470",
-      "country": "Italy",
-      "movement": "up"
+      "player": "Martyna Kubka",
+      "points": "486",
+      "country": "Poland",
+      "movement": "same"
     },
     {
       "place": 163,
-      "player": "Gabriela Knutson",
-      "points": "466",
-      "country": "Czech Republic",
-      "movement": "up"
+      "player": "Caterina Grant Tyra",
+      "points": "470",
+      "country": "Italy",
+      "movement": "same"
     },
     {
       "place": 164,
-      "player": "Darja Semenistaja",
-      "points": "454",
-      "country": "Latvia",
-      "movement": "down"
+      "player": "Gabriela Knutson",
+      "points": "466",
+      "country": "Czech Republic",
+      "movement": "same"
     },
     {
       "place": 165,
+      "player": "Aliona Falei",
+      "points": "465",
+      "country": "Belarus",
+      "movement": "same"
+    },
+    {
+      "place": 166,
       "player": "Susan Bandecchi",
       "points": "451",
       "country": "Switzerland",
       "movement": "same"
     },
     {
-      "place": 166,
-      "player": "Linda Fruhvirtova",
-      "points": "449",
-      "country": "Czech Republic",
-      "movement": "down"
-    },
-    {
       "place": 167,
       "player": "Yue Yuan",
       "points": "449",
       "country": "China",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 168,
-      "player": "Polina Iatcenko",
-      "points": "448",
-      "country": "World",
-      "movement": "down"
-    },
-    {
-      "place": 169,
       "player": "Anastasiia Sobolieva",
       "points": "447",
       "country": "Ukraine",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 170,
+      "place": 169,
       "player": "Akasha Urhobo",
       "points": "443",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 171,
+      "place": 170,
       "player": "Sofia Costoulas",
       "points": "442",
       "country": "Belgium",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 172,
+      "place": 171,
       "player": "Emiliana Arango",
       "points": "441",
       "country": "Colombia",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 173,
+      "place": 172,
       "player": "Nadia Podoroska",
       "points": "439",
       "country": "Argentina",
-      "movement": "down"
+      "movement": "same"
+    },
+    {
+      "place": 173,
+      "player": "Linda Fruhvirtova",
+      "points": "438",
+      "country": "Czech Republic",
+      "movement": "same"
     },
     {
       "place": 174,
       "player": "Eva Lys",
       "points": "438",
       "country": "Germany",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 175,
-      "player": "Vendula Valdmannova",
-      "points": "438",
-      "country": "Czech Republic",
-      "movement": "up"
-    },
-    {
-      "place": 176,
       "player": "Madison Brengle",
       "points": "430",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
+    },
+    {
+      "place": 176,
+      "player": "Polina Iatcenko",
+      "points": "428",
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 177,
+      "player": "Vendula Valdmannova",
+      "points": "427",
+      "country": "Czech Republic",
+      "movement": "same"
+    },
+    {
+      "place": 178,
       "player": "Storm Hunter",
       "points": "425",
       "country": "Australia",
       "movement": "same"
     },
     {
-      "place": 178,
+      "place": 179,
       "player": "Irene Burillo Escorihuela",
       "points": "425",
       "country": "Spain",
-      "movement": "down"
-    },
-    {
-      "place": 179,
-      "player": "Mia Ristic",
-      "points": "423",
-      "country": "Serbia",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 180,
-      "player": "Reese Brantmeier",
+      "player": "Mia Ristic",
       "points": "423",
-      "country": "USA",
-      "movement": "down"
+      "country": "Serbia",
+      "movement": "same"
     },
     {
       "place": 181,
-      "player": "Darya Astakhova",
-      "points": "421",
-      "country": "World",
-      "movement": "up"
+      "player": "Reese Brantmeier",
+      "points": "423",
+      "country": "USA",
+      "movement": "same"
     },
     {
       "place": 182,
-      "player": "Sara Sorribes Tormo",
-      "points": "420",
-      "country": "Spain",
-      "movement": "up"
+      "player": "Darya Astakhova",
+      "points": "421",
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 183,
-      "player": "Polona Hercog",
-      "points": "418",
-      "country": "Slovenia",
-      "movement": "down"
+      "player": "Sara Sorribes Tormo",
+      "points": "420",
+      "country": "Spain",
+      "movement": "same"
     },
     {
       "place": 184,
-      "player": "Caroline Dolehide",
-      "points": "413",
-      "country": "USA",
-      "movement": "up"
+      "player": "Elena Pridankina",
+      "points": "419",
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 185,
-      "player": "Jasmin Ortenzi",
-      "points": "412",
-      "country": "Argentina",
-      "movement": "up"
+      "player": "Greetje Minnen",
+      "points": "413",
+      "country": "Belgium",
+      "movement": "same"
     },
     {
       "place": 186,
-      "player": "Ekaterine Gorgodze",
-      "points": "411",
-      "country": "Georgia",
-      "movement": "down"
+      "player": "Nuria Brancaccio",
+      "points": "413",
+      "country": "Italy",
+      "movement": "same"
     },
     {
       "place": 187,
-      "player": "Sofia Kenin",
-      "points": "410",
+      "player": "Caroline Dolehide",
+      "points": "413",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 188,
-      "player": "Alevtina Ibragimova",
-      "points": "406",
-      "country": "World",
-      "movement": "up"
+      "player": "Jazmin Ortenzi",
+      "points": "412",
+      "country": "Argentina",
+      "movement": "same"
     },
     {
       "place": 189,
-      "player": "Elena Pridankina",
-      "points": "404",
-      "country": "World",
-      "movement": "up"
+      "player": "Ipek Oz",
+      "points": "412",
+      "country": "Turkey",
+      "movement": "same"
     },
     {
       "place": 190,
-      "player": "Elizabeth Mandlik",
-      "points": "403",
-      "country": "USA",
-      "movement": "down"
+      "player": "Ekaterine Gorgodze",
+      "points": "411",
+      "country": "Georgia",
+      "movement": "same"
     },
     {
       "place": 191,
-      "player": "Barbora Palicova",
-      "points": "403",
-      "country": "Czech Republic",
-      "movement": "down"
+      "player": "Sofia Kenin",
+      "points": "410",
+      "country": "USA",
+      "movement": "same"
     },
     {
       "place": 192,
-      "player": "Laura Siegemund",
-      "points": "402",
-      "country": "Germany",
-      "movement": "down"
+      "player": "Elizabeth Mandlik",
+      "points": "403",
+      "country": "USA",
+      "movement": "same"
     },
     {
       "place": 193,
-      "player": "Ane Mintegi Del Olmo",
-      "points": "401",
-      "country": "Spain",
-      "movement": "down"
+      "player": "Laura Siegemund",
+      "points": "402",
+      "country": "Germany",
+      "movement": "same"
     },
     {
       "place": 194,
-      "player": "Greet Minnen",
-      "points": "399",
-      "country": "Belgium",
-      "movement": "down"
+      "player": "Ane Mintegi Del Olmo",
+      "points": "401",
+      "country": "Spain",
+      "movement": "same"
     },
     {
       "place": 195,
-      "player": "Luisina Giovannini",
-      "points": "399",
-      "country": "Argentina",
-      "movement": "up"
-    },
-    {
-      "place": 196,
       "player": "Francesca Curmi",
       "points": "399",
       "country": "Malta",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 196,
+      "player": "Barbora Palicova",
+      "points": "398",
+      "country": "Czech Republic",
+      "movement": "same"
     },
     {
       "place": 197,
       "player": "Carole Monnet",
       "points": "388",
       "country": "France",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 198,
-      "player": "Mona Barthel",
+      "player": "Alevtina Ibragimova",
       "points": "388",
-      "country": "Germany",
-      "movement": "down"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 199,
       "player": "Rositsa Dencheva",
       "points": "387",
       "country": "Bulgaria",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 200,
-      "player": "Aliona Falei",
-      "points": "386",
-      "country": "World",
-      "movement": "up"
-    },
-    {
-      "place": 201,
-      "player": "Alicia Dudeney",
-      "points": "385",
-      "country": "United Kingdom",
-      "movement": "down"
-    },
-    {
-      "place": 202,
-      "player": "Sofya Lansere",
-      "points": "385",
-      "country": "World",
-      "movement": "up"
-    },
-    {
-      "place": 203,
       "player": "Julieta Pareja",
       "points": "384",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 204,
-      "player": "Samira De Stefano",
-      "points": "384",
-      "country": "Italy",
-      "movement": "down"
-    },
-    {
-      "place": 205,
+      "place": 201,
       "player": "Julia Avdeeva",
       "points": "381",
-      "country": "World",
-      "movement": "up"
+      "country": "Russia",
+      "movement": "same"
     },
     {
-      "place": 206,
+      "place": 202,
+      "player": "Alicia Dudeney",
+      "points": "380",
+      "country": "Great Britain",
+      "movement": "same"
+    },
+    {
+      "place": 203,
       "player": "Eva Vedder",
       "points": "378",
       "country": "Netherlands",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 207,
+      "place": 204,
       "player": "Zhuoxuan Bai",
       "points": "374",
       "country": "China",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 208,
+      "place": 205,
       "player": "Nao Hibino",
       "points": "374",
       "country": "Japan",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 209,
+      "place": 206,
+      "player": "Samira De Stefano",
+      "points": "374",
+      "country": "Italy",
+      "movement": "same"
+    },
+    {
+      "place": 207,
       "player": "Hayu Kinoshita",
       "points": "372",
       "country": "Japan",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 210,
+      "place": 208,
       "player": "Yexin Ma",
       "points": "371",
       "country": "China",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 211,
+      "place": 209,
       "player": "Fiona Crawley",
       "points": "369",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 210,
+      "player": "Yeon Woo Ku",
+      "points": "368",
+      "country": "South Korea",
+      "movement": "same"
+    },
+    {
+      "place": 211,
+      "player": "Mona Barthel",
+      "points": "367",
+      "country": "Germany",
+      "movement": "same"
     },
     {
       "place": 212,
-      "player": "Yeonwoo Ku",
-      "points": "368",
-      "country": "South Korea",
-      "movement": "up"
-    },
-    {
-      "place": 213,
-      "player": "Nuria Brancaccio",
-      "points": "365",
-      "country": "Italy",
-      "movement": "down"
-    },
-    {
-      "place": 214,
       "player": "Alicia Herrero Linana",
       "points": "364",
       "country": "Spain",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 215,
+      "place": 213,
       "player": "Kyoka Okamura",
       "points": "362",
       "country": "Japan",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 216,
+      "place": 214,
       "player": "Hanyu Guo",
       "points": "361",
       "country": "China",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 217,
+      "place": 215,
       "player": "Harmony Tan",
       "points": "361",
       "country": "France",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 218,
+      "place": 216,
       "player": "Victoria Jimenez Kasintseva",
       "points": "360",
       "country": "Andorra",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 219,
+      "place": 217,
       "player": "Xiaodi You",
       "points": "360",
       "country": "China",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 218,
+      "player": "Sofya Lansere",
+      "points": "360",
+      "country": "Russia",
+      "movement": "same"
+    },
+    {
+      "place": 219,
+      "player": "Iryna Shymanovich",
+      "points": "359",
+      "country": "Belarus",
+      "movement": "same"
     },
     {
       "place": 220,
-      "player": "Katherine Sebov",
-      "points": "348",
-      "country": "Canada",
-      "movement": "down"
+      "player": "Martha Matoula",
+      "points": "352",
+      "country": "Greece",
+      "movement": "same"
     },
     {
       "place": 221,
-      "player": "Anastasia Gasanova",
-      "points": "347",
-      "country": "World",
-      "movement": "down"
+      "player": "Katherine Sebov",
+      "points": "348",
+      "country": "Canada",
+      "movement": "same"
     },
     {
       "place": 222,
-      "player": "Angela Fita Boluda",
+      "player": "Anastasia Gasanova",
       "points": "347",
-      "country": "Spain",
-      "movement": "up"
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 223,
-      "player": "Celine Naef",
-      "points": "345",
-      "country": "Switzerland",
-      "movement": "up"
+      "player": "Angela Fita Boluda",
+      "points": "347",
+      "country": "Spain",
+      "movement": "same"
     },
     {
       "place": 224,
       "player": "Kayla Cross",
       "points": "344",
       "country": "Canada",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 225,
-      "player": "Erika Andreeva",
+      "player": "Federica Urgesi",
       "points": "343",
-      "country": "World",
-      "movement": "down"
+      "country": "Italy",
+      "movement": "same"
     },
     {
       "place": 226,
-      "player": "Justina Mikulskyte",
-      "points": "342",
-      "country": "Lithuania",
-      "movement": "down"
+      "player": "Erika Andreeva",
+      "points": "341",
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 227,
-      "player": "Iryna Shymanovich",
-      "points": "340",
-      "country": "World",
-      "movement": "down"
-    },
-    {
-      "place": 228,
-      "player": "Xinyu Gao",
-      "points": "340",
-      "country": "China",
-      "movement": "down"
-    },
-    {
-      "place": 229,
       "player": "Kajsa Rinaldo Persson",
       "points": "340",
       "country": "Sweden",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 230,
+      "place": 228,
       "player": "Whitney Osuigwe",
       "points": "338",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 231,
+      "place": 229,
       "player": "Varvara Gracheva",
       "points": "337",
       "country": "France",
-      "movement": "down"
+      "movement": "same"
+    },
+    {
+      "place": 230,
+      "player": "Justina Mikulskyte",
+      "points": "334",
+      "country": "Lithuania",
+      "movement": "same"
+    },
+    {
+      "place": 231,
+      "player": "Laura Pigossi",
+      "points": "333",
+      "country": "Brazil",
+      "movement": "same"
     },
     {
       "place": 232,
       "player": "Ella Seidel",
       "points": "330",
       "country": "Germany",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 233,
-      "player": "Varvara Lepchenko",
-      "points": "329",
-      "country": "USA",
-      "movement": "up"
-    },
-    {
-      "place": 234,
       "player": "Lourdes Carle Maria",
       "points": "328",
       "country": "Argentina",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 235,
+      "place": 234,
       "player": "Yuki Naito",
       "points": "328",
       "country": "Japan",
-      "movement": "down"
+      "movement": "same"
+    },
+    {
+      "place": 235,
+      "player": "Hannah Klugman",
+      "points": "325",
+      "country": "Great Britain",
+      "movement": "same"
     },
     {
       "place": 236,
-      "player": "Despina Papamichail",
+      "player": "Celine Naef",
       "points": "325",
-      "country": "Greece",
-      "movement": "up"
+      "country": "Switzerland",
+      "movement": "same"
     },
     {
       "place": 237,
-      "player": "Hannah Klugman",
-      "points": "325",
-      "country": "United Kingdom",
-      "movement": "down"
-    },
-    {
-      "place": 238,
       "player": "Berfu Cengiz",
       "points": "324",
       "country": "Turkey",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 239,
+      "place": 238,
       "player": "Viktoria Hruncakova",
       "points": "323",
       "country": "Slovakia",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 240,
+      "place": 239,
       "player": "Xinxin Yao",
       "points": "320",
       "country": "China",
-      "movement": "down"
+      "movement": "same"
+    },
+    {
+      "place": 240,
+      "player": "Luisina Giovannini",
+      "points": "319",
+      "country": "Argentina",
+      "movement": "same"
     },
     {
       "place": 241,
-      "player": "Matilde Jorge",
+      "player": "Weronika Falkowska",
       "points": "319",
-      "country": "Portugal",
-      "movement": "up"
+      "country": "Poland",
+      "movement": "same"
     },
     {
       "place": 242,
-      "player": "Valentina Ryser",
-      "points": "319",
-      "country": "Switzerland",
-      "movement": "down"
-    },
-    {
-      "place": 243,
       "player": "Noemi Basiletti",
       "points": "318",
       "country": "Italy",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 244,
+      "place": 243,
       "player": "Malaika Rapolu",
       "points": "318",
       "country": "USA",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 245,
-      "player": "Anna-Lena Friedsam",
-      "points": "317",
-      "country": "Germany",
-      "movement": "down"
-    },
-    {
-      "place": 246,
+      "place": 244,
       "player": "Vivian Wolff",
       "points": "317",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 245,
+      "player": "Valentina Ryser",
+      "points": "317",
+      "country": "Switzerland",
+      "movement": "same"
+    },
+    {
+      "place": 246,
+      "player": "Varvara Lepchenko",
+      "points": "316",
+      "country": "USA",
+      "movement": "same"
     },
     {
       "place": 247,
-      "player": "Alisa Oktiabreva",
-      "points": "315",
-      "country": "Czech Republic",
-      "movement": "down"
+      "player": "Katarina Zavatska",
+      "points": "316",
+      "country": "Ukraine",
+      "movement": "same"
     },
     {
       "place": 248,
-      "player": "Yasmine Kabbaj",
-      "points": "313",
-      "country": "Morocco",
-      "movement": "down"
+      "player": "Alisa Oktiabreva",
+      "points": "315",
+      "country": "Czech Republic",
+      "movement": "same"
     },
     {
       "place": 249,
-      "player": "Lucie Havlickova",
-      "points": "310",
-      "country": "Czech Republic",
-      "movement": "up"
+      "player": "Matilde Jorge",
+      "points": "314",
+      "country": "Portugal",
+      "movement": "same"
     },
     {
       "place": 250,
-      "player": "Katarina Zavatska",
-      "points": "309",
-      "country": "Ukraine",
-      "movement": "down"
+      "player": "Yasmine Kabbaj",
+      "points": "313",
+      "country": "Morocco",
+      "movement": "same"
     },
     {
       "place": 251,
-      "player": "Francisca Jorge",
-      "points": "305",
-      "country": "Portugal",
-      "movement": "up"
+      "player": "Lucie Havlickova",
+      "points": "310",
+      "country": "Czech Republic",
+      "movement": "same"
     },
     {
       "place": 252,
-      "player": "Sara Saito",
-      "points": "300",
-      "country": "Japan",
-      "movement": "down"
+      "player": "Polona Hercog",
+      "points": "308",
+      "country": "Slovenia",
+      "movement": "same"
     },
     {
       "place": 253,
-      "player": "Anouk Koevermans",
-      "points": "299",
-      "country": "Netherlands",
-      "movement": "down"
+      "player": "Francisca Jorge",
+      "points": "305",
+      "country": "Portugal",
+      "movement": "same"
     },
     {
       "place": 254,
-      "player": "Federica Urgesi",
-      "points": "299",
-      "country": "Italy",
-      "movement": "down"
+      "player": "Xinyu Gao",
+      "points": "303",
+      "country": "China",
+      "movement": "same"
     },
     {
       "place": 255,
-      "player": "Laura Pigossi",
+      "player": "Anouk Koevermans",
       "points": "299",
-      "country": "Brazil",
-      "movement": "down"
+      "country": "Netherlands",
+      "movement": "same"
     },
     {
       "place": 256,
-      "player": "Weronika Falkowska",
-      "points": "298",
-      "country": "Poland",
-      "movement": "up"
-    },
-    {
-      "place": 257,
       "player": "Oceane Dodin",
       "points": "297",
       "country": "France",
-      "movement": "down"
+      "movement": "same"
+    },
+    {
+      "place": 257,
+      "player": "Sara Saito",
+      "points": "296",
+      "country": "Japan",
+      "movement": "same"
     },
     {
       "place": 258,
       "player": "Jennifer Ruggeri",
       "points": "295",
       "country": "Italy",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 259,
-      "player": "Ipek Oz",
-      "points": "292",
-      "country": "Turkey",
-      "movement": "down"
-    },
-    {
-      "place": 260,
       "player": "Hiromi Abe",
       "points": "291",
       "country": "Japan",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 261,
-      "player": "Linda Klimovicova",
-      "points": "289",
-      "country": "Poland",
-      "movement": "up"
-    },
-    {
-      "place": 262,
+      "place": 260,
       "player": "Lois Boisson",
       "points": "286",
       "country": "France",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 263,
+      "place": 261,
       "player": "Arantxa Rus",
-      "points": "286",
+      "points": "285",
       "country": "Netherlands",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 264,
+      "place": 262,
       "player": "Sophie Steur Joelle Lilly",
       "points": "285",
       "country": "Germany",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 265,
+      "place": 263,
       "player": "Lin Zhu",
       "points": "283",
       "country": "China",
-      "movement": "down"
+      "movement": "same"
+    },
+    {
+      "place": 264,
+      "player": "Georgia Pedone",
+      "points": "283",
+      "country": "Italy",
+      "movement": "same"
+    },
+    {
+      "place": 265,
+      "player": "Despina Papamichail",
+      "points": "282",
+      "country": "Greece",
+      "movement": "same"
     },
     {
       "place": 266,
-      "player": "Nastasja Schunk",
+      "player": "Nastasja Mariana Schunk",
       "points": "282",
       "country": "Germany",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 267,
-      "player": "Wilda Hennemann Caijsa",
-      "points": "281",
-      "country": "Sweden",
-      "movement": "up"
+      "player": "Aurora Zantedeschi",
+      "points": "280",
+      "country": "Italy",
+      "movement": "same"
     },
     {
       "place": 268,
       "player": "Ayana Akli",
       "points": "279",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 269,
-      "player": "Martha Matoula",
-      "points": "278",
-      "country": "Greece",
-      "movement": "up"
+      "player": "Wilda Hennemann Caijsa",
+      "points": "276",
+      "country": "Sweden",
+      "movement": "same"
     },
     {
       "place": 270,
-      "player": "Ariana Geerlings Martinez",
-      "points": "272",
-      "country": "Spain",
-      "movement": "down"
+      "player": "Linda Klimovicova",
+      "points": "275",
+      "country": "Poland",
+      "movement": "same"
     },
     {
       "place": 271,
-      "player": "Lola Radivojevic",
-      "points": "271",
-      "country": "Serbia",
-      "movement": "up"
+      "player": "Ariana Geerlings",
+      "points": "273",
+      "country": "Spain",
+      "movement": "same"
     },
     {
       "place": 272,
-      "player": "Giorgia Pedone",
-      "points": "266",
-      "country": "Italy",
-      "movement": "down"
+      "player": "Lola Radivojevic",
+      "points": "271",
+      "country": "Serbia",
+      "movement": "same"
     },
     {
       "place": 273,
-      "player": "Aurora Zantedeschi",
-      "points": "264",
-      "country": "Italy",
-      "movement": "down"
+      "player": "Jessika Ponchet",
+      "points": "270",
+      "country": "France",
+      "movement": "same"
     },
     {
       "place": 274,
-      "player": "Daria Egorova",
-      "points": "264",
-      "country": "World",
-      "movement": "down"
+      "player": "Anna-Lena Friedsam",
+      "points": "269",
+      "country": "Germany",
+      "movement": "same"
     },
     {
       "place": 275,
       "player": "Aoi Ito",
       "points": "262",
       "country": "Japan",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 276,
-      "player": "Jessika Ponchet",
-      "points": "256",
-      "country": "France",
-      "movement": "down"
+      "player": "Daria Egorova",
+      "points": "262",
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 277,
-      "player": "Carolyn Ansari",
-      "points": "256",
-      "country": "USA",
-      "movement": "up"
+      "player": "Carolina Meligeni Rodrigues Alves",
+      "points": "258",
+      "country": "Brazil",
+      "movement": "same"
     },
     {
       "place": 278,
-      "player": "Hanna Chang",
+      "player": "Lisa Zaar",
       "points": "254",
-      "country": "USA",
-      "movement": "up"
+      "country": "Sweden",
+      "movement": "same"
     },
     {
       "place": 279,
-      "player": "Dayeon Back",
-      "points": "253",
-      "country": "South Korea",
-      "movement": "up"
+      "player": "Hanna Chang",
+      "points": "254",
+      "country": "USA",
+      "movement": "same"
     },
     {
       "place": 280,
-      "player": "Martina Trevisan",
-      "points": "251",
-      "country": "Italy",
-      "movement": "down"
+      "player": "Valeriya Strakhova",
+      "points": "253",
+      "country": "Ukraine",
+      "movement": "same"
     },
     {
       "place": 281,
-      "player": "Gina Feistel",
-      "points": "250",
-      "country": "Poland",
-      "movement": "up"
+      "player": "Dayeon Back",
+      "points": "253",
+      "country": "South Korea",
+      "movement": "same"
     },
     {
       "place": 282,
-      "player": "Vera Zvonareva",
-      "points": "247",
-      "country": "World",
-      "movement": "down"
+      "player": "Mina Hodzic",
+      "points": "252",
+      "country": "Germany",
+      "movement": "same"
     },
     {
       "place": 283,
-      "player": "Cadence Brace",
-      "points": "247",
-      "country": "Canada",
-      "movement": "down"
+      "player": "Martina Trevisan",
+      "points": "251",
+      "country": "Italy",
+      "movement": "same"
     },
     {
       "place": 284,
-      "player": "Yufei Ren",
-      "points": "247",
-      "country": "China",
-      "movement": "up"
+      "player": "Gina Feistel",
+      "points": "250",
+      "country": "Poland",
+      "movement": "same"
     },
     {
       "place": 285,
-      "player": "Alena Kovackova",
-      "points": "246",
-      "country": "Czech Republic",
-      "movement": "down"
+      "player": "Cadence Brace",
+      "points": "247",
+      "country": "Canada",
+      "movement": "same"
     },
     {
       "place": 286,
-      "player": "Mika Stojsavljevic",
-      "points": "245",
-      "country": "United Kingdom",
-      "movement": "down"
+      "player": "Yufei Ren",
+      "points": "247",
+      "country": "China",
+      "movement": "same"
     },
     {
       "place": 287,
-      "player": "Lea Ma",
-      "points": "245",
-      "country": "USA",
-      "movement": "down"
+      "player": "Alena Kovackova",
+      "points": "246",
+      "country": "Czech Republic",
+      "movement": "same"
     },
     {
       "place": 288,
-      "player": "Ena Koike",
+      "player": "Lea Ma",
       "points": "245",
-      "country": "Japan",
-      "movement": "down"
+      "country": "USA",
+      "movement": "same"
     },
     {
       "place": 289,
-      "player": "Carolina Alves",
-      "points": "244",
-      "country": "Brazil",
-      "movement": "down"
+      "player": "Ena Koike",
+      "points": "245",
+      "country": "Japan",
+      "movement": "same"
     },
     {
       "place": 290,
-      "player": "Lisa Zaar",
-      "points": "244",
-      "country": "Sweden",
-      "movement": "up"
+      "player": "Anastasia Zolotareva",
+      "points": "243",
+      "country": "Russia",
+      "movement": "same"
     },
     {
       "place": 291,
       "player": "Johanna Brockmann Tessa",
       "points": "242",
       "country": "Germany",
-      "movement": "down"
+      "movement": "same"
     },
     {
       "place": 292,
-      "player": "Julie Struplova",
-      "points": "240",
-      "country": "Czech Republic",
-      "movement": "up"
-    },
-    {
-      "place": 293,
       "player": "Savannah Broadus",
       "points": "240",
       "country": "USA",
-      "movement": "up"
+      "movement": "same"
     },
     {
-      "place": 294,
+      "place": 293,
       "player": "Haruka Kaji",
       "points": "240",
       "country": "Japan",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 294,
+      "player": "Mariam Bolkvadze",
+      "points": "238",
+      "country": "Georgia",
+      "movement": "same"
     },
     {
       "place": 295,
       "player": "Priscilla Hon",
       "points": "238",
       "country": "Australia",
-      "movement": "up"
+      "movement": "same"
     },
     {
       "place": 296,
-      "player": "Caroline Werner",
-      "points": "238",
-      "country": "Germany",
-      "movement": "up"
-    },
-    {
-      "place": 297,
-      "player": "Daria Khomutsianskaya",
-      "points": "238",
-      "country": "World",
-      "movement": "up"
-    },
-    {
-      "place": 298,
       "player": "Lucciana Perez Alarcon",
       "points": "238",
       "country": "Peru",
-      "movement": "down"
+      "movement": "same"
     },
     {
-      "place": 299,
-      "player": "Mariam Bolkvadze",
-      "points": "237",
-      "country": "Georgia",
-      "movement": "up"
-    },
-    {
-      "place": 300,
+      "place": 297,
       "player": "Anastasia Kulikova",
       "points": "236",
       "country": "Finland",
-      "movement": "up"
+      "movement": "same"
+    },
+    {
+      "place": 298,
+      "player": "Caroline Werner",
+      "points": "234",
+      "country": "Germany",
+      "movement": "same"
+    },
+    {
+      "place": 299,
+      "player": "Lizette Cabrera",
+      "points": "232",
+      "country": "Australia",
+      "movement": "same"
+    },
+    {
+      "place": 300,
+      "player": "Lea Boskovic",
+      "points": "232",
+      "country": "Croatia",
+      "movement": "same"
     }
   ]
 }

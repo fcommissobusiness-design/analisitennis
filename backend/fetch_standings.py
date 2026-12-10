@@ -86,14 +86,51 @@ def main():
                   f'sovrascrivere la classifica buona', file=sys.stderr)
             continue
         aggiornato = now.strftime('%Y-%m-%dT%H:%M')
-        payload = {'circuito': et, 'aggiornato_il': aggiornato, 'righe': rows}
+        payload = {'circuito': et, 'aggiornato_il': aggiornato,
+                   'fonte': 'API Tennis', 'righe': rows}
         (OUT / fname).write_text(json.dumps(payload, ensure_ascii=False, indent=2))
         print(f'[standings] {et}: salvate {len(rows)} posizioni in {fname}')
         # Classifica estesa (solo lookup ranking, nessuna pagina pubblica).
-        payload_ext = {'circuito': et, 'aggiornato_il': aggiornato, 'righe': rows_ext}
+        payload_ext = {'circuito': et, 'aggiornato_il': aggiornato,
+                       'fonte': 'API Tennis', 'righe': rows_ext}
         (OUT / ext_fname).write_text(json.dumps(payload_ext, ensure_ascii=False, indent=2))
         print(f'[standings] {et}: salvate {len(rows_ext)} posizioni estese in {ext_fname}')
 
 
+def _quante_aggiornate_oggi():
+    """Quante classifiche portano la data di oggi."""
+    from datetime import date
+    oggi = date.today().isoformat()
+    n = 0
+    for nome in ('standings-atp.json', 'standings-wta.json'):
+        f = OUT / nome
+        if not f.exists():
+            continue
+        try:
+            if (json.loads(f.read_text()).get('aggiornato_il') or '').startswith(oggi):
+                n += 1
+        except Exception:
+            pass
+    return n
+
+
 if __name__ == '__main__':
     main()
+    # Riserva: se l'API non ha aggiornato nulla (abbonamento fermo, rete giu',
+    # dato anomalo), si prova la fonte web. Le classifiche sono un dato
+    # pubblico e /classifica-atp e' la singola pagina con piu' impressioni del
+    # sito: tenerla ferma perche' UNA fonte non risponde e' una fragilita'
+    # inutile. Vedi fetch_standings_web.py per la fonte scelta e perche'.
+    if _quante_aggiornate_oggi() < 2:
+        print('[standings] API non ha aggiornato: provo la fonte web...', flush=True)
+        try:
+            import fetch_standings_web as _web
+            for _t in ('atp', 'wta'):
+                try:
+                    _web.aggiorna(_t)
+                except Exception as _e:
+                    print(f'[standings] riserva web {_t} fallita: {_e}',
+                          file=sys.stderr)
+        except Exception as _e:
+            print(f'[standings] riserva web non disponibile: {_e}',
+                  file=sys.stderr)

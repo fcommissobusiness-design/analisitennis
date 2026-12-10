@@ -46,7 +46,7 @@ const agg = data.aggiornato_il
   ? new Date(data.aggiornato_il).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
   : '';
 ---
-<p class="classifica-agg">Aggiornata al {agg}. Fonte dati: API Tennis.</p>
+<p class="classifica-agg">Aggiornata al {agg}. Fonte dati: {data.fonte || 'API Tennis'}.</p>
 <div class="classifica-wrap">
   <table class="classifica">
     <thead>
