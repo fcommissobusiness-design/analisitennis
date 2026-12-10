@@ -255,9 +255,23 @@ REGOLE NON NEGOZIABILI:
 8. Mini-titoli markdown H2 (## Titoletto) obbligatori per queste sezioni:
      - ## Chi è
      - ## Il suo tennis
-     - ## Sulle diverse superfici
+     - ## Sulle diverse superfici   <-- SOLO alle condizioni del punto 8-bis
      - ## Trofei e momenti chiave
    Niente altri H1. Puoi usare H3 come sotto-divisioni dentro le sezioni.
+8-bis. LA SEZIONE SULLE SUPERFICI VA SCRITTA SOLO SE IL DOSSIER LA SOSTIENE.
+   Il dossier NON contiene un campo sulle superfici e NON dice su che campo si
+   giochi ciascun torneo. Quindi: se fra i fatti verificati non c'e' una
+   superficie dichiarata, NON scrivere questa sezione e NON dedurre il campo
+   dal nome del torneo. Al suo posto scrivi:
+     - ## Numeri e classifica
+   e riempila con i dati che il dossier ha davvero: best ranking con la data,
+   posizioni in doppio, risultati Slam, montepremi, titoli con anno. Sono
+   fatti diversi per ogni giocatore, quindi la pagina resta specifica.
+   Scrivi "## Sulle diverse superfici" solo quando il dossier attesta almeno
+   una superficie, e in quel caso parla soltanto di quelle attestate.
+   Questa regola nasce da una misura: il 68% dei profili respinti dal
+   revisore lo era per superfici dedotte, cioe' per un campo che il
+   documentalista non ha mai fornito.
 
 **OUTPUT RICHIESTO** (JSON, nulla prima o dopo):
 
@@ -268,15 +282,15 @@ REGOLE NON NEGOZIABILI:
   "data_nascita": "copiala dal dossier; se li' e' null, OMETTI il campo",
   "mano": "copiala dal dossier; se li' e' null, OMETTI il campo (mai indovinare)",
   "rovescio": "copialo dal dossier; se li' e' null, OMETTI il campo",
-  "stile_gioco": "breve descrizione tecnica dello stile, 4-9 parole (es. 'servizio potente e dritto d'attacco', 'difesa e varieta' da fondo'). NON il solo rovescio.",
+  "stile_gioco": "SOLO se il dossier attesta dati tecnici. Spesso l'unico dato di scheda e' la mano o il rovescio: in quel caso scrivi quello (es. 'rovescio a due mani') oppure OMETTI il campo. Mai dedurre 'gioco da fondo' o 'servizio potente' da classifica, altezza o nazionalita'.",
   "titoli": "sintesi onesta dei titoli/traguardi (es. '24 Slam, oltre 90 titoli ATP', 'un titolo ATP sulla terra', 'alcuni titoli Challenger'). Se non sei certo di numeri, resta qualitativo. Ometti del tutto il campo se non hai nulla di affidabile.",
   "altezza": "es. 189 cm (se noto)",
   "categoria": "ATP|WTA|Challenger|Slam",
-  "superficie_preferita": "cemento|terra|erba|indoor (quella in cui storicamente va meglio)",
+  "superficie_preferita": "cemento|terra|erba|indoor, SOLO se il dossier attesta la superficie. Il dossier di norma NON la contiene: in quel caso OMETTI il campo. Un attributo di scheda non puo' nascere da una deduzione sui nomi dei tornei.",
   "intro": "una frase, 160-220 caratteri, che apre il profilo nella hero (senza anticipazioni di gossip, niente predizioni)",
   "descrizione": "meta description SEO 150-160 caratteri",
   "corpo_markdown": "ARTICOLO completo con i mini-titoli H2 obbligatori, 450-700 parole",
-  "tag": ["5-8 keyword SEO: nome, cognome, nazionalita', categoria, superficie forte"]
+  "tag": ["5-8 keyword SEO: nome, cognome, nazionalita', categoria. La superficie SOLO se il dossier la attesta: un tag dedotto e' un fatto inventato come gli altri."]
 }}
 ```
 """
@@ -399,6 +413,26 @@ def _norm_dashes(text: str) -> str:
     text = (text.replace(' ' + _EM_DASH + ' ', ', ').replace(' ' + _EM_DASH, ',')
                 .replace(_EM_DASH + ' ', ', ').replace(_EM_DASH, ', '))
     return text
+
+
+def _norm_valori(d):
+    """Applica _norm_dashes a tutti i valori di un dict generato dal modello.
+    Serve PRIMA del gate: fino al 10/12/2026 la normalizzazione girava solo in
+    scrittura, quindi il revisore vedeva il trattino lungo, bocciava il profilo
+    per una regola tipografica e costringeva a una rigenerazione completa, per
+    un carattere che il codice avrebbe sostituito da se' un istante dopo. Era
+    il 31% delle bocciature. Il gate resta intatto sui FATTI."""
+    if not isinstance(d, dict):
+        return d
+    out = {}
+    for k, v in d.items():
+        if isinstance(v, str):
+            out[k] = _norm_dashes(v)
+        elif isinstance(v, list):
+            out[k] = [_norm_dashes(x) if isinstance(x, str) else x for x in v]
+        else:
+            out[k] = v
+    return out
 
 
 def _write_frontmatter(path: Path, fm: dict, body: str):
@@ -561,7 +595,8 @@ def generate_player_profile(raw_name: str, overwrite: bool = False) -> Path | No
 
     # Stadio 2: scrittura, ancorata al dossier.
     try:
-        data = _claude_call(PROMPT_GIOCATORE.format(nome=nome_display, dossier=dossier_txt))
+        data = _norm_valori(_claude_call(
+            PROMPT_GIOCATORE.format(nome=nome_display, dossier=dossier_txt)))
     except Exception as e:
         print(f'[player] errore claude: {e}')
         return None
@@ -587,11 +622,11 @@ def generate_player_profile(raw_name: str, overwrite: bool = False) -> Path | No
             print(f'[player] SALTATO {slug}: il profilo non supera il fact-check.')
             return None
         try:
-            data = _claude_call(
+            data = _norm_valori(_claude_call(
                 PROMPT_GIOCATORE.format(nome=nome_display, dossier=dossier_txt)
                 + '\n\nIl tentativo precedente e\' stato respinto dal revisore per questi '
                   'errori, da non ripetere:\n' + json.dumps(errori, ensure_ascii=False)
-            )
+            ))
         except Exception as e:
             print(f'[player] rigenerazione fallita: {e}')
             return None
@@ -644,7 +679,8 @@ def generate_tournament_profile(raw_name: str, year: int, overwrite: bool = Fals
 
     # Stadio 2 e 3: scrittura ancorata al dossier, poi gate di fact-check.
     try:
-        data = _claude_call(PROMPT_TORNEO.format(nome=nome_display, anno=year, dossier=dossier_txt))
+        data = _norm_valori(_claude_call(
+            PROMPT_TORNEO.format(nome=nome_display, anno=year, dossier=dossier_txt)))
     except Exception as e:
         print(f'[tournament] errore claude: {e}')
         return None
@@ -666,11 +702,11 @@ def generate_tournament_profile(raw_name: str, year: int, overwrite: bool = Fals
             print(f'[tournament] SALTATO {slug}: non supera il fact-check.')
             return None
         try:
-            data = _claude_call(
+            data = _norm_valori(_claude_call(
                 PROMPT_TORNEO.format(nome=nome_display, anno=year, dossier=dossier_txt)
                 + '\n\nIl tentativo precedente e\' stato respinto per questi errori, '
                   'da non ripetere:\n' + json.dumps(errori, ensure_ascii=False)
-            )
+            ))
         except Exception as e:
             print(f'[tournament] rigenerazione fallita: {e}')
             return None
