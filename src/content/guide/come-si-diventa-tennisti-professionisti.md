@@ -9,6 +9,7 @@ correlate:
   - "atp-challenger-itf-le-differenze"
   - "challenger-tour-atp-cos-e-come-funziona"
   - "come-funziona-il-ranking-atp-wta"
+  - "next-gen-atp-finals-come-funziona"
 faq:
   - q: "Come si diventa tennisti professionisti?"
     a: "Si diventa professionisti scalando una piramide di livelli. Si parte dal circuito giovanile, poi si entra nel circuito ITF World Tennis Tour, il gradino d'ingresso del professionismo, dove si conquistano i primi punti per la classifica mondiale. Da lì si sale ai tornei Challenger e, se i risultati arrivano, al grande circuito ATP o WTA. Non esiste un esame da superare: si diventa professionisti accumulando punti in classifica, torneo dopo torneo."

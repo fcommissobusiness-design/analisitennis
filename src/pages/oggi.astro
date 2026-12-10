@@ -29,6 +29,19 @@ for (const a of articoli) {
 const gruppi = [...perTorneo.values()].sort((a, b) => a.torneo.localeCompare(b.torneo, 'it'));
 
 const site = 'https://analisitennis.it';
+
+// La pagina mostra l'ultima giornata presente in archivio. Nel caso normale
+// quella giornata e' oggi o domani (le edizioni si generano la sera prima),
+// e intitolarla "i match di oggi" e' corretto. Se invece la pipeline dei
+// pronostici e' ferma, l'ultima giornata resta nel passato e la pagina
+// finirebbe per dichiarare una freschezza che non ha: succede dal 06/12/2026
+// con l'API del palinsesto non pagata, con /oggi bloccata al 5 dicembre e
+// segnalata a IndexNow ogni giorno. In quel caso il titolo e il testo lo
+// dicono, e tornano da soli come prima appena i pronostici ripartono.
+const _oggiISO = (import.meta.env.ANALISITENNIS_OGGI || '').trim()
+  || new Date().toISOString().split('T')[0];
+const giornataPassata = Boolean(latestDate) && latestDate < _oggiISO;
+
 const dataLocale = latestDate ? new Date(latestDate).toLocaleDateString('it-IT', {
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
 }) : '';
@@ -47,8 +60,12 @@ const itemList = {
 };
 ---
 <Base
-  titolo={`Match di tennis di oggi - Pronostici e analisi di ${dataLocale} - AnalisiTennis`}
-  descrizione={`Tutti i match di tennis di ${dataLocale} analizzati dalla Redazione AnalisiTennis: pronostici, scontri diretti, forma dei giocatori sui tornei ATP, WTA, Challenger.`}
+  titolo={giornataPassata
+    ? `Ultimi match analizzati - Pronostici e analisi di ${dataLocale} - AnalisiTennis`
+    : `Match di tennis di oggi - Pronostici e analisi di ${dataLocale} - AnalisiTennis`}
+  descrizione={giornataPassata
+    ? `L'ultima giornata di match analizzata dalla Redazione AnalisiTennis, ${dataLocale}: pronostici, scontri diretti e forma dei giocatori sui tornei ATP, WTA e Challenger.`
+    : `Tutti i match di tennis di ${dataLocale} analizzati dalla Redazione AnalisiTennis: pronostici, scontri diretti, forma dei giocatori sui tornei ATP, WTA, Challenger.`}
 >
   <div class="contenitore" style="padding-top: 32px;">
     <Breadcrumbs items={[
@@ -62,8 +79,12 @@ const itemList = {
       <div class="articolo-eyebrow" style="justify-content: center; display: flex;">
         {dataLocale}
       </div>
-      <h1>I match di tennis di oggi</h1>
-      <p>Tutti i match in programma, analizzati uno per uno dalla Redazione: dati, scontri diretti, forma recente, superfici. Il tennis letto nei numeri, mattina per mattina.</p>
+      <h1>{giornataPassata ? 'Gli ultimi match analizzati' : 'I match di tennis di oggi'}</h1>
+      {giornataPassata ? (
+        <p>Oggi non ci sono match analizzati. Qui sotto l'ultima giornata coperta dalla Redazione, {dataLocale}: dati, scontri diretti, forma recente, superfici.</p>
+      ) : (
+        <p>Tutti i match in programma, analizzati uno per uno dalla Redazione: dati, scontri diretti, forma recente, superfici. Il tennis letto nei numeri, mattina per mattina.</p>
+      )}
     </div>
   </section>
 

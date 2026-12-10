@@ -5,6 +5,10 @@ sommario: "Perché un giocatore sale o scende in classifica anche senza giocare:
 ordine: 5
 aggiornato: "2026-11-24"
 pubblicato: true
+correlate:
+  - "next-gen-atp-finals-come-funziona"
+  - "come-qualificarsi-atp-finals-wta-finals"
+  - "atp-challenger-itf-le-differenze"
 faq:
   - q: "Come funziona il ranking ATP e WTA?"
     a: "Il ranking non considera tutta la carriera ma solo gli ultimi dodici mesi: è un periodo mobile di 52 settimane. La posizione di un giocatore nasce dalla somma dei suoi migliori risultati in questo arco di tempo. Si aggiorna ogni lunedì e il circuito maschile usa il ranking ATP, quello femminile il ranking WTA, con lo stesso principio."

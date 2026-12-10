@@ -26,4 +26,6 @@ Il campione in carica è **Learner Tien**, vincitore dell'edizione 2025 a Jeddah
 
 Tra i partecipanti si registrano alcune novità: Rafael Jodar e Joao Fonseca hanno dato forfait, lasciando spazio ai successivi in classifica, Jan Kumstat e Joel Schwarzler.
 
+Il torneo si gioca con un formato e con regole che non esistono negli altri eventi del circuito: li abbiamo spiegati nella guida su [come funzionano le Next Gen ATP Finals](/guide/next-gen-atp-finals-come-funziona).
+
 Le informazioni sono riportate secondo ATP Tour - Reggio Calabria to host 2026 Next Gen ATP Finals e la relativa anteprima su storia, tabellone e programma.

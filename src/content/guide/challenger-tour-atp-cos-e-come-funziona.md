@@ -5,6 +5,10 @@ sommario: "Il Challenger Tour è il passaggio obbligato prima del grande tennis:
 ordine: 15
 aggiornato: "2026-11-18"
 pubblicato: true
+correlate:
+  - "next-gen-atp-finals-come-funziona"
+  - "atp-challenger-itf-le-differenze"
+  - "come-si-diventa-tennisti-professionisti"
 faq:
   - q: "Cos'è il Challenger Tour ATP?"
     a: "Il Challenger Tour è il secondo livello del tennis professionistico maschile, immediatamente sotto l'ATP Tour e sopra il Men's World Tennis Tour organizzato dall'ITF. Nasce nel 1976 ed è gestito direttamente dall'ATP: i suoi tornei assegnano punti validi per il ranking ATP, utili per salire e qualificarsi ai tabelloni del circuito maggiore."

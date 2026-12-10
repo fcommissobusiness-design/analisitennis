@@ -5,6 +5,10 @@ sommario: "Il torneo che chiude la stagione ATP, riservato ai migliori 8 giocato
 ordine: 8
 aggiornato: "2026-11-24"
 pubblicato: true
+correlate:
+  - "next-gen-atp-finals-come-funziona"
+  - "come-qualificarsi-atp-finals-wta-finals"
+  - "i-masters-1000-spiegati"
 faq:
   - q: "Cosa sono le ATP Finals?"
     a: "Le Nitto ATP Finals sono il torneo che chiude la stagione del tennis maschile e riunisce soltanto i migliori 8 giocatori dell'anno. Non è uno Slam, ma per prestigio e montepremi è tra gli eventi più importanti del calendario. Dal 2021 si disputano a Torino, all'Inalpi Arena, dove resteranno almeno fino al 2030."

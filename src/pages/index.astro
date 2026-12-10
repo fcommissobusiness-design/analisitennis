@@ -40,6 +40,15 @@ const oggiLabel = latestDate
 // dei big. Concentra l'equity di link interni sulle pagine che catturano le
 // query a piu' alto volume (nomi giocatori = motore delle impressioni su GSC)
 // e da' al lettore un accesso rapido. Solo profili ESISTENTI: niente 404.
+// Ultime notizie per la colonna laterale. La home e' la pagina che i crawler
+// (Google, Bing e i bot AI) visitano piu' spesso: prima non linkava NESSUNA
+// notizia, quindi la sezione news viveva solo del suo indice e le pagine
+// fresche non ricevevano link dall'interno. Qui ne mostriamo le ultime 5.
+const _news = await getCollection('news', ({ data }) => data.pubblicato !== false);
+const ultimeNotizie = _news
+  .sort((a, b) => new Date(b.data.data) - new Date(a.data.data))
+  .slice(0, 5);
+
 const _profili = await getCollection('giocatori-profilo', ({ data }) => data.pubblicato !== false);
 const _slugProfili = new Set(_profili.map(p => p.data.slug_profilo));
 const piuCercatiCurati = [
@@ -202,6 +211,17 @@ const faqHome = {
       </div>
       <aside>
         <div class="side-sticky">
+          {ultimeNotizie.length > 0 && (
+            <nav class="piu-cercati home-notizie" aria-label="Ultime notizie">
+              <h2 class="sezione-eyebrow">Ultime notizie</h2>
+              <ul>
+                {ultimeNotizie.map(n => (
+                  <li><a href={`/news/${n.slug}`}>{n.data.titolo}</a></li>
+                ))}
+              </ul>
+              <a class="piu-cercati-tutti" href="/news">Tutte le notizie &rarr;</a>
+            </nav>
+          )}
           <FormEmail />
           {piuCercati.length > 0 && (
             <nav class="piu-cercati" aria-label="Giocatori più cercati">
