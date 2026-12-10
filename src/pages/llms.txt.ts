@@ -50,8 +50,26 @@ export const GET: APIRoute = async () => {
     L.push('');
   }
 
+  if (giocatori.length) {
+    // TUTTI i profili, non i primi 80. Erano ordinati alfabeticamente e
+    // tagliati a 80: i motori AI vedevano solo i nomi dalla A alla C, e 429
+    // profili su 509 restavano invisibili. I profili sono la cosa che rende
+    // (GSC 90 giorni: 120 clic e 44.420 impressioni, il 52% dei clic del
+    // sito), quindi vanno esposti tutti. Sono una riga secca a testa.
+    L.push('## Profili giocatori');
+    for (const g of giocatori) {
+      L.push(`- [${g.data.nome}](${SITE}/giocatori/${g.data.slug_profilo})`);
+    }
+    L.push('');
+  }
+
+  // I pronostici sono effimeri (escono dall'indice dopo 14 giorni) e non sono
+  // il core del sito: 10/12/2026, GSC 90 giorni, i pronostici migliori fanno
+  // 5 clic contro i 37 del miglior profilo. Qui restano i 10 piu' recenti
+  // invece di 30, per non occupare con contenuto deperibile lo spazio che
+  // conta nella lettura di un motore AI.
   L.push('## Analisi e pronostici recenti dei match');
-  for (const a of articoli.slice(0, 30)) {
+  for (const a of articoli.slice(0, 10)) {
     const d = dataIt(new Date(a.data.data));
     const torneo = tournamentDisplay(a.data.torneo);
     const verdetto = (a.data.verdetto || '').trim();
@@ -118,14 +136,6 @@ export const GET: APIRoute = async () => {
       }
       L.push('');
     }
-  }
-
-  if (giocatori.length) {
-    L.push('## Profili giocatori');
-    for (const g of giocatori.slice(0, 80)) {
-      L.push(`- [${g.data.nome}](${SITE}/giocatori/${g.data.slug_profilo})`);
-    }
-    L.push('');
   }
 
   if (tornei.length) {

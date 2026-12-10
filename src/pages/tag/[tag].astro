@@ -39,8 +39,25 @@ const n = articoli.length;
 // assenti dal sitemap, cioe' il secondo footprint di pagine sottili del sito,
 // mai passato dalla policy. Restano online e navigabili (follow), ma fuori
 // dall'indice finche' non hanno abbastanza contenuto.
-const MIN_ARTICOLI_INDEX = 8;
-const tagSottile = n < MIN_ARTICOLI_INDEX;
+// 10/12/2026: la soglia non basta piu', le pagine tag escono TUTTE
+// dall'indice. Tre motivi, tutti misurati su GSC a 90 giorni:
+//  1. Non rendono: 64 pagine tag indicizzabili hanno prodotto in tutto
+//     1 impressione e 1 clic, contro le 44.420 impressioni dei profili
+//     giocatore e le 11.083 della classifica ATP.
+//  2. Fanno concorrenza interna alle pagine che rendono: i tag "Alcaraz" e
+//     "Ben Shelton" duplicano i profili giocatore, "Helsinki" e "Stockholm
+//     Open" duplicano le pagine torneo, "Billie Jean King Cup" duplica la
+//     guida. Erano le nostre stesse pagine a competere fra loro.
+//  3. Sono incoerenti fra loro: "ATP Basel" e "ATP Basilea" sono lo stesso
+//     torneo in due lingue, "Chennai" e "Chennai Open" lo stesso evento,
+//     "Challenger", "ATP Challenger", "ATP Challenger Tour" e "Challenger
+//     Men Singles" la stessa cosa in quattro varianti.
+// In piu' elencano articoli ormai quasi tutti noindex per eta' (498 su
+// 501): sono indici che puntano a pagine fuori dall'indice.
+// Restano ONLINE e navigabili, i link restano follow: non si perde niente
+// per gli utenti, per i percorsi di scansione e per il GEO (i bot AI
+// leggono la pagina lo stesso). Si toglie solo il segnale a Google.
+const tagSottile = true;
 ---
 <Base
   titolo={`${display} - analisi e pronostici tennis - AnalisiTennis`}
