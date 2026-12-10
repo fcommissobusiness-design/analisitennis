@@ -282,6 +282,45 @@ strong { font-weight: 700; color: var(--testo); }
   color: var(--testo);
 }
 
+/* TABELLE NEI CONTENUTI (articoli, guide, news).
+   Prima non esisteva NESSUNA regola per <table> in tutto il sito: la prima
+   tabella pubblicata (albo d'oro nella guida Next Gen, 10/12/2026) usciva
+   senza bordi ne' spaziatura, con le colonne che si toccavano. Queste regole
+   valgono per qualsiasi tabella futura.
+   Il contenitore scorre in orizzontale solo se serve, cosi' una tabella larga
+   non allarga mai la pagina su telefono. */
+.articolo-corpo table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.8em 0;
+  font-size: 0.97rem;
+  line-height: 1.45;
+}
+.articolo-corpo table thead th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--testo);
+  border-bottom: 2px solid var(--brand-verde-scuro, #1e9c37);
+  padding: 0.55em 0.9em 0.5em 0;
+  white-space: nowrap;
+}
+.articolo-corpo table td {
+  padding: 0.5em 0.9em 0.5em 0;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  vertical-align: top;
+}
+.articolo-corpo table tbody tr:last-child td { border-bottom: none; }
+.articolo-corpo table td:first-child,
+.articolo-corpo table th:first-child { padding-left: 0; }
+.articolo-corpo table td:last-child,
+.articolo-corpo table th:last-child { padding-right: 0; }
+/* La prima colonna e' quasi sempre una chiave corta (anno, numero, posizione):
+   non deve andare a capo, altrimenti la riga si sfalsa. */
+.articolo-corpo table td:first-child { white-space: nowrap; }
+
 /* COVER ARTICOLO: tutti gli stili sono nel componente CoverArticolo.astro.
    Qui lasciamo solo i vincoli di layout orizzontale: max-width coerente con
    il resto dell'articolo e nessun aspect-ratio imposto (il contenitore

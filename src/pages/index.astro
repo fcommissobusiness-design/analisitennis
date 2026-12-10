@@ -35,6 +35,17 @@ const oggiCount = latestDate
 const oggiLabel = latestDate
   ? new Date(latestDate).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })
   : '';
+// Stessa onesta' di /oggi: la striscia dice "Oggi", ma mostra la data piu'
+// recente in archivio. Nel caso normale quella data e' oggi o domani (le
+// edizioni si generano la sera prima) e l'etichetta e' corretta. Se la
+// pipeline dei pronostici e' ferma, la data resta nel passato e la striscia
+// diventa una falsa promessa di freschezza in cima alla pagina piu' vista del
+// sito: dal 06/12/2026, con l'API del palinsesto non pagata, diceva "OGGI -
+// sabato 5 dicembre" (trovato nel check del 10/12). Torna da sola come prima
+// appena i pronostici ripartono.
+const _oggiISO = (import.meta.env.ANALISITENNIS_OGGI || '').trim()
+  || new Date().toISOString().split('T')[0];
+const giornataPassata = Boolean(latestDate) && latestDate < _oggiISO;
 
 // "I piu' cercati": link diretti dalla home (pagina piu' autorevole) ai profili
 // dei big. Concentra l'equity di link interni sulle pagine che catturano le
@@ -151,9 +162,9 @@ const faqHome = {
   {oggiCount > 0 && (
     <div class="contenitore">
       <a class="oggi-strip" href="/oggi">
-        <span class="oggi-strip-live"><span class="oggi-dot"></span>Oggi</span>
+        <span class="oggi-strip-live">{giornataPassata ? 'Ultimi' : <Fragment><span class="oggi-dot"></span>Oggi</Fragment>}</span>
         <span class="oggi-strip-txt"><strong>{oggiCount} match analizzati</strong><span class="oggi-strip-data">{oggiLabel}</span></span>
-        <span class="oggi-strip-cta">Vai ai match di oggi →</span>
+        <span class="oggi-strip-cta">{giornataPassata ? 'Vai agli ultimi match →' : 'Vai ai match di oggi →'}</span>
       </a>
     </div>
   )}

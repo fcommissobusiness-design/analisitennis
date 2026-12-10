@@ -446,6 +446,34 @@ def write(match, analysis, out_dir):
     frontmatter_lines.append(corpo)
 
     out = Path(out_dir) / f'{slug}.md'
+
+    # Dedup: lo STESSO match non va pubblicato due volte sotto due date.
+    # Succede quando un incontro slitta di un giorno e rientra nel palinsesto
+    # del giorno dopo: la pipeline lo rigenerava e nascevano due URL con
+    # titolo e descrizione identici, entrambi indicizzabili (visto il 3 e 4
+    # dicembre 2026 su Peniston-Tsitsipas, e il 2 e 3 novembre su cinque match
+    # di Chennai). E' esattamente il segnale di contenuto duplicato che
+    # vogliamo evitare.
+    # Finestra di 30 giorni: due giocatori non possono incontrarsi due volte
+    # nello stesso torneo, ma possono rincontrarsi nella stessa sede l'anno
+    # dopo, e quello e' un articolo legittimo.
+    try:
+        from datetime import date as _date, timedelta as _td
+        _oggi = _date.fromisoformat(str(data)[:10])
+        for _vecchio in Path(out_dir).glob(f'*-{slug_base}.md'):
+            if _vecchio.name == out.name:
+                continue
+            try:
+                _d = _date.fromisoformat(_vecchio.name[:10])
+            except ValueError:
+                continue
+            if abs((_oggi - _d).days) <= 30:
+                print(f'[dedup] {slug_base}: gia pubblicato come {_vecchio.name}, '
+                      f'non riscrivo (match probabilmente rinviato)', flush=True)
+                return _vecchio
+    except Exception as _e:
+        print(f'[dedup] controllo saltato: {_e}', flush=True)
+
     out.write_text('\n'.join(frontmatter_lines))
 
     # NOTE: la generazione dei profili editoriali per giocatori e torneo non

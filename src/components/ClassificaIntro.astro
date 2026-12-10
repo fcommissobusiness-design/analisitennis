@@ -27,14 +27,45 @@ const nuoviIngressi = righe.filter(r => r.movement === 'new').length;
 const inSalita = righe.filter(r => r.movement === 'up').length;
 
 // Prossimo aggiornamento: il ranking ufficiale esce ogni lunedi'.
-const base = data.aggiornato_il ? new Date(data.aggiornato_il) : new Date();
-const prossimoLunedi = new Date(base);
+// Si calcola da OGGI, non dalla data del dato: calcolandolo dal dato, se il
+// dato e' vecchio la pagina promette un lunedi' gia' passato (il 10/12/2026
+// diceva "Prossimo aggiornamento lunedi' 7 dicembre", con i dati fermi al 4
+// perche' l'API del palinsesto non e' pagata).
+const _oggiISO = (import.meta.env.ANALISITENNIS_OGGI || '').trim()
+  || new Date().toISOString().split('T')[0];
+const oggi = new Date(_oggiISO);
+const prossimoLunedi = new Date(oggi);
 const giorno = prossimoLunedi.getDay(); // 0 dom ... 1 lun
 const aLun = ((8 - giorno) % 7) || 7;
 prossimoLunedi.setDate(prossimoLunedi.getDate() + aLun);
 const prossimoLunediIt = prossimoLunedi.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
 
+// Un aggiornamento e' stato saltato se fra la data del dato e oggi e' passato
+// almeno un lunedi'. In quel caso "questa settimana" e la promessa di
+// aggiornamento non reggono: la pagina lo dice invece di fingere.
+const _agg = data.aggiornato_il ? new Date(data.aggiornato_il) : null;
+const lunediPassati = (() => {
+  if (!_agg) return 0;
+  let n = 0;
+  const d = new Date(_agg);
+  d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7)); // primo lunedi' dopo il dato
+  while (d <= oggi) { n++; d.setDate(d.getDate() + 7); }
+  return n;
+})();
+const dataVecchia = lunediPassati > 0;
+
 const classificaTour = tour === 'WTA' ? 'WTA femminile' : 'ATP maschile';
+
+// Concordanza di genere: sulla pagina WTA il testo era al maschile
+// ("2 italiani, guidati da Jasmine Paolini", "42 giocatori in risalita").
+// Trovato nel check del 10/12/2026.
+const _f = tour === 'WTA';
+const G = {
+  italiani: _f ? 'italiane' : 'italiani',
+  guidati: _f ? 'guidate' : 'guidati',
+  giocatore: _f ? 'giocatrice' : 'giocatore',
+  giocatori: _f ? 'giocatrici' : 'giocatori',
+};
 
 // ItemList: la classifica come lista ordinata leggibile dalle macchine.
 const itemList = {
@@ -63,12 +94,14 @@ const itemList = {
         <>, {gap > 0 ? <>davanti a <strong>{n2.player}</strong> di {fmt(gap)} punti</> : <>in parità di punti con <strong>{n2.player}</strong></>}</>
       ) : ''}.
       {italiani.length > 0 && (
-        <> Nella top {righe.length} ci sono <strong>{italiani.length} italiani</strong>, guidati da {italiani[0].player} (n. {italiani[0].place}).</>
+        <> Nella top {righe.length} ci sono <strong>{italiani.length} {G.italiani}</strong>, {G.guidati} da {italiani[0].player} (n. {italiani[0].place}).</>
       )}
       {(nuoviIngressi + inSalita) > 0 && (
-        <> Questa settimana{nuoviIngressi > 0 ? ` ${nuoviIngressi} ${nuoviIngressi === 1 ? 'nuovo ingresso' : 'nuovi ingressi'}` : ''}{nuoviIngressi > 0 && inSalita > 0 ? ' e' : ''}{inSalita > 0 ? ` ${inSalita} ${inSalita === 1 ? 'giocatore in risalita' : 'giocatori in risalita'}` : ''}.</>
+        <>{dataVecchia ? " Nell'ultimo aggiornamento" : ' Questa settimana'}{nuoviIngressi > 0 ? ` ${nuoviIngressi} ${nuoviIngressi === 1 ? 'nuovo ingresso' : 'nuovi ingressi'}` : ''}{nuoviIngressi > 0 && inSalita > 0 ? ' e' : ''}{inSalita > 0 ? ` ${inSalita} ${inSalita === 1 ? G.giocatore : G.giocatori} in risalita` : ''}.</>
       )}
-      {' '}Prossimo aggiornamento lunedì {prossimoLunediIt}.
+      {dataVecchia
+        ? <> Questa è l'ultima classifica disponibile: l'aggiornamento settimanale non è ancora rientrato. Prossimo tentativo lunedì {prossimoLunediIt}.</>
+        : <> Prossimo aggiornamento lunedì {prossimoLunediIt}.</>}
     </p>
     <div class="classifica-chips">
       <span class="classifica-chip"><span class="chip-k">N. 1</span><span class="chip-v">{n1.player}</span></span>

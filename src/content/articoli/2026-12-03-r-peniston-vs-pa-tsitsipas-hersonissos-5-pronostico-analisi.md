@@ -19,6 +19,11 @@ tag:
 verdetto: "Oggi la può spuntare Peniston: ha già regolato Tsitsipas in due set netti nell'unico precedente e porta in campo una qualità di palla di livello superiore. La forma altalenante e il match lungo speso al turno prima, però, lasciano spiragli aperti."
 descrizione: "R. Peniston contro Pa. Tsitsipas nel secondo turno di Hersonissos 5: forma delle ultime settimane, unico precedente e stile a confronto nell'anteprima del match."
 pubblicato: true
+# Stesso match ripubblicato il 4 dicembre (rinviato di un giorno): due URL con
+# titolo e descrizione identici, entrambi indicizzabili. Tengo indicizzata la
+# versione del 4, questa esce dall'indice ma resta raggiungibile, cosi' non si
+# crea un 404 su un URL gia' scansionato. Trovato nel check del 10/12/2026.
+noindex: true
 probabilita_favorito: "Peniston"
 probabilita_percent: 62
 cover_image: "/covers/2026-12-03-r-peniston-vs-pa-tsitsipas-hersonissos-5-pronostico-analisi.jpg"

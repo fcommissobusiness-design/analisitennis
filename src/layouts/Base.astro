@@ -104,12 +104,17 @@ const siteWeb = {
   name: 'AnalisiTennis',
   description: 'Il tennis letto nei numeri',
   publisher: { '@id': 'https://analisitennis.it/#organization' },
-  inLanguage: 'it-IT',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: 'https://analisitennis.it/?q={search_term_string}',
-    'query-input': 'required name=search_term_string'
-  }
+  inLanguage: 'it-IT'
+  // NIENTE potentialAction/SearchAction: dichiarava una ricerca su
+  // https://analisitennis.it/?q={search_term_string} che NON esiste. La home
+  // ignora il parametro q (le uniche ricerche sono i filtri lato client dentro
+  // /giocatori, /tornei e /italiani, che non hanno un URL interrogabile).
+  // Google prendeva il segnaposto alla lettera e scansionava quell'URL
+  // inventato, che serviva la home: finiva fra le "pagine alternative con tag
+  // canonical appropriato" di Search Console (trovato nel check del 10/12/2026).
+  // Dichiarare una funzione che non c'e' non porta la sitelinks searchbox e
+  // sporca la scansione. Se un giorno nascera' una vera ricerca con un suo URL,
+  // qui si rimette il blocco puntando a quell'URL.
 };
 ---
 <!DOCTYPE html>

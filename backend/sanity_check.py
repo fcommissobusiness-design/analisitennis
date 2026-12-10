@@ -121,6 +121,28 @@ def check_markdown(path: Path, required_fm: tuple[str, ...]) -> list[tuple[str, 
         out.append(('WARN', f'{path.name}: trattino lungo (em dash) presente'))
     if EN_DASH in txt:
         out.append(('WARN', f'{path.name}: en dash (–) presente'))
+    # Artefatti del modello finiti nel testo pubblicato. Il 09/11/2026 un
+    # articolo e' uscito con dentro un'autocorrezione: "un successo di peso
+    # contro **Jannik**... no: contro Jiri Lehecka". Nessun gate la vedeva,
+    # perche' i controlli guardavano solo struttura e stile.
+    # FAIL e non WARN: una frase del genere in pagina non e' un dettaglio.
+    import re as _re
+    _ARTEFATTI = [
+        (r'\.\.\.\s*no[:,]', 'autocorrezione "... no:"'),
+        (r'\banzi no\b', 'autocorrezione "anzi no"'),
+        (r'\b(?:scusa|mi correggo)\b[:,]', 'autocorrezione esplicita'),
+        (r'\bin realt.\s+no\b', 'autocorrezione "in realta no"'),
+        (r'\bcome (?:assistente|modello|IA|AI)\b', 'il modello parla di se'),
+        (r'\bnon posso (?:fornire|aiutarti|rispondere)\b', 'rifiuto del modello'),
+        (r'\b(?:TODO|FIXME|TBD|lorem ipsum)\b', 'segnaposto rimasto'),
+        (r'\bundefined\b|\bNaN\b', 'valore non calcolato'),
+    ]
+    for _pat, _desc in _ARTEFATTI:
+        _m = _re.search(_pat, txt, _re.I)
+        if _m:
+            out.append(('FAIL', f'{path.name}: artefatto nel testo ({_desc}): '
+                                f'"...{txt[max(0,_m.start()-60):_m.end()+60]}..."'))
+
     # Cover: se dichiarata, il file deve esistere
     cov = fm.get('cover_image') or ''
     if cov.startswith('/'):
