@@ -75,7 +75,7 @@
     },
     {
       "place": 11,
-      "player": "Alex De Minaur",
+      "player": "Alex de Minaur",
       "points": "3170",
       "country": "Australia",
       "movement": "same"
@@ -96,7 +96,7 @@
     },
     {
       "place": 14,
-      "player": "Jiri Lehecka",
+      "player": "Jiří Lehečka",
       "points": "2540",
       "country": "Czech Republic",
       "movement": "same"
@@ -138,7 +138,7 @@
     },
     {
       "place": 20,
-      "player": "Francisco Cerundolo",
+      "player": "Francisco Cerúndolo",
       "points": "2220",
       "country": "Argentina",
       "movement": "same"
@@ -201,7 +201,7 @@
     },
     {
       "place": 29,
-      "player": "Martin Etcheverry Tomas",
+      "player": "Tomas Martin Etcheverry",
       "points": "1640",
       "country": "Argentina",
       "movement": "same"
@@ -229,7 +229,7 @@
     },
     {
       "place": 33,
-      "player": "Luca van Assche",
+      "player": "Luca Van Assche",
       "points": "1492",
       "country": "France",
       "movement": "same"
@@ -278,7 +278,7 @@
     },
     {
       "place": 40,
-      "player": "Botic Van De Zandschulp",
+      "player": "Botic van de Zandschulp",
       "points": "1280",
       "country": "Netherlands",
       "movement": "same"
@@ -299,7 +299,7 @@
     },
     {
       "place": 43,
-      "player": "Daniel Merida Aguilar",
+      "player": "Daniel Mérida Aguilar",
       "points": "1220",
       "country": "Spain",
       "movement": "same"
@@ -320,21 +320,21 @@
     },
     {
       "place": 46,
-      "player": "Joao Fonseca",
+      "player": "João Fonseca",
       "points": "1200",
       "country": "Brazil",
       "movement": "same"
     },
     {
       "place": 47,
-      "player": "Agustin Tirante Thiago",
+      "player": "Thiago Agustin Tirante",
       "points": "1197",
       "country": "Argentina",
       "movement": "same"
     },
     {
       "place": 48,
-      "player": "Arthur Gea",
+      "player": "Arthur Géa",
       "points": "1146",
       "country": "France",
       "movement": "same"
@@ -369,21 +369,21 @@
     },
     {
       "place": 53,
-      "player": "Sebastian Baez",
+      "player": "Sebastián Báez",
       "points": "1040",
       "country": "Argentina",
       "movement": "same"
     },
     {
       "place": 54,
-      "player": "Manuel Cerundolo Juan",
+      "player": "Juan Manuel Cerundolo",
       "points": "1015",
       "country": "Argentina",
       "movement": "same"
     },
     {
       "place": 55,
-      "player": "Raphael Collignon",
+      "player": "Raphaël Collignon",
       "points": "968",
       "country": "Belgium",
       "movement": "same"
@@ -418,7 +418,7 @@
     },
     {
       "place": 60,
-      "player": "Daniel Vallejo Adolfo",
+      "player": "Adolfo Daniel Vallejo",
       "points": "897",
       "country": "Paraguay",
       "movement": "same"
@@ -439,7 +439,7 @@
     },
     {
       "place": 63,
-      "player": "Miomir Kecmanovic",
+      "player": "Miomir Kecmanović",
       "points": "871",
       "country": "Serbia",
       "movement": "same"
@@ -481,7 +481,7 @@
     },
     {
       "place": 69,
-      "player": "Facundo Diaz Acosta",
+      "player": "Facundo Díaz Acosta",
       "points": "828",
       "country": "Argentina",
       "movement": "same"
@@ -495,7 +495,7 @@
     },
     {
       "place": 71,
-      "player": "Martin Landaluce",
+      "player": "Martín Landaluce",
       "points": "822",
       "country": "Spain",
       "movement": "same"
@@ -523,14 +523,14 @@
     },
     {
       "place": 75,
-      "player": "Terence Atmane",
+      "player": "Térence Atmane",
       "points": "787",
       "country": "France",
       "movement": "same"
     },
     {
       "place": 76,
-      "player": "Pablo Carreno-Busta",
+      "player": "Pablo Carreño Busta",
       "points": "773",
       "country": "Spain",
       "movement": "same"
@@ -544,14 +544,14 @@
     },
     {
       "place": 78,
-      "player": "Hamad Medjedovic",
+      "player": "Hamad Medjedović",
       "points": "751",
       "country": "Serbia",
       "movement": "same"
     },
     {
       "place": 79,
-      "player": "Andres Burruchaga Roman",
+      "player": "Román Andrés Burruchaga",
       "points": "735",
       "country": "Argentina",
       "movement": "same"
@@ -593,7 +593,7 @@
     },
     {
       "place": 85,
-      "player": "Coleman Wong",
+      "player": "Coleman Wong Chak-lam",
       "points": "692",
       "country": "Hong Kong",
       "movement": "same"
@@ -635,7 +635,7 @@
     },
     {
       "place": 91,
-      "player": "Damir Dzumhur",
+      "player": "Damir Džumhur",
       "points": "661",
       "country": "Bosnia and Herzeg.",
       "movement": "same"
@@ -656,7 +656,7 @@
     },
     {
       "place": 94,
-      "player": "Yunchaokete Bu",
+      "player": "Bu Yunchaokete",
       "points": "646",
       "country": "China",
       "movement": "same"
@@ -705,7 +705,7 @@
     },
     {
       "place": 101,
-      "player": "Marin Cilic",
+      "player": "Marin Čilić",
       "points": "613",
       "country": "Croatia",
       "movement": "same"
@@ -789,14 +789,14 @@
     },
     {
       "place": 113,
-      "player": "Dalibor Svrcina",
+      "player": "Dalibor Svrčina",
       "points": "530",
       "country": "Czech Republic",
       "movement": "same"
     },
     {
       "place": 114,
-      "player": "Clement Chidekh",
+      "player": "Clément Chidekh",
       "points": "527",
       "country": "France",
       "movement": "same"
@@ -838,7 +838,7 @@
     },
     {
       "place": 120,
-      "player": "Pedro Martinez",
+      "player": "Pedro Martínez Portero",
       "points": "497",
       "country": "Spain",
       "movement": "same"
@@ -922,14 +922,14 @@
     },
     {
       "place": 132,
-      "player": "Max Alcala Gurri",
+      "player": "Max Alcalá Gurri",
       "points": "442",
       "country": "Spain",
       "movement": "same"
     },
     {
       "place": 133,
-      "player": "Nikolas Sanchez Izquierdo",
+      "player": "Nikolás Sánchez Izquierdo",
       "points": "438",
       "country": "Spain",
       "movement": "same"
@@ -943,7 +943,7 @@
     },
     {
       "place": 135,
-      "player": "Moise Kouame",
+      "player": "Moïse Kouamé",
       "points": "429",
       "country": "France",
       "movement": "same"
@@ -992,7 +992,7 @@
     },
     {
       "place": 142,
-      "player": "Federico Cina",
+      "player": "Federico Cinà",
       "points": "415",
       "country": "Italy",
       "movement": "same"
@@ -1027,7 +1027,7 @@
     },
     {
       "place": 147,
-      "player": "Jerome Kym",
+      "player": "Jérôme Kym",
       "points": "403",
       "country": "Switzerland",
       "movement": "same"
@@ -1195,7 +1195,7 @@
     },
     {
       "place": 171,
-      "player": "Nicolai Budkov Kjaer",
+      "player": "Nicolai Budkov Kjær",
       "points": "331",
       "country": "Norway",
       "movement": "same"
@@ -1258,7 +1258,7 @@
     },
     {
       "place": 180,
-      "player": "Lucas Reis Da Silva Joao",
+      "player": "João Lucas Reis da Silva",
       "points": "315",
       "country": "Brazil",
       "movement": "same"
@@ -1272,7 +1272,7 @@
     },
     {
       "place": 182,
-      "player": "Clement Tabur",
+      "player": "Clément Tabur",
       "points": "308",
       "country": "France",
       "movement": "same"
@@ -1307,7 +1307,7 @@
     },
     {
       "place": 187,
-      "player": "Elmer Moller",
+      "player": "Elmer Møller",
       "points": "302",
       "country": "Denmark",
       "movement": "same"
@@ -1342,7 +1342,7 @@
     },
     {
       "place": 192,
-      "player": "Manuel La Serna Juan",
+      "player": "Juan Manuel La Serna",
       "points": "294",
       "country": "Argentina",
       "movement": "same"
@@ -1454,7 +1454,7 @@
     },
     {
       "place": 208,
-      "player": "Marvin Moeller",
+      "player": "Marvin Möller",
       "points": "274",
       "country": "Germany",
       "movement": "same"
@@ -1503,7 +1503,7 @@
     },
     {
       "place": 215,
-      "player": "Rodrigues Alves Felipe Meligeni",
+      "player": "Felipe Meligeni Alves",
       "points": "264",
       "country": "Brazil",
       "movement": "same"
@@ -1538,7 +1538,7 @@
     },
     {
       "place": 220,
-      "player": "Raul Brancaccio",
+      "player": "Raúl Brancaccio",
       "points": "256",
       "country": "Italy",
       "movement": "same"
@@ -1587,7 +1587,7 @@
     },
     {
       "place": 227,
-      "player": "Daniel Rincon",
+      "player": "Daniel Rincón",
       "points": "252",
       "country": "Spain",
       "movement": "same"
@@ -1608,7 +1608,7 @@
     },
     {
       "place": 230,
-      "player": "Alberto Olivieri Genaro",
+      "player": "Genaro Alberto Olivieri",
       "points": "250",
       "country": "Argentina",
       "movement": "same"
@@ -1685,7 +1685,7 @@
     },
     {
       "place": 241,
-      "player": "Alejandro Moro Canas",
+      "player": "Alejandro Moro Cañas",
       "points": "241",
       "country": "Spain",
       "movement": "same"
@@ -1720,14 +1720,14 @@
     },
     {
       "place": 246,
-      "player": "Maks Kasnikowski",
+      "player": "Maks Kaśnikowski",
       "points": "237",
       "country": "Poland",
       "movement": "same"
     },
     {
       "place": 247,
-      "player": "Pablo Varillas Juan",
+      "player": "Juan Pablo Varillas",
       "points": "235",
       "country": "Peru",
       "movement": "same"
@@ -1867,7 +1867,7 @@
     },
     {
       "place": 267,
-      "player": "Hsiou Hsu Yu",
+      "player": "Yu Hsiou Hsu",
       "points": "217",
       "country": "Chinese Taipei",
       "movement": "same"
@@ -1909,7 +1909,7 @@
     },
     {
       "place": 273,
-      "player": "Cezar Cretu",
+      "player": "Cezar Crețu",
       "points": "210",
       "country": "Romania",
       "movement": "same"

@@ -42,8 +42,22 @@ PROFILI_TORNEI.mkdir(parents=True, exist_ok=True)
 # persona si creerebbero profili duplicati. Qui si riconosce lo stesso
 # giocatore anche fra forma abbreviata ed estesa, con ordine nomi diverso e
 # cognomi multipli.
+# Lettere che NFKD non scompone perche' non sono "base + diacritico" ma
+# lettere a se': senza questa tabella "Møller" diventava il token "ller" e
+# "Kjær" diventava "kj", quindi i nomi scandinavi si spezzavano in frammenti
+# e l'aggancio giocatore-profilo (classifiche, articoli, cover, scontri
+# diretti) poteva fallire. Traslitterazione standard dei rispettivi alfabeti.
+_TRASLITTERA = str.maketrans({
+    'æ': 'ae', 'Æ': 'ae', 'ø': 'oe', 'Ø': 'oe', 'å': 'aa', 'Å': 'aa',
+    'œ': 'oe', 'Œ': 'oe', 'ß': 'ss', 'đ': 'd', 'Đ': 'd', 'ð': 'd',
+    'Ð': 'd', 'ł': 'l', 'Ł': 'l', 'þ': 'th', 'Þ': 'th', 'ı': 'i',
+    'ħ': 'h', 'ŧ': 't', 'ơ': 'o', 'ư': 'u', 'ĸ': 'k',
+})
+
+
 def _nome_norm(s):
-    return ''.join(c for c in unicodedata.normalize('NFKD', str(s or ''))
+    base = str(s or '').translate(_TRASLITTERA)
+    return ''.join(c for c in unicodedata.normalize('NFKD', base)
                    if not unicodedata.combining(c)).lower()
 
 

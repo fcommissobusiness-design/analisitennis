@@ -71,40 +71,108 @@ RIGA = re.compile(
 import unicodedata
 
 
+# Lettere che NFKD non scompone perche' non sono "base + diacritico" ma
+# lettere a se': senza questa tabella "Møller" diventava il token "ller" e
+# "Kjær" diventava "kj", quindi i nomi scandinavi si spezzavano in frammenti
+# e l'aggancio giocatore-profilo (classifiche, articoli, cover, scontri
+# diretti) poteva fallire. Traslitterazione standard dei rispettivi alfabeti.
+_TRASLITTERA = str.maketrans({
+    'æ': 'ae', 'Æ': 'ae', 'ø': 'oe', 'Ø': 'oe', 'å': 'aa', 'Å': 'aa',
+    'œ': 'oe', 'Œ': 'oe', 'ß': 'ss', 'đ': 'd', 'Đ': 'd', 'ð': 'd',
+    'Ð': 'd', 'ł': 'l', 'Ł': 'l', 'þ': 'th', 'Þ': 'th', 'ı': 'i',
+    'ħ': 'h', 'ŧ': 't', 'ơ': 'o', 'ư': 'u', 'ĸ': 'k',
+})
+
+
 def _chiave(nome):
-    s = unicodedata.normalize('NFKD', nome or '')
+    # Vedi _TRASLITTERA in generate_profiles: senza questo passaggio "Kjær"
+    # diventa il token "kj" e il giocatore non si aggancia al suo profilo.
+    s = unicodedata.normalize('NFKD', (nome or '').translate(_TRASLITTERA))
     s = ''.join(c for c in s if not unicodedata.combining(c))
     s = re.sub(r"[^a-z ]", ' ', s.lower().replace('-', ' '))
     return frozenset(p for p in s.split() if p)
 
 
 def _nomi_noti():
-    noti = {}
+    """Chiave per token -> grafia canonica del nome.
+
+    ORDINE IMPORTANTE (corretto l'11/12/2026): PRIMA i profili, poi gli
+    standings. I nomi dei profili li ha verificati il documentalista su fonti
+    ufficiali; quelli degli standings portano la grafia della fonte web, che
+    scrive senza diacritici ("Jiri Lehecka", "Federico Cina") e a volte
+    inverte nome e cognome ("Martin Etcheverry Tomas"). Con setdefault e gli
+    standings letti per primi vinceva la grafia sbagliata, che veniva
+    riscritta nel file e quindi vinceva di nuovo al giro dopo: un errore che
+    si autoconfermava. Erano 75 nomi su 600 righe di classifica.
+    """
+    da_profili, da_standings = {}, {}
+    prof = ROOT / 'src' / 'content' / 'giocatori-profilo'
+    for f in prof.glob('*.md'):
+        m = re.search(r'^nome:\s*"(.*?)"', f.read_text(errors='ignore'), re.M)
+        if m:
+            da_profili.setdefault(_chiave(m.group(1)), m.group(1))
     for f in list(DATA.glob('standings-*.json')):
         try:
             for r in json.loads(f.read_text()).get('righe') or []:
                 n = r.get('player')
                 if n:
-                    noti.setdefault(_chiave(n), n)
+                    da_standings.setdefault(_chiave(n), n)
         except Exception:
             pass
-    prof = ROOT / 'src' / 'content' / 'giocatori-profilo'
-    for f in prof.glob('*.md'):
-        m = re.search(r'^nome:\s*"(.*?)"', f.read_text(errors='ignore'), re.M)
-        if m:
-            noti.setdefault(_chiave(m.group(1)), m.group(1))
-    return noti
+    return da_profili, da_standings
+
+
+def _nome_profilo_tollerante(grezzo):
+    """Grafia canonica quando il token set non combacia esattamente, cioe'
+    sulle varianti di traslitterazione: la classifica dice "Georgia Pedone",
+    il profilo verificato dice "Giorgia Pedone". Riusa _stessa_persona di
+    generate_profiles, che ha soglie strette e un test di regressione sui
+    515 profili (0 fusioni indebite: "Xinyu Wang" e "Wang Xiyu" restano due
+    giocatrici distinte). Se il modulo non e' importabile, si rinuncia e
+    resta il match esatto."""
+    global _GP, _PROF_CACHE
+    if _GP is None:
+        try:
+            import generate_profiles as _gp
+            _GP = _gp
+            # In cache: _profili_esistenti() rilegge i 515 file a ogni
+            # chiamata, e qui si chiama una volta per nome non agganciato.
+            _PROF_CACHE = [n for _s, n in _gp._profili_esistenti()]
+        except Exception:
+            _GP = False
+            _PROF_CACHE = []
+    if not _GP:
+        return None
+    for nome in _PROF_CACHE:
+        if _GP._stessa_persona(grezzo, nome):
+            return nome
+    return None
 
 
 _NOTI = None
+_GP = None
+_PROF_CACHE = []
 
 
 def _nome_italiano(raw):
     global _NOTI
     if _NOTI is None:
         _NOTI = _nomi_noti()
+    da_profili, da_standings = _NOTI
     grezzo = html.unescape(raw).strip()
-    noto = _NOTI.get(_chiave(grezzo))
+    # Ordine di precedenza, e conta: la grafia dei profili vince sempre su
+    # quella degli standings, anche quando gli standings hanno un match
+    # esatto. Altrimenti "Yulia Starodubtseva" (fonte web) trovava se stessa
+    # negli standings del giorno prima e il confronto tollerante contro il
+    # profilo "Yuliia Starodubtseva" non veniva mai raggiunto: la grafia
+    # sbagliata continuava a riscriversi da sola.
+    noto = da_profili.get(_chiave(grezzo))
+    if noto:
+        return noto
+    noto = _nome_profilo_tollerante(grezzo)
+    if noto:
+        return noto
+    noto = da_standings.get(_chiave(grezzo))
     if noto:
         return noto
     parti = grezzo.split()
