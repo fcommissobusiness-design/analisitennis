@@ -32,6 +32,13 @@ const PAESI = {
   'Philippines': 'Filippine', 'Monaco': 'Monaco', 'Luxembourg': 'Lussemburgo', 'Ireland': 'Irlanda',
   'Great Britain': 'Gran Bretagna', 'United Kingdom': 'Regno Unito', 'United States': 'USA', 'USA': 'USA',
   'Bosnia and Herzegovina': 'Bosnia', 'North Macedonia': 'Macedonia del Nord',
+  // Aggiunti il 10/12/2026 con il passaggio alle 300 posizioni: la nuova
+  // fonte scrive alcuni paesi in forma abbreviata o con sigla, e restavano
+  // in inglese in pagina ("Bosnia and Herzeg.", "RSA").
+  'Bosnia and Herzeg.': 'Bosnia', 'RSA': 'Sudafrica', 'Uzbekistan': 'Uzbekistan',
+  'Armenia': 'Armenia', 'Paraguay': 'Paraguay', 'Hong Kong': 'Hong Kong',
+  'Jordan': 'Giordania', 'Dominican Rep.': 'Rep. Dominicana', 'Malta': 'Malta',
+  'Andorra': 'Andorra', 'Morocco': 'Marocco',
 };
 const paese = (c) => c === 'World' ? 'Neutrale' : (PAESI[c] || c);
 // Tendenza settimanale (movement dal JSON): freschezza + utilita' che
@@ -53,12 +60,15 @@ const agg = data.aggiornato_il
       <tr><th class="c-pos">#</th><th class="c-tr" title="Variazione rispetto alla settimana scorsa">Tend.</th><th class="c-gioc">Giocatore</th><th class="c-naz">Paese</th><th class="c-pt">Punti</th></tr>
     </thead>
     <tbody>
-      {data.righe.map(r => {
+      {data.righe.map((r, i) => {
         const slug = slugByPlayer && slugByPlayer.get(r.player);
         const nome = displayPlayerName(r.player);
         const t = trend(r.movement);
+        // Oltre la centesima posizione la riga e' nell'HTML (quindi nei link
+        // interni che i motori seguono) ma nascosta finche' il lettore non
+        // chiede di vederla: la pagina resta leggera su telefono.
         return (
-          <tr>
+          <tr class={i >= 100 ? 'riga-oltre-100' : undefined} hidden={i >= 100}>
             <td class="c-pos">{r.place}</td>
             <td class="c-tr"><span class={t.cls} aria-label={t.lab} title={t.lab}>{t.s}</span></td>
             <td class="c-gioc">{slug ? <a href={`/giocatori/${slug}`}>{nome}</a> : nome}</td>
@@ -70,8 +80,36 @@ const agg = data.aggiornato_il
     </tbody>
   </table>
 </div>
+{data.righe.length > 100 && (
+  <div class="classifica-piu-wrap">
+    <button type="button" class="classifica-piu" data-tot={data.righe.length}>
+      Vedi dalla 101 alla {data.righe.length}
+    </button>
+  </div>
+)}
+
+<script>
+  // Rivela le righe oltre la centesima. Sono gia' nell'HTML: lo script
+  // cambia solo la visibilita', quindi i link ai profili restano leggibili
+  // dai motori anche senza eseguire JavaScript.
+  document.querySelectorAll('.classifica-piu').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tabella = btn.closest('.classifica-piu-wrap')?.previousElementSibling;
+      const righe = tabella ? tabella.querySelectorAll('tr.riga-oltre-100') : [];
+      righe.forEach((r) => { r.hidden = false; });
+      btn.remove();
+    });
+  });
+</script>
 
 <style>
+  .classifica-piu-wrap { margin: -32px 0 48px; text-align: center; }
+  .classifica-piu {
+    background: none; border: 1px solid var(--linea, #e5e5e5); border-radius: 999px;
+    padding: 9px 20px; font: inherit; font-size: 0.92rem; cursor: pointer;
+    color: var(--testo-secondario, #555);
+  }
+  .classifica-piu:hover { border-color: var(--brand-verde-scuro, #1e9c37); color: var(--brand-verde-scuro, #1e9c37); }
   .classifica-agg { font-size: 0.82rem; color: var(--testo-secondario, #6b7280); margin: 0 0 16px; }
   .classifica-wrap { overflow-x: auto; margin-bottom: 48px; }
   .classifica { width: 100%; border-collapse: collapse; font-size: 0.95rem; }

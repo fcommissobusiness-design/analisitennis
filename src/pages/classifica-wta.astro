@@ -6,7 +6,13 @@ import ClassificaTavola from '../components/ClassificaTavola.astro';
 import ClassificaIntro from '../components/ClassificaIntro.astro';
 import { getCollection } from 'astro:content';
 import { resolveProfileSlug } from '../lib/hubs.js';
-import data from '../data/standings-wta.json';
+// Classifica ESTESA (300 posizioni): le prime 100 si vedono subito, le
+// altre dietro un pulsante ma gia' nell'HTML. Due motivi: e' piu'
+// completa di chi si ferma a 100, e soprattutto crea link interni ai
+// profili della fascia 101-300, che e' quella che porta clic (il
+// giocatore che ci rende di piu', Jerome Kym, e' n.147: la pagina piu'
+// forte del sito non lo linkava nemmeno).
+import data from '../data/standings-wta-ext.json';
 
 const profiliColl = await getCollection('giocatori-profilo', ({ data }) => data.pubblicato !== false);
 // Aggancio robusto nome-classifica -> slug profilo (hubs.resolveProfileSlug):
@@ -63,7 +69,7 @@ const faq = {
     <div class="contenitore">
       <div class="articolo-eyebrow" style="justify-content: center; display: flex;">Ranking</div>
       <h1>Classifica <span class="verde">WTA</span></h1>
-      <p>La top 100 del ranking WTA femminile, con punti e nazionalità. Attuale vetta: {top}.</p>
+      <p>La top 100 del ranking WTA femminile, con punti e nazionalità, più la classifica completa fino alla posizione {data.righe.length}. Attuale vetta: {top}.</p>
     </div>
   </section>
   <div class="contenitore">
