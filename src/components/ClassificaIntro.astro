@@ -94,7 +94,7 @@ const itemList = {
         <>, {gap > 0 ? <>davanti a <strong>{n2.player}</strong> di {fmt(gap)} punti</> : <>in parità di punti con <strong>{n2.player}</strong></>}</>
       ) : ''}.
       {italiani.length > 0 && (
-        <> Nella top {righe.length} ci sono <strong>{italiani.length} {G.italiani}</strong>, {G.guidati} da {italiani[0].player} (n. {italiani[0].place}).</>
+        <> Nella top {righe.length} ci sono <strong>{`${italiani.length} ${G.italiani}`}</strong>, {G.guidati} da {italiani[0].player} (n. {italiani[0].place}).</>
       )}
       {(nuoviIngressi + inSalita) > 0 && (
         <>{dataVecchia ? " Nell'ultimo aggiornamento" : ' Questa settimana'}{nuoviIngressi > 0 ? ` ${nuoviIngressi} ${nuoviIngressi === 1 ? 'nuovo ingresso' : 'nuovi ingressi'}` : ''}{nuoviIngressi > 0 && inSalita > 0 ? ' e' : ''}{inSalita > 0 ? ` ${inSalita} ${inSalita === 1 ? G.giocatore : G.giocatori} in risalita` : ''}.</>
