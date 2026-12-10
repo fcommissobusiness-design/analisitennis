@@ -865,6 +865,17 @@ def backfill_from_articles():
             return mm.group(1) if mm else None
         g1, g2 = pick('giocatore1'), pick('giocatore2')
         tor = pick('torneo')
+        # Negli eventi a squadre (Davis Cup, United Cup) i due "giocatori"
+        # sono NAZIONI: "Italy" e "Spain" finivano in coda come persone da
+        # profilare. Un nome di persona qui ha sempre l'iniziale puntata
+        # ("J. Sinner") o almeno due parole: una parola sola e senza punto
+        # non e' un giocatore.
+        def _e_persona(v):
+            return bool(v) and ('.' in v or len(v.split()) > 1)
+        if g1 and not _e_persona(g1):
+            g1 = None
+        if g2 and not _e_persona(g2):
+            g2 = None
         data = pick('data')
         year = int((data or '')[:4]) if data and data[:4].isdigit() else _now_rome().year
         if g1 and g1 not in ('Redazione',):
@@ -873,8 +884,44 @@ def backfill_from_articles():
             players.add(g2)
         if tor and tor != 'Editoriale':
             tournaments.add((tor, year))
-    print(f'backfill: {len(players)} giocatori, {len(tournaments)} tornei '
-          f'(tetto {cap} nuovi, budget {int(budget_sec/60)} min)')
+    # Secondo bacino: le classifiche estese (top 300). Serve perche' il bacino
+    # degli articoli e' FINITO e si rifornisce solo pubblicando pronostici: con
+    # la pipeline ferma dal 06/12/2026 e' congelato (488 giocatori dal 07/12) e
+    # restano ~80 nomi da profilare, cioe' meno di un mese di lavoro.
+    #
+    # Perche' proprio la fascia 101-300, dai dati GSC del 10/12/2026.
+    # Non e' che i profili dei nomi noti non vengano indicizzati: Fritz ha
+    # 4.025 impressioni, de Minaur 2.398, Sakkari 1.910. E' che non prendono
+    # CLIC, perche' sui nomi noti (Wikipedia, ATP/WTA, Ubitennis) stiamo in
+    # terza o quarta pagina: Fritz fa 1 clic su 4.025 impressioni, lo 0,02%.
+    # Sui giocatori poco coperti invece rankiamo in alto e i clic arrivano:
+    # j-kym 37 clic su 4.991 impressioni (0,74%), harriet-dart 18 su 3.239
+    # (0,56%), l-van-assche 6 su 1.601. Trenta volte il CTR.
+    # Non e' una questione di lunghezza: tutti i profili hanno 600-760 parole
+    # e la stessa struttura. E' dove siamo l'unica fonte italiana.
+    # La top 100 e' gia' coperta dal Blocco 3, quindi qui entra solo chi sta
+    # oltre, in ordine di classifica (prima il 101, che ha piu' domanda).
+    da_classifiche = []
+    for lab in ('atp', 'wta'):
+        f = ROOT / 'src' / 'data' / f'standings-{lab}-ext.json'
+        if not f.exists():
+            continue
+        try:
+            righe = json.loads(f.read_text()).get('righe') or []
+        except Exception as e:
+            print(f'[backfill] classifica {lab} illeggibile: {e}')
+            continue
+        for r in righe:
+            nome, pos = r.get('player'), r.get('place')
+            if nome and isinstance(pos, int) and pos > 100:
+                da_classifiche.append((pos, nome))
+    da_classifiche.sort()
+    nuovi_da_classifiche = [n for _, n in da_classifiche if n not in players]
+    players_ordinati = sorted(players) + nuovi_da_classifiche
+
+    print(f'backfill: {len(players)} giocatori dagli articoli, '
+          f'{len(nuovi_da_classifiche)} dalle classifiche 101-300, '
+          f'{len(tournaments)} tornei (tetto {cap} nuovi, budget {int(budget_sec/60)} min)')
 
     start = _time.monotonic()
     fatti = 0
@@ -887,7 +934,7 @@ def backfill_from_articles():
 
     # Prima i giocatori nuovi (conteggio file per sapere cosa e' davvero nuovo).
     prima = _conta_profili()
-    for p in sorted(players):
+    for p in players_ordinati:
         if fatti >= cap:
             print(f'[backfill] tetto giornaliero raggiunto ({cap} profili nuovi). Il resto a domani.')
             break
