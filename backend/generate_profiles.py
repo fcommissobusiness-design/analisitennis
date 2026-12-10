@@ -51,6 +51,53 @@ def _nome_token(s):
     return [t for t in re.split(r'[^a-z]+', _nome_norm(s)) if len(t) > 1]
 
 
+def _distanza(x, y):
+    """Distanza di edit, senza dipendenze esterne."""
+    if x == y:
+        return 0
+    prec = list(range(len(y) + 1))
+    for i, cx in enumerate(x, 1):
+        cur = [i]
+        for j, cy in enumerate(y, 1):
+            cur.append(min(prec[j] + 1, cur[j - 1] + 1,
+                           prec[j - 1] + (cx != cy)))
+        prec = cur
+    return prec[-1]
+
+
+def _token_simili(x, y):
+    """Stessa parola scritta in modo diverso, non due parole diverse.
+
+    Due soglie diverse, e la seconda e' nata da un test di regressione:
+    con "una lettera di differenza" generica, "Xinyu Wang" e "Wang Xiyu"
+    risultavano la stessa persona, e sono due giocatrici cinesi distinte,
+    entrambe con un profilo sul sito. Quindi:
+      - stessa lunghezza: una sostituzione basta (Daria/Darya, Giorgia/Georgia);
+      - lunghezza diversa di 1: serve che il token lungo abbia almeno 6
+        lettere (Yulia/Yuliia passa, Xiyu/Xinyu no).
+    """
+    if x == y:
+        return True
+    if len(x) < 4 or len(y) < 4 or abs(len(x) - len(y)) > 1:
+        return False
+    if len(x) != len(y) and max(len(x), len(y)) < 6:
+        return False
+    return _distanza(x, y) <= 1
+
+
+def _token_tutti_accoppiati(small, big):
+    """Ogni token di small trova un token simile e non ancora usato in big."""
+    if len(small) < 2:
+        return False
+    liberi = list(big)
+    for tok in small:
+        trovato = next((o for o in liberi if _token_simili(tok, o)), None)
+        if trovato is None:
+            return False
+        liberi.remove(trovato)
+    return True
+
+
 def _stessa_persona(a, b):
     """True se a e b indicano lo stesso giocatore. Con entrambi i nomi estesi
     (>=2 token) usa il sottoinsieme di token (tollera ordine e cognomi
@@ -64,7 +111,18 @@ def _stessa_persona(a, b):
         return False
     if len(ta) >= 2 and len(tb) >= 2:
         small, big = (ta, tb) if len(ta) <= len(tb) else (tb, ta)
-        return small <= big and len(small & big) >= 2
+        if small <= big and len(small & big) >= 2:
+            return True
+        # Varianti di traslitterazione: Daria/Darya Kasatkina, Yulia/Yuliia
+        # Starodubtseva, Giorgia/Georgia Pedone. Senza questo passaggio il
+        # sistema credeva mancante un profilo che esisteva gia', spendeva una
+        # generazione completa piu' due giri di gate per riscriverlo, e lo
+        # buttava (succedeva su 3 profili su 3 nella Fase A dell'11/12); nel
+        # caso peggiore pubblicava un doppione, cioe' due URL per la stessa
+        # persona. Si accetta solo se TUTTI i token si accoppiano e ne
+        # restano almeno 2: Elmer Moller e Marvin Moeller hanno lo stesso
+        # cognome ma restano due persone diverse.
+        return _token_tutti_accoppiati(small, big)
     # un lato abbreviato: confronta l'iniziale del nome
     def iniziale(x):
         n = _nome_norm(x).strip()
