@@ -143,6 +143,20 @@ def check_markdown(path: Path, required_fm: tuple[str, ...]) -> list[tuple[str, 
             out.append(('FAIL', f'{path.name}: artefatto nel testo ({_desc}): '
                                 f'"...{txt[max(0,_m.start()-60):_m.end()+60]}..."'))
 
+    # CORPO VUOTO. Il 11/12/2026 jaqueline-cristian.md era pubblicata da un mese
+    # con frontmatter completo e un corpo di UN carattere ("..."), quindi con
+    # titolo, meta description e schema regolari e zero testo. Nessun gate la
+    # vedeva: i controlli qui sopra guardano solo frontmatter, stile e
+    # artefatti, mai quanto testo c'e' sotto. Per Google e' il caso peggiore,
+    # una pagina indicizzabile senza contenuto.
+    # Soglia bassissima di proposito: il file piu' corto legittimo del sito e'
+    # una news da 149 parole, quindi sotto le 60 non esiste niente di buono e
+    # la regola non puo' sbagliare contro i contenuti brevi veri.
+    _corpo = re.sub(r'^---\n.*?\n---\n', '', txt, flags=re.S)
+    _parole = len([w for w in re.split(r'\s+', _corpo) if re.search(r'\w', w)])
+    if _parole < 60:
+        out.append(('FAIL', f'{path.name}: corpo praticamente vuoto ({_parole} parole)'))
+
     # Cover: se dichiarata, il file deve esistere
     cov = fm.get('cover_image') or ''
     if cov.startswith('/'):
