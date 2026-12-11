@@ -302,6 +302,14 @@ nominato nel testo in nessuna forma, nemmeno allusiva ("le traiettorie del
 mancino", "il piu' giovane dei due"). Non dedurre il sesso dal circuito: usalo
 dal campo "sesso" del dossier, e se e' null scrivi in modo neutro.
 
+CONCORDANZA. Nel dossier "mano" e "rovescio" sono scritti al maschile perche'
+sono etichette di un campo dati, non prosa: "destro", "mancino". Quando li porti
+nel testo vanno concordati con la persona. Se "sesso" e' "f" si scrive "destra",
+"mancina", e cosi' ogni altro aggettivo o participio della frase. L'errore tipico
+e' l'elenco di attributi all'inizio di "Chi e'": "Statunitense, 175 cm, destro"
+riferito a una giocatrice e' sbagliato due volte, perche' il resto del paragrafo
+e' correttamente al femminile. Rileggi l'elenco prima di consegnare.
+
 REGOLE NON NEGOZIABILI:
 1. PROSA fluida in italiano, nessun elenco puntato nel corpo tranne nelle sezioni
    "Trofei principali" dove un elenco markdown e' consentito.
@@ -319,6 +327,13 @@ REGOLE NON NEGOZIABILI:
    riferimenti a partite imminenti e le formule tipo "in questi giorni" o
    "arriva da favorito". Le classifiche vanno sempre ancorate a una data
    esplicita ("numero 5 del mondo nel luglio 2026"), mai date al presente.
+   LA POSIZIONE ATTUALE NON SI SCRIVE AFFATTO. La pagina del profilo mostra
+   gia' il ranking corrente in un riquadro, preso dalla classifica che si
+   aggiorna ogni settimana: riscriverlo nel corpo lo congela a oggi e lo rende
+   falso fra sette giorni, oltre a contraddire il riquadro. Nel testo va solo
+   il BEST ranking, con la sua data verificata. E "alla data di consultazione",
+   "al momento della rilevazione", "secondo le schede piu' recenti" non sono
+   date: sono formule vuote che non ancorano niente.
 4-ter. NIENTE CORNICE NARRATIVA NON VERIFICATA. E' la causa piu' frequente di
    bocciatura dopo le superfici: i fatti sono giusti ma intorno ci si mette
    una cornice che il dossier non ha. Tre forme, tutte vietate:
@@ -335,9 +350,21 @@ REGOLE NON NEGOZIABILI:
       crescita", "la volatilita'". Se poi elenchi i risultati e dicono
       un'altra cosa, il profilo si contraddice da solo. Descrivi i risultati
       e lascia che parlino.
-   Se due fonti del dossier danno numeri diversi (succede: Wikipedia e la bio
-   ufficiale), dillo con entrambe e con le date, e non sceglierne una ne'
-   costruire un elenco che nessuna delle due fornisce.
+   Se due numeri diversi stanno ENTRAMBI fra i "fatti_verificati" (succede:
+   Wikipedia e la bio ufficiale), dillo con entrambi e con le date, e non
+   sceglierne uno ne' costruire un elenco che nessuna delle due fonti
+   fornisce. ATTENZIONE, qui ci si sbaglia: cio' che sta in "non_verificati"
+   NON e' una seconda fonte da mettere a confronto, e' un dato che il
+   controllo ha scartato. Non va in pagina in nessuna forma, nemmeno come
+   contrasto ("Wikipedia riporta il n. 93, mentre la scheda WTA...") e nemmeno
+   per dire che le fonti non concordano. Si scrive solo il valore verificato.
+4-quater. IL PROCESSO DI RICERCA NON SI RACCONTA. Il profilo dice cio' che e'
+   accertato, non cosa hai trovato o non trovato. Vietate le formule che
+   descrivono le fonti o la loro assenza: "le schede consultate non
+   dichiarano", "in assenza di dati attestati", "le schede ufficiali dicono
+   una cosa sola", "fra i successi per cui le fonti dichiarano il campo di
+   gioco". Un lettore non sa cosa sia il dossier e non deve saperlo. Se un
+   dato manca, si tace: si scrive dell'altro, non del buco.
 5. Niente riferimenti a bookmaker, quote, scommesse, stake, EV, pick.
 6. Niente abbreviazioni oscure (sempre "scontri diretti" non "H2H", "palle
    break" non "BP").
@@ -526,6 +553,43 @@ def _norm_valori(d):
     return out
 
 
+# Frasi che raccontano al lettore come e' stata fatta la ricerca invece di
+# dirgli un fatto. Il lettore non sa cosa sia il dossier e non deve saperlo:
+# se un dato manca si tace, non si scrive che manca. E' la verifica meccanica
+# della regola 4-quater del prompt. Serve perche' il revisore e' un modello e
+# questa classe di difetto la vede a intermittenza: l'11/12/2026 ha promosso
+# un profilo che diceva al lettore "la scheda ATP non si carica". Misurati 35
+# profili pubblicati su 523 con frasi di questo tipo.
+_APPARATO = [
+    (r"non si carica|non risulta raggiungibil", 'dice al lettore che una fonte non si apriva'),
+    (r"le fonti (?:consultate|disponibili|ufficiali|verificate) non"
+     r"|nessuna delle fonti|le schede consultate|negli archivi consultati"
+     r"|dalle fonti disponibili non", 'racconta cosa le fonti non dicono'),
+    (r"alla data di consultazione|al momento della (?:rilevazione|consultazione)",
+     'ancoraggio temporale vuoto invece di una data'),
+    (r"non c'. modo di stabilire|non . possibile stabilire",
+     'racconta il limite della ricerca'),
+    (r"le fonti non (?:concordano|confermano|coincidono)|le fonti divergono",
+     'espone la divergenza fra fonti invece del dato verificato'),
+    (r"\bWikipedia\b|\bl'infobox\b", 'cita la fonte per nome nella prosa'),
+    (r"questa redazione|\bpreferiamo\b|. la scelta adottata qui"
+     r"|per onest. di cronaca", 'la redazione parla di se stessa'),
+]
+
+
+def _apparato_redazionale(corpo: str) -> list:
+    """Frasi del corpo che espongono l'apparato redazionale. Lista di errori."""
+    import re as _re
+    fuori = []
+    frasi = _re.split(r'(?<=[.!?])\s+', _re.sub(r'\s+', ' ', corpo or ''))
+    for frase in frasi:
+        for pat, desc in _APPARATO:
+            if _re.search(pat, frase, _re.I):
+                fuori.append(f'APPARATO REDAZIONALE ({desc}), togli questa frase: "{frase.strip()[:220]}"')
+                break
+    return fuori
+
+
 def _write_frontmatter(path: Path, fm: dict, body: str):
     body = _norm_dashes(body)
     fm = {k: (_norm_dashes(v) if isinstance(v, str)
@@ -695,6 +759,8 @@ def generate_player_profile(raw_name: str, overwrite: bool = False) -> Path | No
     # Stadio 3: gate di fact-check. Un solo tentativo di rigenerazione, poi
     # si rinuncia: pubblicare un profilo che non passa il controllo sarebbe
     # esattamente l'errore che questo gate esiste per impedire.
+    errori_fissi = _apparato_redazionale(data.get('corpo_markdown') or '')
+
     for tentativo in (1, 2):
         try:
             esito = _claude_call(PROMPT_GATE_PROFILO.format(
@@ -704,10 +770,10 @@ def generate_player_profile(raw_name: str, overwrite: bool = False) -> Path | No
         except Exception as e:
             print(f'[player] gate non eseguito ({e}): pubblico con riserva')
             break
-        if esito.get('verdict') == 'PASS':
+        if esito.get('verdict') == 'PASS' and not errori_fissi:
             print(f'[player] gate superato ({slug})')
             break
-        errori = esito.get('errori') or []
+        errori = (esito.get('errori') or []) + errori_fissi
         print(f'[player] gate FALLITO ({slug}), tentativo {tentativo}: {errori[:3]}')
         if tentativo == 2:
             print(f'[player] SALTATO {slug}: il profilo non supera il fact-check.')
@@ -721,6 +787,7 @@ def generate_player_profile(raw_name: str, overwrite: bool = False) -> Path | No
         except Exception as e:
             print(f'[player] rigenerazione fallita: {e}')
             return None
+        errori_fissi = _apparato_redazionale(data.get('corpo_markdown') or '')
 
     fm = {
         'nome': data.get('nome') or nome_display,
@@ -775,6 +842,8 @@ def generate_tournament_profile(raw_name: str, year: int, overwrite: bool = Fals
     except Exception as e:
         print(f'[tournament] errore claude: {e}')
         return None
+    errori_fissi = _apparato_redazionale(data.get('corpo_markdown') or '')
+
     for tentativo in (1, 2):
         try:
             esito = _claude_call(PROMPT_GATE_PROFILO.format(
@@ -784,10 +853,10 @@ def generate_tournament_profile(raw_name: str, year: int, overwrite: bool = Fals
         except Exception as e:
             print(f'[tournament] gate non eseguito ({e}): pubblico con riserva')
             break
-        if esito.get('verdict') == 'PASS':
+        if esito.get('verdict') == 'PASS' and not errori_fissi:
             print(f'[tournament] gate superato ({slug})')
             break
-        errori = esito.get('errori') or []
+        errori = (esito.get('errori') or []) + errori_fissi
         print(f'[tournament] gate FALLITO ({slug}), tentativo {tentativo}: {errori[:3]}')
         if tentativo == 2:
             print(f'[tournament] SALTATO {slug}: non supera il fact-check.')
@@ -801,6 +870,7 @@ def generate_tournament_profile(raw_name: str, year: int, overwrite: bool = Fals
         except Exception as e:
             print(f'[tournament] rigenerazione fallita: {e}')
             return None
+        errori_fissi = _apparato_redazionale(data.get('corpo_markdown') or '')
     fm = {
         'nome': data.get('nome') or nome_display,
         'slug_profilo': slug,
