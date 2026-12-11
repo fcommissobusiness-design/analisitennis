@@ -1,11 +1,20 @@
-// Rehype plugin: linka automaticamente la PRIMA menzione nel corpo di un
-// articolo ai relativi hub. Giocatori (nome completo) -> /giocatori/<slug>,
-// tornei (citta' italiana) -> /tornei/<slug>. Gira solo a build time e SOLO
-// sui file in src/content/articoli/ (profili e guide restano intatti).
+// Rehype plugin: linka automaticamente la PRIMA menzione nel corpo di una
+// pagina ai relativi hub. Giocatori (nome completo) -> /giocatori/<slug>,
+// tornei (citta' italiana) -> /tornei/<slug>. Gira solo a build time.
 //
 // Scopo SEO: distribuire link-equity interna verso le pagine profilo, che
 // sono il motore delle impression. Linka la PRIMA occorrenza di ogni entita'
-// (una sola volta per articolo) per non appesantire ne' diluire.
+// (una sola volta per pagina) per non appesantire ne' diluire.
+//
+// ⚠ 11/12/2026, perche' le collezioni sono cambiate. Prima il plugin girava
+// SOLO su src/content/articoli/, cioe' sui pronostici, "per evitare i
+// self-link" nei profili. Due conseguenze misurate: i profili (520 pagine, il
+// 76% delle impression del sito) non passavano un solo link contestuale, e
+// l'unica sorgente di link in-prosa verso di loro erano i pronostici, che
+// diventano noindex dopo 14 giorni. Misurati 375 link possibili fra profili,
+// verso 170 profili diversi. Ora gira su tutte le collezioni editoriali e il
+// self-link si evita togliendo l'URL della pagina stessa dai bersagli, che e'
+// la soluzione giusta al problema che aveva fatto escluderle.
 //
 // Nessuna dipendenza esterna: cammino manuale sull'albero HAST.
 import fs from 'node:fs';
@@ -38,7 +47,7 @@ function loadEntities() {
       const slug = field(fm, 'slug_profilo');
       // Richiede nome completo (con spazio): evita match su parola singola.
       if (nome && slug && nome.includes(' ')) {
-        entries.push({ text: nome, url: `/giocatori/${slug}` });
+        entries.push({ text: nome, url: `/giocatori/${slug}`, tipo: 'giocatore' });
       }
     }
   }
@@ -59,7 +68,7 @@ function loadEntities() {
       }
     }
   }
-  for (const [citta, v] of cityBest) entries.push({ text: citta, url: `/tornei/${v.slug}` });
+  for (const [citta, v] of cityBest) entries.push({ text: citta, url: `/tornei/${v.slug}`, tipo: 'citta' });
 
   // Match piu' lunghi prima: "Linda Fruhvirtova" prima di qualunque sottostringa.
   entries.sort((a, b) => b.text.length - a.text.length);
@@ -111,11 +120,53 @@ function perFileTargets(srcPath) {
   return out;
 }
 
+// Una RegExp per ogni testo da cercare, compilata una sola volta per build.
+// Prima veniva costruita dentro il ciclo: 521 nomi x ogni nodo di testo x ogni
+// chiamata ricorsiva. Con il plugin su soli pronostici si notava appena; esteso
+// a tutte le collezioni (tre volte i file) il build ci restava dentro.
+const RE_CACHE = new Map();
+function regexDi(testo) {
+  let re = RE_CACHE.get(testo);
+  if (!re) {
+    const esc = testo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    re = new RegExp(`(^|[^\\p{L}\\p{N}])(${esc})(?![\\p{L}\\p{N}])`, 'u');
+    RE_CACHE.set(testo, re);
+  }
+  return re;
+}
+
+// Cio' che NON va linkato in questa pagina, perche' e' la pagina stessa.
+// Era il motivo per cui profili e guide erano esclusi in blocco: un profilo che
+// nomina se stesso avrebbe un link a se stesso. Si risolve togliendo il proprio
+// URL (e, per le pagine torneo, anche la propria citta': altrimenti la pagina
+// di Lima 2026 linkerebbe "Lima" verso un'altra edizione di Lima).
+function selfTargets(srcPath) {
+  const urls = new Set();
+  const testi = new Set();
+  let fm = '';
+  try { fm = parseFrontmatter(fs.readFileSync(srcPath, 'utf8')); } catch { return { urls, testi }; }
+  const slug = field(fm, 'slug_profilo');
+  const nome = field(fm, 'nome');
+  if (srcPath.includes('/content/giocatori-profilo/')) {
+    if (slug) urls.add(`/giocatori/${slug}`);
+    if (nome) testi.add(nome);
+  } else if (srcPath.includes('/content/tornei-profilo/') || srcPath.includes('/content/tornei-hub/')) {
+    if (slug) urls.add(`/tornei/${slug}`);
+    const citta = field(fm, 'citta');
+    if (citta) testi.add(citta);
+  }
+  return { urls, testi };
+}
+
 export default function rehypeAutolink() {
   return (tree, file) => {
     const p = ((file && (file.path || (file.history && file.history[0]))) || '').replace(/\\/g, '/');
-    // Solo articoli: profili e guide non devono auto-linkare (eviti self-link).
-    if (!p.includes('/content/articoli/')) return;
+    const COLLEZIONI = [
+      '/content/articoli/', '/content/giocatori-profilo/', '/content/guide/',
+      '/content/record/', '/content/tornei-profilo/', '/content/tornei-hub/',
+      '/content/news/',
+    ];
+    if (!COLLEZIONI.some(c => p.includes(c))) return;
 
     if (!ENTITIES) ENTITIES = loadEntities();
     if (!NOME_TO_SLUG) NOME_TO_SLUG = loadNameToSlug();
@@ -124,19 +175,29 @@ export default function rehypeAutolink() {
 
     // Lista di questo articolo: entita' globali + cognomi dei 2 protagonisti.
     // Match piu' lunghi prima (full name batte cognome).
-    const perFile = perFileTargets(p);
-    const targets = [...ENTITIES, ...perFile].sort((a, b) => b.text.length - a.text.length);
+    // Solo i pronostici hanno giocatore1/giocatore2 nel frontmatter, cioe' due
+    // protagonisti noti: solo li' e' sicuro linkare anche il cognome secco.
+    const eUnPronostico = p.includes('/content/articoli/');
+    const perFile = eUnPronostico ? perFileTargets(p) : [];
+    const mio = selfTargets(p);
+    // Le CITTA' si linkano solo nei pronostici. In un pronostico "Roma" e'
+    // sempre il torneo; in un profilo e' spesso il luogo di nascita, e un
+    // link da "nato a Roma" alla pagina del torneo di Roma e' un link
+    // sbagliato, non un link in piu'. I nomi di persona non hanno questa
+    // ambiguita': si linkano in tutte le collezioni.
+    const targets = [...ENTITIES, ...perFile]
+      .filter(t => eUnPronostico || t.tipo !== 'citta')
+      .filter(t => !mio.urls.has(t.url) && !mio.testi.has(t.text))
+      .sort((a, b) => b.text.length - a.text.length);
 
-    const used = new Set(); // una sola occorrenza per URL, per articolo
-    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const used = new Set(); // una sola occorrenza per URL, per pagina
 
     function linkText(value) {
       // Trova il match piu' a sinistra tra tutte le entita' non ancora usate.
       let best = null;
       for (const ent of targets) {
         if (used.has(ent.url)) continue;
-        const re = new RegExp(`(^|[^\\p{L}\\p{N}])(${esc(ent.text)})(?![\\p{L}\\p{N}])`, 'u');
-        const m = re.exec(value);
+        const m = regexDi(ent.text).exec(value);
         if (m) {
           const at = m.index + m[1].length;
           if (!best || at < best.at) best = { at, len: ent.text.length, url: ent.url };
