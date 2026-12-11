@@ -163,7 +163,7 @@ export const GET: APIRoute = async () => {
   L.push(`- [News di tennis](${SITE}/news)`);
   L.push(`- [Giocatori](${SITE}/giocatori)`);
   L.push(`- [Tornei](${SITE}/tornei)`);
-  L.push(`- [Scontri diretti](${SITE}/scontri-diretti/arthur-fils-vs-jan-lennard-struff)`);
+  L.push(`- [Scontri diretti](${SITE}/scontri-diretti)`);
   L.push(`- [Guide al tennis](${SITE}/guide)`);
   L.push(`- [Record e primati del tennis](${SITE}/record)`);
   L.push(`- [Metodo editoriale](${SITE}/metodo)`);
