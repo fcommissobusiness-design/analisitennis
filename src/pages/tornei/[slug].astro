@@ -73,7 +73,17 @@ const d = profilo ? profilo.data : {
   fondato: '',
   intro: tournamentBio(torneoAuto),
   descrizione: `Tutte le nostre analisi e i pronostici del torneo ${torneoAuto.display} ${torneoAuto.anno}: match analizzati, scontri diretti e forma dei protagonisti.`,
-  generato_il: new Date().toISOString(),
+  // DATA ONESTA, non quella del build (corretto l'11/12/2026).
+  // Qui c'era `new Date()`: l'hub automatico dichiarava in JSON-LD
+  // datePublished = momento del deploy, quindi "pubblicato oggi" a ogni
+  // build, per sempre. Stesso difetto delle date nel sitemap. L'hub e' fatto
+  // dagli articoli del torneo: la sua data nasce da loro.
+  generato_il: torneoAuto.articoli
+    .map(a => new Date(a.data.data)).filter(x => !isNaN(x))
+    .sort((a, b) => a - b)[0]?.toISOString() || `${torneoAuto.anno}-01-01T00:00:00.000Z`,
+  modificato_il: torneoAuto.articoli
+    .map(a => new Date(a.data.data)).filter(x => !isNaN(x))
+    .sort((a, b) => b - a)[0]?.toISOString() || null,
 };
 const site = 'https://analisitennis.it';
 
@@ -124,6 +134,8 @@ if (kind === 'anno' || kind === 'auto') {
       : `${d.nome} ${d.anno} - Storia, curiosità e albo d'oro`,
     description: d.descrizione,
     datePublished: d.generato_il,
+    ...(d.modificato_il && d.modificato_il !== d.generato_il
+        ? { dateModified: d.modificato_il } : {}),
     author: { '@type': 'Organization', name: 'Redazione AnalisiTennis' },
     publisher: {
       '@type': 'Organization',

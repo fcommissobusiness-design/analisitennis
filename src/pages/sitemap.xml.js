@@ -19,7 +19,6 @@ export async function GET(context) {
   const record = await getCollection('record', ({ data }) => data.pubblicato !== false);
 
   const site = context.site?.toString().replace(/\/$/, '') || 'https://analisitennis.it';
-  const today = new Date().toISOString().split('T')[0];
 
   // DATE ONESTE NEL SITEMAP.
   // Fino al 10/12/2026 intere famiglie di pagine dichiaravano lastmod = data
