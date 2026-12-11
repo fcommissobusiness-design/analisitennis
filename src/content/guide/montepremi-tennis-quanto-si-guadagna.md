@@ -16,6 +16,11 @@ faq:
     a: "I montepremi dei Masters 1000 variano per sede, ma nel 2026 Indian Wells ha distribuito un totale di circa 9,4 milioni di dollari. Gli altri Masters si collocano in genere tra i cinque e i dieci milioni di dollari complessivi, con il vincitore che incassa un assegno nell'ordine del milione di dollari."
   - q: "E nel circuito Challenger quanto si guadagna?"
     a: "I tornei Challenger assegnano montepremi molto più contenuti rispetto al tour maggiore: nel 2026 i Challenger 50 partono da circa 55 mila dollari di montepremi complessivo, mentre i Challenger 175 arrivano a cifre superiori ai 200 mila dollari. Il Challenger è un livello di passaggio: la differenza economica tra un buon risultato Challenger e un primo turno Slam è enorme."
+correlate:
+  - i-quattro-tornei-del-grande-slam
+  - come-si-diventa-tennisti-professionisti
+  - challenger-tour-atp-cos-e-come-funziona
+  - i-masters-1000-spiegati
 ---
 
 Dietro alla carriera di ogni tennista professionista c'è un conto economico molto meno romantico dei trofei. Il tennis è uno sport che distribuisce **premi in denaro** a ogni turno di tabellone, e capire come funziona il montepremi aiuta a leggere il circuito in modo più realistico: non tutti i tornei sono uguali, non tutti i giocatori vivono allo stesso modo e le differenze tra i vertici e la fascia intermedia sono enormi. In questa guida mettiamo in fila le cifre dei vari livelli, aggiornate al 2026.

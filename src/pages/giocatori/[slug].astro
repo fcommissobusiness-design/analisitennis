@@ -42,8 +42,43 @@ export async function getStaticPaths() {
       h2hByPlayer.get(d.slug_p2).push({ coppia, avversario: d.p1, prec });
     }
   }
+  // ALTRI GIOCATORI (11/12/2026).
+  // Misurato oggi sul sito costruito: 139 profili su 513 avevano al massimo
+  // DUE link interni entranti, e ogni profilo nuovo nasce con due (indice
+  // /giocatori piu' la riga di classifica, quando c'e'). E' il contesto in cui
+  // Google lascia 476 pagine "scansionate ma non indicizzate": la fabbrica
+  // produce pagine che arrivano senza sostegno interno.
+  // Il criterio e' quello che serve a chi legge: prima i connazionali, in
+  // ordine di classifica, poi i giocatori piu' vicini in classifica. Nessun
+  // elenco scritto a mano e nessun link verso una pagina che non esiste.
+  const infoProfili = profili.map(p => {
+    const r = findRanking(p.data.nome, standingsAtp.righe || [], standingsWta.righe || []);
+    return {
+      slug: p.data.slug_profilo,
+      nome: p.data.nome,
+      nazionalita: p.data.nazionalita || '',
+      place: r ? r.place : null,
+      tour: r ? r.tour : null,
+    };
+  });
+  const perPosizione = (a, b) => (a.place ?? 9999) - (b.place ?? 9999);
+
   return profili.map(p => {
     const slug = p.data.slug_profilo;
+    const io = infoProfili.find(x => x.slug === slug);
+    const altri = infoProfili.filter(x => x.slug !== slug);
+    const connazionali = io.nazionalita
+      ? altri.filter(x => x.nazionalita === io.nazionalita).sort(perPosizione).slice(0, 4)
+      : [];
+    const presi = new Set(connazionali.map(x => x.slug));
+    const stessoTour = (x) => io.tour == null || x.tour === io.tour;
+    const vicini = altri
+      .filter(x => !presi.has(x.slug) && x.place != null && stessoTour(x))
+      .sort((a, b) => (io.place == null
+        ? perPosizione(a, b)
+        : Math.abs(a.place - io.place) - Math.abs(b.place - io.place)))
+      .slice(0, 6 - connazionali.length);
+    const altriGiocatori = [...connazionali, ...vicini];
     const relatedArticles = articoli
       .filter(a => samePersonLoose(a.data.giocatore1, p.data.nome) || samePersonLoose(a.data.giocatore2, p.data.nome))
       .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf())
@@ -53,11 +88,11 @@ export async function getStaticPaths() {
     const h2hCoppie = (h2hByPlayer.get(slug) || [])
       .sort((a, b) => b.prec - a.prec)
       .slice(0, 8);
-    return { params: { slug }, props: { profilo: p, relatedArticles, h2hCoppie } };
+    return { params: { slug }, props: { profilo: p, relatedArticles, h2hCoppie, altriGiocatori } };
   });
 }
 
-const { profilo, relatedArticles, h2hCoppie } = Astro.props;
+const { profilo, relatedArticles, h2hCoppie, altriGiocatori } = Astro.props;
 const { Content } = await profilo.render();
 const d = profilo.data;
 const site = 'https://analisitennis.it';
@@ -224,6 +259,20 @@ const faqSchema = faqItems.length >= 2 ? {
           </section>
         )}
 
+        {altriGiocatori.length > 0 && (
+          <nav class="altri-giocatori" aria-label="Altri profili di giocatori">
+            <h2>Altri giocatori</h2>
+            <ul>
+              {altriGiocatori.map(g => (
+                <li>
+                  <a href={`/giocatori/${g.slug}`}>{g.nome}</a>
+                  {g.nazionalita && <span class="ag-naz">{g.nazionalita}</span>}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
         {profilesEn[d.slug_profilo] && (
           <p class="profilo-en">
             {/* Link VISIBILE alla versione inglese. Prima c'era solo
@@ -313,6 +362,13 @@ const faqSchema = faqItems.length >= 2 ? {
   .profilo-faq .faq-item { padding: 14px 0; border-bottom: 1px solid var(--linea, #eef1f4); }
   .profilo-faq dt { font-weight: 700; color: var(--testo, #1a1a1a); margin-bottom: 5px; }
   .profilo-faq dd { margin: 0; color: var(--testo-secondario, #4b5563); line-height: 1.55; }
+  .altri-giocatori { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--linea, #e5e5e5); }
+  .altri-giocatori h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.2rem; margin: 0 0 12px; }
+  .altri-giocatori ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .altri-giocatori li { margin: 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .altri-giocatori a { font-weight: 600; text-decoration: none; color: var(--verde, #2a7f3e); }
+  .altri-giocatori a:hover { text-decoration: underline; }
+  .altri-giocatori .ag-naz { font-size: 0.82rem; color: var(--testo-secondario, #6b7280); }
   .articoli-correlati {
     margin-top: 48px;
     padding-top: 28px;

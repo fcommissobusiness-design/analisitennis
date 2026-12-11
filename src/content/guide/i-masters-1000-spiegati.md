@@ -16,6 +16,11 @@ faq:
     a: "Nel tennis femminile l'equivalente dei Masters 1000 è la categoria dei WTA 1000. Ricopre lo stesso ruolo: gli eventi più pesanti subito sotto gli Slam, che assegnano mille punti alla vincitrice e radunano le migliori giocatrici del mondo."
   - q: "I Masters 1000 sono obbligatori per i migliori giocatori?"
     a: "Per i giocatori di vertice otto dei nove Masters 1000 sono di fatto obbligatori: saltarli senza una ragione valida comporta penalità. L'unica eccezione è Monte-Carlo, che resta facoltativo. Per questo in questi tornei si ritrovano quasi tutti i top insieme, come in un piccolo Slam."
+correlate:
+  - i-quattro-tornei-del-grande-slam
+  - come-funziona-il-ranking-atp-wta
+  - atp-finals-come-funzionano
+  - wta-125-250-500-1000-categorie
 ---
 
 Dopo le quattro prove del Grande Slam, i **Masters 1000** sono i tornei più importanti del tennis maschile. Il nome viene dai punti che assegnano al vincitore: mille, contro i duemila di uno Slam e i cinquecento di una categoria inferiore. Sono gli appuntamenti che, più di ogni altro dopo i Major, decidono le gerarchie della stagione.

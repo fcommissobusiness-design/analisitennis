@@ -16,6 +16,11 @@ faq:
     a: "I motivi ricorrenti sono: dare spazio a un giovane di casa che per classifica non entrerebbe, aiutare un ex top rientrante da un infortunio (spesso in abbinamento al protected ranking), omaggiare un ex campione che gioca nel suo Paese, o invitare un nome che richiama pubblico. A volte la scelta è sportiva, altre puramente commerciale."
   - q: "La wild card dà vantaggi di testa di serie?"
     a: "No. Chi riceve una wild card entra nel tabellone come un giocatore qualunque, senza vantaggi di seeding, a meno che il suo ranking reale non lo includa già tra le teste di serie. I punti e il montepremi, in caso di vittoria, si guadagnano normalmente, senza trattamenti speciali."
+correlate:
+  - come-leggere-un-tabellone
+  - protected-ranking-cos-e
+  - come-funziona-il-ranking-atp-wta
+  - challenger-tour-atp-cos-e-come-funziona
 ---
 
 Nel tennis professionistico, quasi tutti i giocatori entrano in un torneo con un criterio automatico: la classifica. Poi ci sono i qualificati, che si giocano gli ultimi posti del tabellone principale tramite un tabellone di qualificazione a parte. E infine, in quasi ogni torneo, ci sono i giocatori con **wild card**: invitati diretti, scelti dall'organizzazione, che entrano nel tabellone principale pur non avendone diritto per ranking.

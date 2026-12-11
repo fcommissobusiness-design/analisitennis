@@ -18,6 +18,11 @@ faq:
     a: "Il tie-break è stato ideato dall'americano Jimmy Van Alen, che lo testò per la prima volta nel 1965 in un torneo pro da lui organizzato al Newport Casino, in Rhode Island. Van Alen propose due versioni, una a nove punti con morte improvvisa e una a sette punti con due di vantaggio: è stata la seconda a diffondersi nel tennis internazionale."
   - q: "C'è differenza tra tie-break ATP, WTA e Slam?"
     a: "Sul tie-break standard a 7 punti non c'è differenza: ATP, WTA e ITF usano le stesse regole. La differenza riguarda il set decisivo: dal 2022 tutti e quattro gli Slam lo chiudono con un super tie-break a 10 punti sul 6-6, mentre nei tornei del circuito maggiore il set decisivo si chiude con un tie-break tradizionale a 7 punti."
+correlate:
+  - regole-del-tennis
+  - glossario-del-tennis
+  - come-leggere-un-tabellone
+  - superfici-del-tennis
 ---
 
 Il tie-break è una di quelle invenzioni che hanno cambiato il tennis senza bisogno di stravolgerlo. Prima che esistesse, un set poteva andare avanti all'infinito: bastava che entrambi i giocatori tenessero il servizio per vedere punteggi come 24-22. Oggi, invece, quasi ogni set si chiude in modo prevedibile grazie a un **game speciale che si gioca sul 6 pari**. In questa guida vediamo come funziona il tie-break classico, in cosa si differenzia dal super tie-break a 10 punti e come le varie federazioni hanno regolato i casi particolari.

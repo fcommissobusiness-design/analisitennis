@@ -16,6 +16,11 @@ faq:
     a: "No. Il protected ranking serve solo per iscriversi ai tabelloni, ma il giocatore viene inserito come testa di serie in base al suo ranking reale, non al protected. Non dà punti d'ufficio e non vale per la ATP Race, che misura la stagione in corso: la classifica vera si ricostruisce solo giocando e vincendo partite."
   - q: "Esiste una regola specifica per la maternità?"
     a: "Sì. La WTA ha introdotto uno schema dedicato (spesso chiamato Special Ranking o Family Leave rule) che consente alle giocatrici fermatesi per maternità di rientrare entro un periodo esteso con la classifica pre-maternità, utilizzabile su un numero definito di tornei. Le regole sono state ammorbidite nel tempo proprio per facilitare il ritorno delle madri senza penalizzarle."
+correlate:
+  - come-funziona-il-ranking-atp-wta
+  - wild-card-tennis-cosa-sono
+  - atp-challenger-itf-le-differenze
+  - come-si-diventa-tennisti-professionisti
 ---
 
 Nel tennis professionistico la classifica si costruisce giocando. Se non giochi, scendi, anche se sei un top 10. Il **protected ranking** (in italiano talvolta "classifica protetta") è il meccanismo che evita a un giocatore costretto a stare fermo a lungo di dover ricominciare da zero. È uno strumento che esiste in forme simili sia in ATP sia in WTA, ma con regole diverse. Ecco come funziona.

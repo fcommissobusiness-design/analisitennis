@@ -16,6 +16,11 @@ faq:
     a: "Perché ogni superficie premia abilità diverse. La terra favorisce i giocatori pazienti, con molto top spin e grande resistenza fisica; l'erba e il veloce indoor premiano chi serve forte e gioca d'anticipo; il cemento, più neutro, avvantaggia i giocatori completi. Uno stesso tennista può quindi avere un rendimento ottimo su una superficie e modesto su un'altra."
   - q: "Cosa significa indoor nel tennis?"
     a: "Indoor significa semplicemente giocare al coperto, in un palazzetto. Non è una superficie diversa dalle altre: di solito si tratta di cemento o di un sintetico veloce. La differenza la fanno le condizioni costanti, senza vento né sole, che rendono la palla rapida e prevedibile e avvantaggiano i grandi servitori e i giocatori aggressivi. Molti tornei di fine stagione si giocano in queste condizioni."
+correlate:
+  - i-quattro-tornei-del-grande-slam
+  - regole-del-tennis
+  - glossario-del-tennis
+  - i-masters-1000-spiegati
 ---
 
 Nel tennis la superficie non è un dettaglio: cambia la velocità della palla, l'altezza del rimbalzo e persino il modo di muoversi. Ecco perché un campione della terra può faticare sull'erba, e viceversa. Le superfici del circuito sono tre, cemento, terra ed erba, a cui va aggiunto il capitolo a parte dei tornei al coperto.

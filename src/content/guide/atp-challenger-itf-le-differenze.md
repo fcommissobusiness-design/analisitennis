@@ -16,6 +16,11 @@ faq:
     a: "Si sale accumulando punti in classifica. I risultati ottenuti a ogni livello valgono per accedere ai tornei del livello superiore: più si vince, più si scala posizioni, più si entra in eventi importanti. Un giocatore può così partire dai tornei ITF, affermarsi nei Challenger e infine stabilizzarsi nell'ATP o nel WTA Tour. Conta la continuità, non la singola impresa."
   - q: "Qual è l'equivalente femminile del Challenger Tour?"
     a: "Nel tennis femminile il gradino intermedio, equivalente ai Challenger maschili, è rappresentato dai tornei della categoria WTA 125. Svolgono lo stesso ruolo di passaggio tra il circuito d'ingresso ITF e il WTA Tour maggiore: è il livello dove le giocatrici in ascesa costruiscono la classifica per entrare nei tornei più importanti."
+correlate:
+  - challenger-tour-atp-cos-e-come-funziona
+  - wta-125-250-500-1000-categorie
+  - come-funziona-il-ranking-atp-wta
+  - come-si-diventa-tennisti-professionisti
 ---
 
 Quando si parla di un match "ATP" o di un torneo "Challenger" si fa riferimento a livelli diversi dello stesso sport. Il tennis professionistico è organizzato come una piramide: pochi grandi eventi in cima, molti tornei minori alla base. Capire questa struttura aiuta a inquadrare ogni partita nel suo contesto.

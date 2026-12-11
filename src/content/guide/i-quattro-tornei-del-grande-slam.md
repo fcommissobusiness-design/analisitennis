@@ -16,6 +16,11 @@ faq:
     a: "I quattro Slam si giocano su tre superfici diverse. Australian Open e US Open si disputano sul cemento, il Roland Garros sulla terra rossa e Wimbledon sull'erba. Questa varietà è ciò che rende il Grande Slam così difficile: richiede a un giocatore di eccellere su tipi di campo che premiano qualità tecniche molto diverse."
   - q: "Qual è la differenza tra Grande Slam, Career Slam e Golden Slam?"
     a: "Il Grande Slam è la vittoria dei quattro Major nello stesso anno solare. Il Career Slam è la vittoria di tutti e quattro nell'arco della carriera, in anni diversi. Il Golden Slam, infine, è l'impresa di vincere i quattro Slam e l'oro olimpico nello stesso anno: finora l'ha realizzato una sola giocatrice, Steffi Graf nel 1988."
+correlate:
+  - i-masters-1000-spiegati
+  - superfici-del-tennis
+  - come-leggere-un-tabellone
+  - montepremi-tennis-quanto-si-guadagna
 ---
 
 Quando si parla di "tornei dello Slam", o di **Major**, si indicano i quattro appuntamenti che stanno al vertice assoluto del tennis: Australian Open, Roland Garros, Wimbledon e US Open. Sono i tornei che pesano di più nella storia di un giocatore, quelli che assegnano i punti e i montepremi più alti, e quelli che tutti ricordano a fine carriera. Vincerne anche solo uno basta a cambiare la biografia di un tennista; vincerli tutti e quattro, nello stesso anno, è l'impresa più rara dello sport.

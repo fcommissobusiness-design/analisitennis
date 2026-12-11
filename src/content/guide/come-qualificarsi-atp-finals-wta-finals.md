@@ -16,6 +16,11 @@ faq:
     a: "In entrambi i tornei sono previsti due alternate, che si trovano in sede e possono subentrare se un titolare si ritira prima dell'inizio o durante la fase a gironi. Lo stesso principio vale lato doppio: se una coppia qualificata non può prendere parte al torneo, scorre la coppia seguente in classifica."
   - q: "Dove si giocano le Finals nel 2026?"
     a: "Le ATP Finals si giocano a Torino, all'Inalpi Arena, dal 2021. La WTA Finals cambia più spesso sede: dopo Fort Worth, Cancún e Riyadh, nel 2026 è ospitata a Indian Wells, in California. Per gli anni successivi la WTA ha annunciato il trasferimento a Charlotte, negli Stati Uniti, dal 2027."
+correlate:
+  - atp-finals-come-funzionano
+  - come-funziona-il-ranking-atp-wta
+  - next-gen-atp-finals-come-funziona
+  - i-masters-1000-spiegati
 ---
 
 A fine novembre il tennis maschile e quello femminile chiudono la stagione con due tornei dalla stessa logica e dallo stesso prestigio: le **ATP Finals** e le **WTA Finals**. Non si tratta di eventi come gli altri. Vi partecipano solo le **otto migliori della stagione**, non i migliori del ranking in generale. Entrarci significa, per convenzione, aver fatto parte dell'anno che si chiude.

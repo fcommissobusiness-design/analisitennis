@@ -16,6 +16,11 @@ faq:
     a: "Deuce è il termine inglese per la parità sul 40 pari all'interno di un game. Da quel momento, per vincere il gioco, un giocatore deve segnare due punti consecutivi: il primo lo porta in vantaggio, il secondo chiude il game. Se l'avversario recupera, si torna in parità."
   - q: "Cosa significa bagel nel tennis?"
     a: "Bagel è un termine gergale che indica un set vinto per 6-0, cioè senza concedere nemmeno un game all'avversario. Il nome viene dalla forma dello zero, che ricorda il dolce americano a forma di ciambella. Subire un 'doppio bagel' significa perdere la partita 6-0 6-0."
+correlate:
+  - regole-del-tennis
+  - tie-break-super-tie-break-regole
+  - superfici-del-tennis
+  - come-leggere-un-tabellone
 ---
 
 Il tennis ha un linguaggio tutto suo, spesso in inglese. Ecco i termini che ricorrono di più in telecronaca e nelle nostre analisi, spiegati in modo semplice.

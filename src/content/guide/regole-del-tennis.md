@@ -16,6 +16,11 @@ faq:
     a: "Nella grande maggioranza dei tornei, sia maschili sia femminili, si gioca al meglio dei tre set: vince chi ne conquista due. Fanno eccezione le prove del Grande Slam maschili, dove gli uomini giocano al meglio dei cinque set e servono quindi tre set per vincere; le donne restano al meglio dei tre anche nei Major."
   - q: "Come funziona il tie-break?"
     a: "Il tie-break è un game speciale che si gioca quando un set arriva sul 6 pari. Si conta a numeri interi e lo vince chi arriva per primo a 7 punti con almeno due di scarto, aggiudicandosi il set per 7-6. Nel set decisivo, i quattro tornei dello Slam usano dal 2022 un tie-break più lungo, a 10 punti, chiamato super tie-break."
+correlate:
+  - tie-break-super-tie-break-regole
+  - glossario-del-tennis
+  - superfici-del-tennis
+  - come-leggere-un-tabellone
 ---
 
 Il tennis si gioca uno contro uno (singolare) o due contro due (doppio). Vince chi conquista un certo numero di set. Per capire una partita basta padroneggiare tre livelli di punteggio: il **punto**, il **game** e il **set**.
