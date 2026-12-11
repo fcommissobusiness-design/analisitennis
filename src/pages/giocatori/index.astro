@@ -25,16 +25,20 @@ const giocatori = [..._perNome.values()]
 const BATCH = 24;
 
 const site = 'https://analisitennis.it';
+// Lo ItemList si ferma a 100 voci (sopra, il JSON-LD pesa piu' della pagina).
+// numberOfItems deve contare quelle 100, non tutte: dichiarare giocatori.length
+// mentre se ne elencano 100 e' una riga di structured data che dice il falso.
+const inLista = giocatori.slice(0, 100);
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  itemListElement: giocatori.slice(0, 100).map((p, i) => ({
+  itemListElement: inLista.map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     url: `${site}/giocatori/${p.slug_profilo}`,
     name: p.nome,
   })),
-  numberOfItems: giocatori.length,
+  numberOfItems: inLista.length,
 };
 
 // Stringa di ricerca per ogni card: nome normalizzato (niente accenti).

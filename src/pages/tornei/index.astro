@@ -17,16 +17,20 @@ const hubs = (await getCollection('tornei-hub', ({ data }) => data.pubblicato !=
 
 const site = 'https://analisitennis.it';
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+// Lo ItemList si ferma a 100 voci (sopra, il JSON-LD pesa piu' della pagina).
+// numberOfItems deve contare quelle 100, non tutte: dichiarare tornei.length
+// mentre se ne elencano 100 e' una riga di structured data che dice il falso.
+const inLista = tornei.slice(0, 100);
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  itemListElement: tornei.slice(0, 100).map((t, i) => ({
+  itemListElement: inLista.map((t, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     url: `${site}/tornei/${t.slug_profilo}`,
     name: `${t.nome} ${t.anno}`,
   })),
-  numberOfItems: tornei.length,
+  numberOfItems: inLista.length,
 };
 ---
 <Base
