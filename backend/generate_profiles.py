@@ -1009,7 +1009,7 @@ def backfill_from_articles():
     # e la stessa struttura. E' dove siamo l'unica fonte italiana.
     # La top 100 e' gia' coperta dal Blocco 3, quindi qui entra solo chi sta
     # oltre, in ordine di classifica (prima il 101, che ha piu' domanda).
-    da_classifiche = []
+    posizione_di_nome = {}
     for lab in ('atp', 'wta'):
         f = ROOT / 'src' / 'data' / f'standings-{lab}-ext.json'
         if not f.exists():
@@ -1021,11 +1021,55 @@ def backfill_from_articles():
             continue
         for r in righe:
             nome, pos = r.get('player'), r.get('place')
-            if nome and isinstance(pos, int) and pos > 100:
-                da_classifiche.append((pos, nome))
-    da_classifiche.sort()
-    nuovi_da_classifiche = [n for _, n in da_classifiche if n not in players]
-    players_ordinati = sorted(players) + nuovi_da_classifiche
+            if nome and isinstance(pos, int):
+                # Un nome puo' stare in entrambe le liste (omonimi fra circuiti):
+                # tiene la posizione migliore, cioe' la domanda piu' alta.
+                if nome not in posizione_di_nome or pos < posizione_di_nome[nome]:
+                    posizione_di_nome[nome] = pos
+    da_classifiche = [n for n, pos in posizione_di_nome.items()
+                      if pos > 100 and n not in players]
+
+    # UN'UNICA CODA, ORDINATA PER DOMANDA (corretto l'11/12/2026).
+    # Prima c'era `sorted(players) + nuovi_da_classifiche`: tutto il bacino
+    # degli articoli in ordine ALFABETICO, e solo dopo la fascia 101-300. Il
+    # commento qui sopra dice "prima il 101, che ha piu' domanda", ma la coda
+    # lo smentiva: al ritmo reale di 2-3 profili a notte, davanti alla fascia
+    # 101-300 c'erano 66 nomi senza nessuna posizione in classifica, visti una
+    # volta sola in un articolo di qualificazione. Cioe' tre settimane di
+    # lavoro su giocatori che nessuno cerca, mentre Emma Raducanu (107), Hugo
+    # Gaston (112) e Jesper De Jong (106) restavano senza profilo italiano.
+    # Ora la chiave e' la domanda: posizione in classifica se la sappiamo,
+    # altrimenti quante volte il nome compare nei nostri articoli.
+    _posizioni_note = sorted(posizione_di_nome.items(), key=lambda kv: kv[1])
+
+    def _posizione(nome):
+        """Posizione in classifica di questo nome, anche se scritto in forma
+        abbreviata. Gli articoli scrivono "H. Gaston", le classifiche "Hugo
+        Gaston": senza questo passaggio lo stesso giocatore risultava senza
+        domanda e finiva in fondo alla coda."""
+        if nome in posizione_di_nome:
+            return posizione_di_nome[nome]
+        disp = display_player_name(nome)
+        for altro, pos in _posizioni_note:
+            if _stessa_persona(disp, altro):
+                return pos
+        return 10_000
+
+    conta_articoli = {}
+    for f in sorted(articoli_dir.glob('*.md')):
+        raw = f.read_text()
+        m = re.match(r"^---\n(.*?)\n---", raw, re.S)
+        if not m:
+            continue
+        for k in ('giocatore1', 'giocatore2'):
+            mm = re.search(rf'^{k}: "?(.*?)"?$', m.group(1), re.M)
+            if mm and mm.group(1) in players:
+                conta_articoli[mm.group(1)] = conta_articoli.get(mm.group(1), 0) + 1
+
+    players_ordinati = sorted(
+        players | set(da_classifiche),
+        key=lambda n: (_posizione(n), -conta_articoli.get(n, 0), n))
+    nuovi_da_classifiche = da_classifiche
 
     print(f'backfill: {len(players)} giocatori dagli articoli, '
           f'{len(nuovi_da_classifiche)} dalle classifiche 101-300, '
