@@ -71,6 +71,27 @@ const breadcrumbSchema = {
   ],
 };
 
+// ALTRI RECORD CORRELATI (11/12/2026).
+// Le 15 pagine /record erano pubblicate dal 18 novembre con UN SOLO link
+// interno entrante ciascuna, quello della pagina indice: il minimo possibile,
+// contro una mediana di 4 link per profilo giocatore. In tre settimane non
+// hanno preso nessuna impressione, pur essendo pagine pilastro su domande
+// molto cercate ("chi ha vinto piu' Slam", "piu' giovane numero 1").
+// Qui i correlati nascono dai campi del frontmatter, non da un elenco scritto
+// a mano: prima gli altri record della STESSA categoria, poi quelli dello
+// stesso ambito (atp/wta), al massimo quattro.
+const tuttiRecord = await getCollection('record', ({ data }) => data.pubblicato !== false);
+const _peso = (r) => {
+  if (r.slug === pagina.slug) return 99;
+  if (r.data.categoria === d.categoria) return 0;
+  if (r.data.ambito === d.ambito || r.data.ambito === 'entrambi' || d.ambito === 'entrambi') return 1;
+  return 2;
+};
+const correlati = tuttiRecord
+  .filter(r => r.slug !== pagina.slug)
+  .sort((a, b) => _peso(a) - _peso(b) || (a.data.ordine ?? 99) - (b.data.ordine ?? 99))
+  .slice(0, 4);
+
 const eyebrowCategoria = {
   slam: 'Record Slam',
   masters: 'Record Masters 1000',
@@ -131,6 +152,18 @@ const eyebrowCategoria = {
               ))}
             </section>
           )}
+          {correlati.length > 0 && (
+            <nav class="record-correlati" aria-label="Altri record">
+              <h2>Altri record e primati</h2>
+              <ul>
+                {correlati.map(r => (
+                  <li>
+                    <a href={`/record/${r.slug}`}>{r.data.titolo}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
           {d.aggiornato && (
             <p class="record-aggiornato" style="margin-top: 32px; color: var(--testo-secondario, #6b7280); font-size: 0.85rem;">
               Aggiornato al {new Date(d.aggiornato).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })}.
@@ -152,6 +185,11 @@ const eyebrowCategoria = {
   .record-pos { font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; font-weight: 700; color: var(--verde, #2a7f3e); line-height: 1; }
   .record-player { font-weight: 600; font-size: 1.02rem; }
   .record-value { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+  .record-correlati { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--linea, #e5e5e5); }
+  .record-correlati h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; margin: 0 0 14px; }
+  .record-correlati ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .record-correlati a { font-weight: 600; text-decoration: none; color: var(--verde, #2a7f3e); }
+  .record-correlati a:hover { text-decoration: underline; }
   .record-nota { grid-column: 2 / -1; font-size: 0.85rem; color: var(--testo-secondario, #6b7280); margin-top: 4px; }
   @media (max-width: 480px) {
     .record-item { grid-template-columns: 28px 1fr; }

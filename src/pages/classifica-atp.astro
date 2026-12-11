@@ -57,6 +57,16 @@ const faq = {
     },
   ]
 };
+// RECORD COLLEGATI (11/12/2026).
+// Le pagine /record avevano un solo link interno entrante, quello dell'indice,
+// e in tre settimane zero impressioni. Questa e' la pagina piu' forte del sito
+// per impressioni (11.083 in 90 giorni), e "chi e' stato numero 1 piu' a
+// lungo" e' la domanda successiva naturale di chi guarda un ranking: il link
+// e' utile al lettore prima che a noi. Titoli presi dalla collezione, non
+// scritti a mano, cosi' non vanno fuori sincrono.
+const recordNumeroUno = (await getCollection('record', ({ data }) =>
+  data.pubblicato !== false && data.categoria === 'numero-uno' && data.ambito === 'atp'))
+  .sort((a, b) => (a.data.ordine ?? 99) - (b.data.ordine ?? 99));
 ---
 <Base
   titolo={`Classifica ATP${dataIt ? ' ' + dataIt : ''}: top 100 e punti aggiornati`}
@@ -82,8 +92,26 @@ const faq = {
         </div>
         <ClassificaIntro data={data} tour="ATP" slugByPlayer={slugByPlayer} />
         <ClassificaTavola data={data} slugByPlayer={slugByPlayer} />
+        {recordNumeroUno.length > 0 && (
+          <nav class="classifica-record" aria-label="Record sul numero 1">
+            <h2>Record dalla vetta del ranking</h2>
+            <ul>
+              {recordNumeroUno.map(r => (
+                <li><a href={`/record/${r.slug}`}>{r.data.titolo}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
       <aside><div class="side-sticky"><FormEmail /></div></aside>
     </div>
   </div>
 </Base>
+
+<style>
+  .classifica-record { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--linea, #e5e5e5); }
+  .classifica-record h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.2rem; margin: 0 0 12px; }
+  .classifica-record ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+  .classifica-record a { font-weight: 600; text-decoration: none; color: var(--verde, #2a7f3e); }
+  .classifica-record a:hover { text-decoration: underline; }
+</style>
