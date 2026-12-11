@@ -1,7 +1,7 @@
 ---
 nome: "Yu Hsiou Hsu"
 slug_profilo: "y-h-hsu"
-nazionalita: "Taipei cinese"
+nazionalita: "Taipei Cinese"
 mano: "destro"
 stile_gioco: "gioco ordinato da fondo e buona sensibilità tecnica"
 titoli: "un titolo Challenger e numerosi titoli ITF, oro nel doppio ai Giochi asiatici 2022"

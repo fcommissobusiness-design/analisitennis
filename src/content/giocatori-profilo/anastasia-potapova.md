@@ -1,7 +1,7 @@
 ---
 nome: "Anastasia Potapova"
 slug_profilo: "anastasia-potapova"
-nazionalita: "Austria (ex Russia)"
+nazionalita: "Austria"
 data_nascita: "2001-03-30"
 mano: "destro"
 rovescio: "due mani"

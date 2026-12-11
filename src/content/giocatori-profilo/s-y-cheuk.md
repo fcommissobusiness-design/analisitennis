@@ -1,7 +1,7 @@
 ---
 nome: "S. Y. Cheuk"
 slug_profilo: "s-y-cheuk"
-nazionalita: "Hong Kong, Cina"
+nazionalita: "Hong Kong"
 categoria: "ITF"
 intro: "S. Y. Cheuk è un nome che compare nei circuiti di sviluppo del professionismo, dove tecnica e carattere si forgiano lontano dai riflettori dei grandi tornei."
 descrizione: "Scheda su S. Y. Cheuk, giocatore dell'area di Hong Kong: quello che risulta documentato e quello che, allo stato, non è verificabile."

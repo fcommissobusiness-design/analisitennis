@@ -1,7 +1,7 @@
 ---
 nome: "Kamilla Rakhimova"
 slug_profilo: "kamilla-rakhimova"
-nazionalita: "Uzbekistan (precedentemente Russia)"
+nazionalita: "Uzbekistan"
 data_nascita: "2001-08-28"
 mano: "destro"
 rovescio: "due mani"

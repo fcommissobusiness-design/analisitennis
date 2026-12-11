@@ -1,7 +1,7 @@
 ---
 nome: "Oksana Selekhmeteva"
 slug_profilo: "oksana-selekhmeteva"
-nazionalita: "Spagna (dal 2026; in precedenza Russia)"
+nazionalita: "Spagna"
 data_nascita: "2003-01-13"
 mano: "mancino"
 rovescio: "due mani"

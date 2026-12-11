@@ -1,7 +1,7 @@
 ---
 nome: "Hibah Shaikh"
 slug_profilo: "h-shaikh"
-nazionalita: "Stati Uniti (indo-americana)"
+nazionalita: "Stati Uniti"
 data_nascita: "2002-09-25"
 mano: "destro"
 stile_gioco: "continuità da fondo e rendimento nel doppio"

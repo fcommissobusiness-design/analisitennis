@@ -1,7 +1,7 @@
 ---
 nome: "Oliver Tarvet"
 slug_profilo: "o-tarvet"
-nazionalita: "Regno Unito (Gran Bretagna)"
+nazionalita: "Gran Bretagna"
 data_nascita: "2003-10-29"
 mano: "destro"
 rovescio: "due mani"

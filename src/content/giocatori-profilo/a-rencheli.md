@@ -1,7 +1,7 @@
 ---
 nome: "Abigail Rencheli"
 slug_profilo: "a-rencheli"
-nazionalita: "Stati Uniti (nata in Moldavia; ha gareggiato per la Moldavia fino a ottobre 2022, poi per gli USA)"
+nazionalita: "Stati Uniti"
 data_nascita: "2002-04-05"
 mano: "destro"
 stile_gioco: "rendimento nettamente migliore in doppio che in singolare"

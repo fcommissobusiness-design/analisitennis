@@ -1,7 +1,7 @@
 ---
 nome: "Sára Bejlek"
 slug_profilo: "sara-bejlek"
-nazionalita: "Ceca (Repubblica Ceca)"
+nazionalita: "Repubblica Ceca"
 data_nascita: "2006-01-31"
 mano: "mancino"
 rovescio: "due mani"

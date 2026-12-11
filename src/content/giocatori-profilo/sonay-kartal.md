@@ -1,7 +1,7 @@
 ---
 nome: "Sonay Kartal"
 slug_profilo: "sonay-kartal"
-nazionalita: "Regno Unito"
+nazionalita: "Gran Bretagna"
 data_nascita: "2001-10-28"
 mano: "destro"
 rovescio: "due mani"

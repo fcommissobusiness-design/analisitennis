@@ -1,7 +1,7 @@
 ---
 nome: "Sebastian Korda"
 slug_profilo: "sebastian-korda"
-nazionalita: "Statunitense"
+nazionalita: "Stati Uniti"
 data_nascita: "2000-07-05"
 mano: "destro"
 rovescio: "due mani"

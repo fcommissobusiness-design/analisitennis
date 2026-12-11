@@ -1,7 +1,7 @@
 ---
 nome: "Carole Monnet"
 slug_profilo: "c-monnet"
-nazionalita: "Francia (nata in Ucraina)"
+nazionalita: "Francia"
 data_nascita: "2001-12-01"
 mano: "destro"
 stile_gioco: "solidità e continuità da fondocampo"

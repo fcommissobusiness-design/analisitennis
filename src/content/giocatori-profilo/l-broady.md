@@ -1,7 +1,7 @@
 ---
 nome: "Liam Broady"
 slug_profilo: "l-broady"
-nazionalita: "Regno Unito"
+nazionalita: "Gran Bretagna"
 data_nascita: "1994-01-04"
 mano: "mancino"
 rovescio: "due mani"

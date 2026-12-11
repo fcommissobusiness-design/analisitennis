@@ -1,7 +1,7 @@
 ---
 nome: "Francesca Jones"
 slug_profilo: "francesca-jones"
-nazionalita: "Regno Unito (Gran Bretagna)"
+nazionalita: "Gran Bretagna"
 data_nascita: "2000-09-19"
 mano: "destro"
 rovescio: "due mani"

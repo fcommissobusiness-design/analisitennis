@@ -68,6 +68,113 @@ def repair(path: Path) -> bool:
     return _first_line(path) == '---'
 
 
+# ============================================================
+# NAZIONALITA' COERENTE (aggiunto l'11/12/2026)
+# ============================================================
+# Il campo `nazionalita` e' un'ETICHETTA: compare nella riga di testata del
+# profilo, nei dati strutturati e in tutto cio' che raggruppa i giocatori per
+# paese. Il modello pero' lo riempiva in modi diversi, e misurando i 516
+# profili sono venute fuori quattro etichette per i britannici ("Regno Unito",
+# "Gran Bretagna", "Regno Unito (Gran Bretagna)", "Regno Unito (britannica)"),
+# quattro per gli statunitensi, tre per Taipei e due per la Repubblica Ceca,
+# piu' etichette che erano frasi intere: "Stati Uniti (nata in Moldavia; ha
+# gareggiato per la Moldavia fino a ottobre 2022, poi per gli USA)".
+# Conseguenze reali: un blocco "Altri giocatori" che non trovava connazionali
+# (Sebastian Korda, unico "Statunitense" fra 47 "Stati Uniti", non ne aveva
+# nessuno) e una riga di testata che diventava un paragrafo.
+# La sfumatura non si perde: in tutti i casi col parentetico il corpo del
+# profilo la racconta per esteso, con le date. Qui si tocca solo l'etichetta.
+# Conservativo: se il risultato non e' un paese riconosciuto, non cambia
+# niente e lo segnala.
+
+PAESI = {
+    'Andorra', 'Argentina', 'Armenia', 'Australia', 'Austria', 'Belgio',
+    'Bielorussia', 'Bolivia', 'Bosnia ed Erzegovina', 'Brasile', 'Bulgaria',
+    'Canada', 'Cile', 'Cina', 'Cipro', 'Colombia', "Costa d'Avorio",
+    'Croazia', 'Danimarca', 'Egitto', 'Filippine', 'Finlandia', 'Francia',
+    'Georgia', 'Germania', 'Giappone', 'Giordania', 'Gran Bretagna', 'Grecia',
+    'Hong Kong', 'India', 'Indonesia', 'Italia', 'Kazakistan', 'Lettonia',
+    'Lituania', 'Macedonia del Nord', 'Marocco', 'Messico', 'Monaco',
+    'Norvegia', 'Paesi Bassi', 'Paraguay', 'Perù', 'Polonia', 'Portogallo',
+    'Repubblica Ceca', 'Romania', 'Russia', 'Serbia', 'Siria', 'Slovacchia',
+    'Slovenia', 'Spagna', 'Stati Uniti', 'Sudafrica', 'Svezia', 'Svizzera',
+    'Taipei Cinese', 'Thailandia', 'Tunisia', 'Turchia', 'Ucraina',
+    'Ungheria', 'Uruguay', 'Uzbekistan',
+}
+
+# Varianti viste davvero nei dati. "Gran Bretagna" e' la forma scelta perche'
+# e' la nazione sportiva (GBR) ed e' quella che la tavola delle classifiche
+# mostra accanto ai link ai profili: due etichette diverse per lo stesso
+# giocatore sulla stessa schermata erano il caso peggiore.
+ALIAS_PAESE = {
+    'statunitense': 'Stati Uniti',
+    'usa': 'Stati Uniti',
+    'stati uniti d\'america': 'Stati Uniti',
+    'regno unito': 'Gran Bretagna',
+    'britannica': 'Gran Bretagna',
+    'britannico': 'Gran Bretagna',
+    'ceca': 'Repubblica Ceca',
+    'taipei cinese': 'Taipei Cinese',
+    'taiwan': 'Taipei Cinese',
+    'hong kong, cina': 'Hong Kong',
+    'cechia': 'Repubblica Ceca',
+}
+
+
+def _paese_canonico(valore: str):
+    """Etichetta canonica per questo valore, o None se non riconosciuta."""
+    v = (valore or '').strip().strip('"').strip()
+    if not v:
+        return None
+    if v in PAESI:
+        return v
+    if v.lower() in ALIAS_PAESE:
+        return ALIAS_PAESE[v.lower()]
+    # "Stati Uniti (indo-americana)" -> prova la parte prima della parentesi,
+    # poi, se non basta, la prima parte prima di una virgola.
+    for pezzo in (v.split('(')[0], v.split('(')[0].split(',')[0]):
+        pezzo = pezzo.strip().rstrip(';').strip()
+        if pezzo in PAESI:
+            return pezzo
+        if pezzo.lower() in ALIAS_PAESE:
+            return ALIAS_PAESE[pezzo.lower()]
+    return None
+
+
+def normalizza_nazionalita(dry: bool = False) -> tuple[int, int]:
+    """Riscrive il campo nazionalita' dove non e' l'etichetta canonica."""
+    cambiati = ignorati = 0
+    for d in DIRS:
+        if not d.exists():
+            continue
+        for path in sorted(d.glob('*.md')):
+            try:
+                txt = path.read_text()
+            except Exception:
+                continue
+            m = re.search(r'^nazionalita:[ \t]*"?(.*?)"?[ \t]*$', txt, re.M)
+            if not m:
+                continue
+            attuale = m.group(1).strip()
+            giusto = _paese_canonico(attuale)
+            if giusto is None:
+                print(f'[guard] nazionalita non riconosciuta, lasciata stare: '
+                      f'{path.name}: "{attuale}"', flush=True)
+                ignorati += 1
+                continue
+            if giusto == attuale:
+                continue
+            print(f'[guard] nazionalita {path.name}: "{attuale}" -> "{giusto}"', flush=True)
+            cambiati += 1
+            if dry:
+                continue
+            nuovo = txt[:m.start()] + f'nazionalita: "{giusto}"' + txt[m.end():]
+            path.write_text(nuovo)
+    if cambiati == 0 and ignorati == 0:
+        print('[guard] nazionalita: tutte coerenti.', flush=True)
+    return cambiati, ignorati
+
+
 def main():
     dry = '--dry-run' in sys.argv[1:]
     fixed = removed = bad = 0
@@ -94,6 +201,7 @@ def main():
                         pass
                 print('[guard]   -> NON riparabile: RIMOSSO dal commit', flush=True)
                 removed += 1
+    normalizza_nazionalita(dry)
     if bad == 0:
         print('[guard] profili OK: nessun malformato.', flush=True)
     else:

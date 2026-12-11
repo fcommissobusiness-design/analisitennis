@@ -1,7 +1,7 @@
 ---
 nome: "Maria Timofeeva"
 slug_profilo: "maria-timofeeva"
-nazionalita: "Uzbekistan (ex Russia)"
+nazionalita: "Uzbekistan"
 data_nascita: "2003-11-18"
 mano: "destro"
 rovescio: "due mani"

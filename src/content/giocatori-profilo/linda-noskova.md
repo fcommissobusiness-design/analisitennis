@@ -1,7 +1,7 @@
 ---
 nome: "Linda Nosková"
 slug_profilo: "linda-noskova"
-nazionalita: "Ceca (Repubblica Ceca)"
+nazionalita: "Repubblica Ceca"
 data_nascita: "2004-11-17"
 mano: "destro"
 rovescio: "due mani"

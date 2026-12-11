@@ -267,7 +267,7 @@ Restituisci SOLO questo JSON, nulla prima e nulla dopo:
   "identificato": true/false,
   "nome": "nome completo come compare nel circuito, oppure null",
   "sesso": "m|f|null (serve per non descrivere una giocatrice al maschile)",
-  "nazionalita": "in italiano, oppure null",
+  "nazionalita": "SOLO il nome del paese in italiano, niente altro: \"Stati Uniti\", \"Gran Bretagna\", \"Repubblica Ceca\". Mai un aggettivo (\"Statunitense\"), mai una parentesi con la storia del cambio di bandiera: quella va nel corpo, questo campo e' un'etichetta. Oppure null.",
   "data_nascita": "YYYY-MM-DD oppure null",
   "altezza": "es. 189 cm, oppure null",
   "mano": "destro|mancino|null",
@@ -350,7 +350,7 @@ REGOLE NON NEGOZIABILI:
 ```json
 {{
   "nome": "nome completo del giocatore come appare nel circuito",
-  "nazionalita": "Italia (o altra, in italiano)",
+  "nazionalita": "SOLO il nome del paese in italiano, niente altro: \"Stati Uniti\", \"Gran Bretagna\", \"Repubblica Ceca\". Mai un aggettivo (\"Statunitense\"), mai una parentesi con la storia del cambio di bandiera: quella va nel corpo, questo campo e' un'etichetta. Oppure null.",
   "data_nascita": "copiala dal dossier; se li' e' null, OMETTI il campo",
   "mano": "copiala dal dossier; se li' e' null, OMETTI il campo (mai indovinare)",
   "rovescio": "copialo dal dossier; se li' e' null, OMETTI il campo",

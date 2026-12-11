@@ -1,7 +1,7 @@
 ---
 nome: "Arthur Fery"
 slug_profilo: "a-fery"
-nazionalita: "Regno Unito"
+nazionalita: "Gran Bretagna"
 data_nascita: "2002-07-12"
 mano: "destro"
 rovescio: "due mani"

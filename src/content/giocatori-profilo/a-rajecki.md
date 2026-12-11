@@ -1,7 +1,7 @@
 ---
 nome: "Amelia Rajecki"
 slug_profilo: "a-rajecki"
-nazionalita: "Regno Unito (britannica)"
+nazionalita: "Gran Bretagna"
 data_nascita: "2002-06-03"
 mano: "destro"
 rovescio: "due mani"

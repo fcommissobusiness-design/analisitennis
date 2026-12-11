@@ -1,7 +1,7 @@
 ---
 nome: "Ryan Peniston"
 slug_profilo: "r-peniston"
-nazionalita: "Regno Unito"
+nazionalita: "Gran Bretagna"
 data_nascita: "1995-11-10"
 mano: "mancino"
 rovescio: "due mani"

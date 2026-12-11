@@ -1,7 +1,7 @@
 ---
 nome: "Jodie Burrage"
 slug_profilo: "j-burrage"
-nazionalita: "Regno Unito"
+nazionalita: "Gran Bretagna"
 data_nascita: "1999-05-28"
 mano: "destro"
 rovescio: "due mani"
