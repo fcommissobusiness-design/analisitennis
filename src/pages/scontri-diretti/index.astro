@@ -1,0 +1,81 @@
+---
+// Indice degli scontri diretti (aggiunto l'11/12/2026).
+//
+// PERCHE' ESISTE. Le 94 pagine /scontri-diretti/ avevano UN SOLO link interno
+// entrante ciascuna, quello dell'articolo del match: e quell'articolo diventa
+// noindex dopo 14 giorni, quindi dopo due settimane l'unico link verso una
+// pagina che chiediamo di indicizzare arriva da una pagina che chiediamo di
+// NON indicizzare. Ogni altra collezione del sito (giocatori, tornei, guide,
+// record, news) ha il suo indice nel footer: qui mancava, e /scontri-diretti
+// rispondeva 404 mentre il breadcrumb delle schede dichiarava quel livello.
+// Non e' il widget degli scontri diretti sui profili, che era stato rimosso
+// con una decisione esplicita e resta rimosso.
+import Base from '../../layouts/Base.astro';
+import FormEmail from '../../components/FormEmail.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import h2hData from '../../data/h2h.json';
+
+const coppie = Object.entries(h2hData)
+  .filter(([, d]) => d?.precedenti?.length)
+  .map(([coppia, d]) => {
+    const date = d.precedenti.map(p => p.data).filter(Boolean).sort();
+    return {
+      coppia,
+      p1: d.p1,
+      p2: d.p2,
+      prec: d.precedenti.length,
+      bilancio: d.bilancio,
+      ultima: date.length ? date[date.length - 1] : null,
+    };
+  })
+  // Prima le rivalita' con piu' precedenti: sono quelle con piu' da leggere e
+  // piu' cercate. A pari precedenti, la piu' recente.
+  .sort((a, b) => b.prec - a.prec || String(b.ultima).localeCompare(String(a.ultima)));
+
+const dataIt = (iso) => iso
+  ? new Date(iso).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })
+  : null;
+---
+<Base
+  titolo="Scontri diretti nel tennis: tutti i precedenti testa a testa - AnalisiTennis"
+  descrizione={`Tutti gli scontri diretti che abbiamo analizzato: ${coppie.length} testa a testa con bilancio dei precedenti, tornei e risultati, dai big del circuito alle sfide dei Challenger.`}
+>
+  <div class="contenitore" style="padding-top: 32px;">
+    <Breadcrumbs items={[{ nome: 'Home', url: '/' }, { nome: 'Scontri diretti' }]} />
+  </div>
+  <section class="homepage-hero" style="padding-top: 10px;">
+    <div class="contenitore">
+      <h1>Scontri <span class="verde">diretti</span></h1>
+      <p>I testa a testa che abbiamo ricostruito match per match: {coppie.length} sfide con il bilancio dei precedenti, il torneo e il risultato di ogni incontro. In cima quelle con più partite alle spalle.</p>
+    </div>
+  </section>
+  <div class="contenitore">
+    <div class="layout-home">
+      <div>
+        <ul class="h2h-elenco">
+          {coppie.map(c => (
+            <li>
+              <a href={`/scontri-diretti/${c.coppia}`}>{c.p1} - {c.p2}</a>
+              <span class="h2h-meta">
+                {c.prec === 1 ? '1 precedente' : `${c.prec} precedenti`}
+                {c.bilancio && typeof c.bilancio.p1 === 'number' && typeof c.bilancio.p2 === 'number'
+                  && ` (${c.bilancio.p1}-${c.bilancio.p2})`}
+                {c.ultima && `, ultimo ${dataIt(c.ultima)}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <aside><div class="side-sticky"><FormEmail /></div></aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .h2h-elenco { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .h2h-elenco li { display: grid; gap: 3px; padding-bottom: 14px; border-bottom: 1px solid var(--linea, #e5e5e5); }
+  .h2h-elenco li:last-child { border-bottom: none; }
+  .h2h-elenco a { font-weight: 600; text-decoration: none; color: var(--testo, #1a1a1a); }
+  .h2h-elenco a:hover { color: var(--verde, #2a7f3e); }
+  .h2h-meta { font-size: 0.85rem; color: var(--testo-secondario, #6b7280); }
+</style>

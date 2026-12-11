@@ -59,6 +59,8 @@ export async function GET(context) {
     if (p.startsWith('/categoria/')) return ultimoArticolo;
     if (p === '/giocatori' || p === '/italiani') return ultimoProfilo;
     if (p === '/tornei') return ultimoTorneo;
+    if (p === '/scontri-diretti') return piuRecente(
+      ...Object.values(h2hData).flatMap(x => (x?.precedenti || []).map(y => y.data)));
     if (p === '/guide') return ultimaGuida;
     if (p === '/record') return ultimoRecord;
     if (p === '/classifica-atp') return dataAtp;
@@ -88,7 +90,8 @@ export async function GET(context) {
   const statiche = [
     '', '/oggi', '/pronostici', '/calendario', '/chi-siamo', '/contatti', '/privacy', '/cookie',
     ...categoriePiene,
-    '/giocatori', '/italiani', '/news', '/tornei', '/guide', '/record', '/tag', '/metodo',
+    '/giocatori', '/italiani', '/news', '/tornei', '/guide', '/record', '/scontri-diretti',
+    '/tag', '/metodo',
     '/classifica-atp', '/classifica-wta',
   ];
 
