@@ -16,32 +16,10 @@ import profilesEn from '../../data/profiles-en.json';
 import standingsAtp from '../../data/standings-atp-ext.json';
 import standingsWta from '../../data/standings-wta-ext.json';
 import playerEntities from '../../data/player_entities.json';
-import h2hData from '../../data/h2h.json';
 
 export async function getStaticPaths() {
   const profili = await getCollection('giocatori-profilo', ({ data }) => data.pubblicato !== false);
   const articoli = await getCollection('articoli', ({ data }) => data.pubblicato !== false);
-  // Pre-costruisce una mappa "slug giocatore -> lista di coppie H2H" per
-  // evitare O(n * m) dentro ogni render. Usiamo lo slug_p1/slug_p2 che
-  // backend ha gia' normalizzato per name-map (slug profilo).
-  // Mappa slug_giocatore -> lista coppie {coppia, avversario, prec}.
-  // L'avversario e' precalcolato sul lato opposto al profilo corrente:
-  // non usiamo il nome visualizzato del profilo per il match (che puo'
-  // avere piu' cognomi, es. "Carlos Alcaraz Garfia"), bensi' lo slug
-  // gia' normalizzato in h2h.json (slug_p1/slug_p2).
-  const h2hByPlayer = new Map();
-  for (const [coppia, d] of Object.entries(h2hData)) {
-    if (!d?.precedenti?.length) continue;
-    const prec = d.precedenti.length;
-    if (d.slug_p1) {
-      if (!h2hByPlayer.has(d.slug_p1)) h2hByPlayer.set(d.slug_p1, []);
-      h2hByPlayer.get(d.slug_p1).push({ coppia, avversario: d.p2, prec });
-    }
-    if (d.slug_p2) {
-      if (!h2hByPlayer.has(d.slug_p2)) h2hByPlayer.set(d.slug_p2, []);
-      h2hByPlayer.get(d.slug_p2).push({ coppia, avversario: d.p1, prec });
-    }
-  }
   // ALTRI GIOCATORI (11/12/2026).
   // Misurato oggi sul sito costruito: 139 profili su 513 avevano al massimo
   // DUE link interni entranti, e ogni profilo nuovo nasce con due (indice
@@ -83,16 +61,11 @@ export async function getStaticPaths() {
       .filter(a => samePersonLoose(a.data.giocatore1, p.data.nome) || samePersonLoose(a.data.giocatore2, p.data.nome))
       .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf())
       .slice(0, 20);
-    // Top 8 scontri diretti del giocatore, ordinati per numero precedenti
-    // (quelli piu' pesanti editorialmente e con query piu' cercate).
-    const h2hCoppie = (h2hByPlayer.get(slug) || [])
-      .sort((a, b) => b.prec - a.prec)
-      .slice(0, 8);
-    return { params: { slug }, props: { profilo: p, relatedArticles, h2hCoppie, altriGiocatori } };
+    return { params: { slug }, props: { profilo: p, relatedArticles, altriGiocatori } };
   });
 }
 
-const { profilo, relatedArticles, h2hCoppie, altriGiocatori } = Astro.props;
+const { profilo, relatedArticles, altriGiocatori } = Astro.props;
 const { Content } = await profilo.render();
 const d = profilo.data;
 const site = 'https://analisitennis.it';
@@ -102,6 +75,11 @@ const site = 'https://analisitennis.it';
 const ranking = findRanking(d.nome, standingsAtp.righe, standingsWta.righe);
 const rankingUrl = ranking ? (ranking.tour === 'ATP' ? '/classifica-atp' : '/classifica-wta') : null;
 const rankingUpdated = ranking ? (ranking.tour === 'ATP' ? standingsAtp.aggiornato_il : standingsWta.aggiornato_il) : null;
+// Anno da mettere nel <title> quando il giocatore ha una posizione. Prima era
+// la stringa "2026" scritta a mano su tutte le pagine profilo: dal 1 gennaio
+// avrebbe raccontato il falso su 520 titoli. Si prende dalla data della
+// classifica, che e' la fonte del numero che il titolo dichiara.
+const annoRanking = String(rankingUpdated || '').slice(0, 4) || '';
 
 // Eta' corrente dal campo data_nascita (ISO "YYYY-MM-DD" o anche solo "YYYY").
 // Mostrata tra parentesi accanto alla data di nascita nel banner panoramico.
@@ -195,8 +173,8 @@ const faqSchema = faqItems.length >= 2 ? {
 ---
 <Base
   titolo={ranking
-    ? `${d.nome}: n.${ranking.place} ${ranking.tour} 2026, forma e match analizzati`
-    : `${d.nome}${d.nazionalita ? ` (${d.nazionalita})` : ''}: forma 2026, scontri diretti e analisi`}
+    ? `${d.nome}: n.${ranking.place} ${ranking.tour}${annoRanking ? ` ${annoRanking}` : ''}, stile di gioco e carriera`
+    : `${d.nome}${d.nazionalita ? ` (${d.nazionalita})` : ''}: profilo, stile di gioco e carriera`}
   descrizione={d.descrizione}
   tipo="article"
   alternates={enAlternates}
@@ -407,49 +385,5 @@ const faqSchema = faqItems.length >= 2 ? {
     font-weight: 500;
     font-size: 0.95rem;
     line-height: 1.4;
-  }
-  .scontri-diretti-widget {
-    margin-top: 44px;
-    padding-top: 24px;
-    border-top: 1px solid var(--linea, #e5e5e5);
-  }
-  .scontri-diretti-widget h2 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin: 0 0 16px;
-  }
-  .scontri-diretti-widget ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 10px;
-  }
-  .scontri-diretti-widget a {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-    padding: 12px 14px;
-    background: var(--sfondo-card, #fff);
-    border: 1px solid var(--linea, #e5e5e5);
-    border-radius: 8px;
-    text-decoration: none;
-    color: inherit;
-  }
-  .scontri-diretti-widget a:hover { border-color: var(--verde, #39d453); color: var(--verde, #2a7f3e); }
-  .scontri-diretti-widget .sd-vs {
-    font-weight: 600;
-    font-size: 0.95rem;
-    overflow-wrap: anywhere;
-    min-width: 0;
-  }
-  .scontri-diretti-widget .sd-prec {
-    font-size: 0.82rem;
-    color: var(--testo-secondario, #6b7280);
-    white-space: nowrap;
-    flex-shrink: 0;
   }
 </style>
