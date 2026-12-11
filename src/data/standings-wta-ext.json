@@ -1,6 +1,6 @@
 {
   "circuito": "WTA",
-  "aggiornato_il": "2026-12-10T16:24",
+  "aggiornato_il": "2026-12-11T22:17",
   "fonte": "Tennis Explorer",
   "righe": [
     {
@@ -705,10 +705,10 @@
     },
     {
       "place": 101,
-      "player": "Jessica Bouzas Maneiro",
+      "player": "Jéssica Bouzas Maneiro",
       "points": "769",
       "country": "Spain",
-      "movement": "same"
+      "movement": "new"
     },
     {
       "place": 102,
@@ -789,10 +789,10 @@
     },
     {
       "place": 113,
-      "player": "Renata Zarazua",
+      "player": "Renata Zarazúa",
       "points": "685",
       "country": "Mexico",
-      "movement": "same"
+      "movement": "new"
     },
     {
       "place": 114,
