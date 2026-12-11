@@ -6,7 +6,9 @@ Copilot: leva GEO oltre che SEO). Google non partecipa a IndexNow, per Google
 restano sitemap + richieste manuali in Search Console.
 
 Uso:
-  python3 indexnow_ping.py [YYYY-MM-DD]
+  python3 indexnow_ping.py [YYYY-MM-DD]   pagine nuove del giorno (pipeline)
+  python3 indexnow_ping.py --backfill     TUTTO il sitemap, una volta sola
+  ... --dry-run                           mostra cosa farebbe, non invia
 
 Senza data usa oggi.
 
@@ -162,6 +164,60 @@ def raccogli_url(giorno: str):
     return lista
 
 
+SITEMAP = f'{SITE}/sitemap.xml'
+LOTTO = 500          # URL per richiesta: IndexNow ne accetta 10.000, restiamo larghi
+SCADENZA_SWEEP = 20  # secondi per la verifica HTTP di una singola pagina
+
+
+def url_dal_sitemap():
+    """Tutti gli URL che il sito dichiara indicizzabili, letti dalla sitemap live.
+
+    PERCHE' ESISTE QUESTA MODALITA' (11/12/2026)
+    Fino al 10/12 indexnow_ping.py inviava solo i pronostici del giorno, che
+    sono al 99% noindex: Bing non ha MAI ricevuto una segnalazione per i
+    profili giocatore, le guide, i record e le pagine torneo, cioe' per tutto
+    il core evergreen, oltre 700 pagine accumulate da ottobre. Corretto il
+    difetto, il flusso quotidiano copre solo le pagine nuove: il pregresso
+    resta invisibile se non lo si manda una volta a mano. Bing alimenta
+    ChatGPT Search e Copilot, quindi qui non si parla solo di SEO.
+
+    La sitemap e' la lista giusta da cui pescare: e' generata dal build ed e'
+    per definizione l'insieme di cio' che dichiariamo indicizzabile, quindi
+    non c'e' modo di segnalare per sbaglio una pagina noindex.
+    """
+    r = requests.get(SITEMAP, timeout=60,
+                     headers={'Cache-Control': 'no-cache'})
+    r.raise_for_status()
+    urls = re.findall(r'<loc>([^<]+)</loc>', r.text)
+    return sorted(set(u.strip() for u in urls if u.strip().startswith(SITE)))
+
+
+def solo_vive(urls, lavoratori=12):
+    """Tiene solo gli URL che rispondono 200. Non si segnala cio' che non c'e'."""
+    from concurrent.futures import ThreadPoolExecutor
+    vive, morte = [], []
+
+    def prova(u):
+        try:
+            r = requests.head(u, timeout=SCADENZA_SWEEP, allow_redirects=True)
+            if r.status_code == 405:  # qualche host non ama HEAD
+                r = requests.get(u, timeout=SCADENZA_SWEEP, stream=True)
+            return u, r.status_code
+        except Exception as e:
+            return u, f'ERR {type(e).__name__}'
+
+    with ThreadPoolExecutor(max_workers=lavoratori) as pool:
+        for u, stato in pool.map(prova, urls):
+            (vive if stato == 200 else morte).append((u, stato))
+    if morte:
+        print(f'[indexnow] {len(morte)} URL NON inviati perche\' non rispondono 200:')
+        for u, stato in morte[:20]:
+            print(f'   {stato}  {u}')
+        if len(morte) > 20:
+            print(f'   ... e altri {len(morte) - 20}')
+    return [u for u, _ in vive]
+
+
 def ping(urls):
     if not urls:
         print('[indexnow] nessun URL da inviare')
@@ -186,8 +242,27 @@ def ping(urls):
 
 
 if __name__ == '__main__':
-    giorno = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
     solo_prova = '--dry-run' in sys.argv
+
+    if '--backfill' in sys.argv:
+        # Una volta sola: tutto il core evergreen che Bing non ha mai ricevuto.
+        tutti = url_dal_sitemap()
+        print(f'[indexnow] sitemap: {len(tutti)} URL dichiarati indicizzabili')
+        vivi = solo_vive(tutti)
+        print(f'[indexnow] vivi (200): {len(vivi)}')
+        if solo_prova:
+            print('[indexnow] --dry-run: niente invio')
+            sys.exit(0)
+        esito = 0
+        for i in range(0, len(vivi), LOTTO):
+            lotto = vivi[i:i + LOTTO]
+            print(f'[indexnow] lotto {i // LOTTO + 1}: {len(lotto)} URL')
+            esito |= ping(lotto)
+        sys.exit(esito)
+
+    giorno = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
+    if len(sys.argv) > 1 and sys.argv[1].startswith('--'):
+        giorno = date.today().isoformat()
     urls = raccogli_url(giorno)
     print(f'[indexnow] giorno {giorno}: {len(urls)} URL')
     for u in urls:
