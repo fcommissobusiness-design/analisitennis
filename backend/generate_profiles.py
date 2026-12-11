@@ -319,6 +319,25 @@ REGOLE NON NEGOZIABILI:
    riferimenti a partite imminenti e le formule tipo "in questi giorni" o
    "arriva da favorito". Le classifiche vanno sempre ancorate a una data
    esplicita ("numero 5 del mondo nel luglio 2026"), mai date al presente.
+4-ter. NIENTE CORNICE NARRATIVA NON VERIFICATA. E' la causa piu' frequente di
+   bocciatura dopo le superfici: i fatti sono giusti ma intorno ci si mette
+   una cornice che il dossier non ha. Tre forme, tutte vietate:
+   a) COLLOCAZIONI TEMPORALI inventate: "poco dopo", "appena compiuti i
+      diciotto anni", "quattordici giorni di settembre", "nel giro di un
+      anno". Se il dossier da' una data, usala; se non la da', non costruire
+      una cronologia.
+   b) AFFERMAZIONI DI COMPLETEZZA: "delle quattro finali disputate",
+      "l'unica sconfitta in finale", "il suo unico titolo". Il dossier
+      elenca cio' che e' stato verificato, NON dichiara mai di essere
+      completo: un totale o un "unico" e' un fatto in piu' che nessuno ha
+      controllato. Scrivi "fra i titoli documentati", "una delle sconfitte".
+   c) CARATTERIZZAZIONI DI ANDAMENTO: "una progressione costante", "in
+      crescita", "la volatilita'". Se poi elenchi i risultati e dicono
+      un'altra cosa, il profilo si contraddice da solo. Descrivi i risultati
+      e lascia che parlino.
+   Se due fonti del dossier danno numeri diversi (succede: Wikipedia e la bio
+   ufficiale), dillo con entrambe e con le date, e non sceglierne una ne'
+   costruire un elenco che nessuna delle due fornisce.
 5. Niente riferimenti a bookmaker, quote, scommesse, stake, EV, pick.
 6. Niente abbreviazioni oscure (sempre "scontri diretti" non "H2H", "palle
    break" non "BP").
