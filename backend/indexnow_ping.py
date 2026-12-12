@@ -8,6 +8,7 @@ restano sitemap + richieste manuali in Search Console.
 Uso:
   python3 indexnow_ping.py [YYYY-MM-DD]   pagine nuove del giorno (pipeline)
   python3 indexnow_ping.py --backfill     TUTTO il sitemap, una volta sola
+  python3 indexnow_ping.py --urls A B     solo questi URL (path o assoluti)
   ... --dry-run                           mostra cosa farebbe, non invia
 
 Senza data usa oggi.
@@ -259,6 +260,34 @@ if __name__ == '__main__':
             print(f'[indexnow] lotto {i // LOTTO + 1}: {len(lotto)} URL')
             esito |= ping(lotto)
         sys.exit(esito)
+
+    # --urls: segnala pagine indicate a mano. Serve perche' tutto il resto di
+    # questo script parte dai file delle COLLEZIONI toccati dal commit, quindi
+    # non vede mai una pagina che cambia perche' e' cambiato il suo template o
+    # il JSON che legge. Il 12/12/2026 /classifica-atp e /classifica-wta sono
+    # state riscritte (movimenti settimanali) e nessun contenuto era cambiato:
+    # senza questo, le due pagine che Bing aveva marcato "Excluded" non
+    # sarebbero mai state riproposte.
+    if '--urls' in sys.argv:
+        i = sys.argv.index('--urls')
+        voluti = [u if u.startswith('http') else f"{SITE}/{u.lstrip('/')}"
+                  for u in sys.argv[i + 1:] if not u.startswith('--')]
+        if not voluti:
+            print('[indexnow] --urls senza URL, niente da fare')
+            sys.exit(0)
+        vivi = solo_vive(voluti)
+        morti = [u for u in voluti if u not in vivi]
+        if morti:
+            print(f'[indexnow] scartati perche\' non rispondono 200: {morti}')
+        if not vivi:
+            sys.exit(1)
+        print(f'[indexnow] --urls: {len(vivi)} URL')
+        for u in vivi:
+            print('  ', u)
+        if '--dry-run' in sys.argv:
+            print('[indexnow] --dry-run: niente invio')
+            sys.exit(0)
+        sys.exit(ping(vivi))
 
     giorno = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
     if len(sys.argv) > 1 and sys.argv[1].startswith('--'):
