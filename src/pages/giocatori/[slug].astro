@@ -183,7 +183,7 @@ if (andamento) {
   const verso = andamento.delta > 0 ? 'guadagnato' : 'perso';
   faqItems.push({
     q: `${d.nome} sta salendo o scendendo in classifica?`,
-    a: `Nelle rilevazioni di AnalisiTennis degli ultimi ${andamento.giorni} giorni ${d.nome} ha ${verso} ${Math.abs(andamento.delta)} posizioni nel ranking ${ranking.tour}: è passato dalla n. ${andamento.prima.place} ${_conPrep('di', andamento.prima.data)} alla n. ${ranking.place} ${_conPrep('di', rankingUpdated)}.${andamento.migliore < Math.min(andamento.prima.place, ranking.place) ? ` Miglior posizione rilevata nel periodo: n. ${andamento.migliore}.` : ''}`,
+    a: `Nelle rilevazioni di AnalisiTennis degli ultimi ${andamento.giorni} giorni ${d.nome} ha ${verso} ${Math.abs(andamento.delta)} posizioni nel ranking ${ranking.tour}: dalla n. ${andamento.prima.place} ${_conPrep('di', andamento.prima.data)} alla n. ${ranking.place} ${_conPrep('di', rankingUpdated)}.${andamento.migliore < Math.min(andamento.prima.place, ranking.place) ? ` Miglior posizione rilevata nel periodo: n. ${andamento.migliore}.` : ''}`,
   });
 }
 if (d.nazionalita) faqItems.push({ q: `Di dov'è ${d.nome}?`, a: `${d.nome} gioca per ${d.nazionalita}.` });
