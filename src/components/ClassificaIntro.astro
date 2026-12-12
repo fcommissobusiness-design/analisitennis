@@ -12,7 +12,7 @@ import { displayPlayerName } from '../lib/hubs.js';
 //        slugByPlayer = Map nome-classifica -> slug profilo (o null), gia'
 //        risolta a monte con hubs.resolveProfileSlug (robusta su slug
 //        "iniziale-cognome" e nomi scambiati dall'API).
-const { data, tour, slugByPlayer } = Astro.props;
+const { data, tour, slugByPlayer, movimenti } = Astro.props;
 const righe = data.righe || [];
 const site = 'https://analisitennis.it';
 
@@ -23,8 +23,18 @@ const gap = n1 && n2 ? pts(n1) - pts(n2) : 0;
 const fmt = (n) => n.toLocaleString('it-IT');
 
 const italiani = righe.filter(r => r.country === 'Italy');
-const nuoviIngressi = righe.filter(r => r.movement === 'new').length;
-const inSalita = righe.filter(r => r.movement === 'up').length;
+// ⚠ 12/12/2026: qui si contavano i "nuovi ingressi" e i giocatori "in salita"
+// dal campo `movement` della fonte. Su 300 righe quel campo diceva "same" 299
+// volte: il riquadro dichiarava "Nuovi ingressi: 1" come se fosse un fatto
+// della settimana, mentre era solo l'unica riga che la fonte aveva etichettato
+// cosi'. Ora il conteggio viene dai movimenti che calcoliamo noi confrontando
+// due istantanee nostre, e NON si dichiarano ingressi: i nomi cambiano forma
+// fra uno scaricamento e l'altro, quindi un "nuovo" sarebbe spesso solo un
+// accento diverso. Si dice quanti hanno cambiato posizione, che e' vero.
+const deltaTutti = movimenti ? [...movimenti.variazioni.values()] : [];
+const saliti = deltaTutti.filter(d => d > 0).length;
+const scesi = deltaTutti.filter(d => d < 0).length;
+const hannoMosso = saliti + scesi;
 
 // Prossimo aggiornamento: il ranking ufficiale esce ogni lunedi'.
 // Si calcola da OGGI, non dalla data del dato: calcolandolo dal dato, se il
@@ -96,8 +106,8 @@ const itemList = {
       {italiani.length > 0 && (
         <> Nella top {righe.length} ci sono <strong>{`${italiani.length} ${G.italiani}`}</strong>, {G.guidati} da {italiani[0].player} (n. {italiani[0].place}).</>
       )}
-      {(nuoviIngressi + inSalita) > 0 && (
-        <>{dataVecchia ? " Nell'ultimo aggiornamento" : ' Questa settimana'}{nuoviIngressi > 0 ? ` ${nuoviIngressi} ${nuoviIngressi === 1 ? 'nuovo ingresso' : 'nuovi ingressi'}` : ''}{nuoviIngressi > 0 && inSalita > 0 ? ' e' : ''}{inSalita > 0 ? ` ${inSalita} ${inSalita === 1 ? G.giocatore : G.giocatori} in risalita` : ''}.</>
+      {hannoMosso > 0 && (
+        <> Rispetto a {movimenti.giorni} giorni fa <strong>{`${saliti} ${saliti === 1 ? G.giocatore : G.giocatori}`}</strong> {saliti === 1 ? 'ha guadagnato posizioni' : 'hanno guadagnato posizioni'} e <strong>{scesi}</strong> {scesi === 1 ? 'le ha perse' : 'le hanno perse'}.</>
       )}
       {dataVecchia
         ? <> Questa è l'ultima classifica disponibile: l'aggiornamento settimanale non è ancora rientrato. Prossimo tentativo lunedì {prossimoLunediIt}.</>
@@ -107,7 +117,7 @@ const itemList = {
       <span class="classifica-chip"><span class="chip-k">N. 1</span><span class="chip-v">{n1.player}</span></span>
       {n2 && gap > 0 && <span class="classifica-chip"><span class="chip-k">Distacco n.2</span><span class="chip-v">{fmt(gap)} pt</span></span>}
       {italiani.length > 0 && <span class="classifica-chip"><span class="chip-k">Italiani top {righe.length}</span><span class="chip-v">{italiani.length}</span></span>}
-      {nuoviIngressi > 0 && <span class="classifica-chip"><span class="chip-k">Nuovi ingressi</span><span class="chip-v">{nuoviIngressi}</span></span>}
+      {hannoMosso > 0 && <span class="classifica-chip"><span class="chip-k">Hanno cambiato posizione</span><span class="chip-v">{hannoMosso}</span></span>}
     </div>
   </section>
 )}

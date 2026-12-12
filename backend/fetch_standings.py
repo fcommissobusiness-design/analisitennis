@@ -95,6 +95,17 @@ def main():
                        'fonte': 'API Tennis', 'righe': rows_ext}
         (OUT / ext_fname).write_text(json.dumps(payload_ext, ensure_ascii=False, indent=2))
         print(f'[standings] {et}: salvate {len(rows_ext)} posizioni estese in {ext_fname}')
+        # Istantanea nello storico: serve a calcolare i movimenti veri della
+        # settimana sulle pagine classifica. La fonte dice "same" su 299 righe
+        # su 300, quindi la variazione ce la calcoliamo noi. Non blocca mai il
+        # salvataggio della classifica: se fallisce, si perde una istantanea.
+        try:
+            import standings_history
+            storico = standings_history.aggiungi(
+                standings_history._leggi(), et, rows_ext, aggiornato[:10])
+            standings_history.salva(storico)
+        except Exception as e:
+            print(f'[standings] storico non aggiornato ({e})', file=sys.stderr)
 
 
 def _quante_aggiornate_oggi():

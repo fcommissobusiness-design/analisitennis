@@ -13,6 +13,7 @@ import { resolveProfileSlug } from '../lib/hubs.js';
 // giocatore che ci rende di piu', Jerome Kym, e' n.147: la pagina piu'
 // forte del sito non lo linkava nemmeno).
 import data from '../data/standings-atp-ext.json';
+import { movimentiSettimana } from '../lib/movimenti.js';
 
 const profiliColl = await getCollection('giocatori-profilo', ({ data }) => data.pubblicato !== false);
 // Aggancio robusto nome-classifica -> slug profilo (hubs.resolveProfileSlug):
@@ -64,6 +65,22 @@ const faq = {
 // lungo" e' la domanda successiva naturale di chi guarda un ranking: il link
 // e' utile al lettore prima che a noi. Titoli presi dalla collezione, non
 // scritti a mano, cosi' non vanno fuori sincrono.
+// MOVIMENTI DELLA SETTIMANA (11/12/2026). Search Console mette questa pagina
+// fra le "scansionate, ma attualmente non indicizzate" (5 dicembre) e Bing la
+// marca "Excluded": due motori che leggono una copia della classifica
+// ufficiale. Questo blocco e' l'unica parte della pagina che nella fonte non
+// c'e', ed e' calcolato sui nostri dati, non ripreso da nessuno.
+const movimenti = movimentiSettimana('ATP', data.righe || [], data.aggiornato_il);
+// "al 4 dicembre" ma "all'8 dicembre" e "all'11 dicembre": in italiano la
+// preposizione si elide davanti ai due giorni che iniziano per vocale.
+const _dataIt = (iso) => new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+const _conPrep = (iso) => {
+  const g = new Date(iso).getDate();
+  return `${g === 8 || g === 11 ? "all'" : 'al '}${_dataIt(iso)}`;
+};
+const dataCorrente = _conPrep(data.aggiornato_il);
+const dataRif = movimenti ? _dataIt(`${movimenti.data}T12:00:00`) : null;
+
 const recordNumeroUno = (await getCollection('record', ({ data }) =>
   data.pubblicato !== false && data.categoria === 'numero-uno' && data.ambito === 'atp'))
   .sort((a, b) => (a.data.ordine ?? 99) - (b.data.ordine ?? 99));
@@ -90,8 +107,48 @@ const recordNumeroUno = (await getCollection('record', ({ data }) =>
           <a href="/classifica-atp" class="attivo">ATP</a>
           <a href="/classifica-wta">WTA</a>
         </div>
-        <ClassificaIntro data={data} tour="ATP" slugByPlayer={slugByPlayer} />
-        <ClassificaTavola data={data} slugByPlayer={slugByPlayer} />
+        <ClassificaIntro data={data} tour="ATP" slugByPlayer={slugByPlayer} movimenti={movimenti} />
+        {movimenti && (
+          <section class="movimenti">
+            <h2>Chi sale e chi scende questa settimana</h2>
+            <p class="mov-sommario">
+              Confronto fra la classifica aggiornata {dataCorrente} e quella di {dataRif}, su {movimenti.confrontati} giocatori
+              presenti in entrambe. Le posizioni sono calcolate dalla redazione sulle classifiche archiviate
+              giorno per giorno.
+            </p>
+            <div class="mov-griglia">
+              <div>
+                <h3>In salita</h3>
+                <ol class="mov-lista">
+                  {movimenti.salgono.map(r => (
+                    <li>
+                      <span class="mov-nome">{slugByPlayer.get(r.player)
+                        ? <a href={`/giocatori/${slugByPlayer.get(r.player)}`}>{r.player}</a>
+                        : r.player}</span>
+                      <span class="mov-salto mov-su">+{r.delta}</span>
+                      <span class="mov-da-a">{r.prima} &rarr; {r.place}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div>
+                <h3>In discesa</h3>
+                <ol class="mov-lista">
+                  {movimenti.scendono.map(r => (
+                    <li>
+                      <span class="mov-nome">{slugByPlayer.get(r.player)
+                        ? <a href={`/giocatori/${slugByPlayer.get(r.player)}`}>{r.player}</a>
+                        : r.player}</span>
+                      <span class="mov-salto mov-giu">{r.delta}</span>
+                      <span class="mov-da-a">{r.prima} &rarr; {r.place}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </section>
+        )}
+        <ClassificaTavola data={data} slugByPlayer={slugByPlayer} variazioni={movimenti ? movimenti.variazioni : null} />
         {recordNumeroUno.length > 0 && (
           <nav class="classifica-record" aria-label="Record sul numero 1">
             <h2>Record dalla vetta del ranking</h2>
@@ -114,4 +171,39 @@ const recordNumeroUno = (await getCollection('record', ({ data }) =>
   .classifica-record ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
   .classifica-record a { font-weight: 600; text-decoration: none; color: var(--verde, #2a7f3e); }
   .classifica-record a:hover { text-decoration: underline; }
+
+  .movimenti {
+    margin: 0 0 28px;
+    padding: 20px 22px;
+    background: var(--sfondo-card, #fff);
+    border: 1px solid var(--linea, #e5e5e5);
+    border-radius: 10px;
+  }
+  .movimenti h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem; font-weight: 700; margin: 0 0 6px;
+  }
+  .mov-sommario { margin: 0 0 16px; font-size: 0.9rem; color: var(--testo-secondario, #6b7280); line-height: 1.5; }
+  .mov-griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .mov-griglia > div { min-width: 0; }
+  .movimenti h3 {
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--testo-secondario, #6b7280); margin: 0 0 8px;
+  }
+  .mov-lista { list-style: none; margin: 0; padding: 0; }
+  .mov-lista li {
+    display: flex; align-items: baseline; gap: 8px;
+    padding: 7px 0; border-bottom: 1px solid var(--linea, #f0f0ee);
+  }
+  .mov-lista li:last-child { border-bottom: none; }
+  .mov-nome { flex: 1; min-width: 0; font-weight: 600; font-size: 0.95rem; overflow-wrap: anywhere; }
+  .mov-nome a { color: var(--verde, #2a7f3e); text-decoration: none; }
+  .mov-nome a:hover { text-decoration: underline; }
+  .mov-salto { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mov-su { color: #2a7f3e; }
+  .mov-giu { color: #c0392b; }
+  .mov-da-a {
+    font-size: 0.8rem; color: var(--testo-secondario, #9aa0a6);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
 </style>

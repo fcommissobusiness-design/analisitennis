@@ -8,7 +8,7 @@ import { displayPlayerName } from '../lib/hubs.js';
 //        o nome scambiato dall'API, che un semplice slugify non agganciava.
 // displayPlayerName: corregge i nomi che l'API scrive coi cognomi fuori ordine
 // (es. "Agustin Tirante Thiago" -> "Thiago Agustin Tirante", via FULL_NAMES).
-const { data, slugByPlayer } = Astro.props;
+const { data, slugByPlayer, variazioni } = Astro.props;
 
 // Nazioni in italiano: l'API restituisce il nome in inglese (Germany, Spain...),
 // ma il sito e' in italiano. Mappa i nomi ricorrenti nel tennis; se un paese
@@ -41,14 +41,18 @@ const PAESI = {
   'Andorra': 'Andorra', 'Morocco': 'Marocco',
 };
 const paese = (c) => c === 'World' ? 'Neutrale' : (PAESI[c] || c);
-// Tendenza settimanale (movement dal JSON): freschezza + utilita' che
-// distingue la pagina da una tabella statica. 4 stati: su, giu', nuovo, stabile.
-const TREND = {
-  up:   { s: '▲', cls: 'trend-up',   lab: 'in salita' },
-  down: { s: '▼', cls: 'trend-down', lab: 'in discesa' },
-  new:  { s: 'NEW', cls: 'trend-new', lab: 'nuovo ingresso' },
+// Tendenza settimanale. ⚠ Fino all'11/12/2026 questa colonna leggeva il campo
+// `movement` della fonte: su 300 righe, 299 dicevano "same". Una colonna che
+// nel titolo prometteva "variazione rispetto alla settimana scorsa" e non
+// dava nessuna informazione. Ora il numero lo calcoliamo noi confrontando due
+// istantanee nostre (vedi src/lib/movimenti.js), e dove non abbiamo un
+// paragone affidabile non si scrive niente invece di scrivere "stabile".
+const trend = (delta) => {
+  if (delta === undefined || delta === null) return { s: '', cls: 'trend-nd', lab: 'nessun confronto disponibile' };
+  if (delta > 0) return { s: `▲${delta}`, cls: 'trend-up', lab: `salita di ${delta} posizioni in una settimana` };
+  if (delta < 0) return { s: `▼${-delta}`, cls: 'trend-down', lab: `discesa di ${-delta} posizioni in una settimana` };
+  return { s: '–', cls: 'trend-same', lab: 'posizione invariata in una settimana' };
 };
-const trend = (m) => TREND[m] || { s: '–', cls: 'trend-same', lab: 'posizione stabile' };
 const agg = data.aggiornato_il
   ? new Date(data.aggiornato_il).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
   : '';
@@ -57,13 +61,13 @@ const agg = data.aggiornato_il
 <div class="classifica-wrap">
   <table class="classifica">
     <thead>
-      <tr><th class="c-pos">#</th><th class="c-tr" title="Variazione rispetto alla settimana scorsa">Tend.</th><th class="c-gioc">Giocatore</th><th class="c-naz">Paese</th><th class="c-pt">Punti</th></tr>
+      <tr><th class="c-pos">#</th><th class="c-tr" title="Posizioni guadagnate o perse rispetto a una settimana fa">Sett.</th><th class="c-gioc">Giocatore</th><th class="c-naz">Paese</th><th class="c-pt">Punti</th></tr>
     </thead>
     <tbody>
       {data.righe.map((r, i) => {
         const slug = slugByPlayer && slugByPlayer.get(r.player);
         const nome = displayPlayerName(r.player);
-        const t = trend(r.movement);
+        const t = trend(variazioni ? variazioni.get(r.player) : undefined);
         // Oltre la centesima posizione la riga e' nell'HTML (quindi nei link
         // interni che i motori seguono) ma nascosta finche' il lettore non
         // chiede di vederla: la pagina resta leggera su telefono.
@@ -119,15 +123,11 @@ const agg = data.aggiornato_il
     color: var(--testo-secondario, #6b7280); font-weight: 700;
   }
   .classifica .c-pos { width: 48px; font-variant-numeric: tabular-nums; color: var(--testo-secondario, #6b7280); font-weight: 700; }
-  .classifica .c-tr { width: 44px; text-align: center; font-size: 0.8rem; }
+  .classifica .c-tr { width: 52px; text-align: center; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
   .classifica .trend-up { color: #2a7f3e; font-weight: 700; }
   .classifica .trend-down { color: #c0392b; font-weight: 700; }
   .classifica .trend-same { color: var(--testo-secondario, #b2b8c0); }
-  .classifica .trend-new {
-    font-size: 0.6rem; letter-spacing: 0.5px; font-weight: 800;
-    color: var(--verde, #2a7f3e); border: 1px solid var(--verde, #39d453);
-    border-radius: 4px; padding: 1px 4px;
-  }
+  .classifica .trend-nd { color: transparent; }
   .classifica .c-pt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
   .classifica .c-gioc a { color: var(--verde, #2a7f3e); text-decoration: none; font-weight: 600; }
   .classifica .c-gioc a:hover { text-decoration: underline; }
