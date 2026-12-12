@@ -91,3 +91,73 @@ export function movimentiSettimana(tour, righeOggi, dataOggi) {
     scendono,
   };
 }
+
+/**
+ * ANDAMENTO DI UN SINGOLO GIOCATORE nelle nostre istantanee.
+ *
+ * Perche' (12/12/2026). Le 476 pagine "scansionate, ma non indicizzate" di
+ * Search Console includono profili giocatore, e il 11/12 la stessa diagnosi
+ * sulle due pagine di classifica aveva una causa leggibile: erano una copia
+ * della fonte. Un profilo dice chi e' il giocatore, come gioca e che posizione
+ * occupa oggi: tutte cose che stanno su Wikipedia e sui siti ufficiali. La
+ * traiettoria ricostruita dalle NOSTRE rilevazioni quotidiane non sta da
+ * nessuna altra parte in italiano, e cresce di valore ogni giorno che passa.
+ *
+ * ⚠ Due onesta' obbligatorie, perche' le istantanee hanno dei buchi (il
+ * 27/11 e il 5-9/12 non sono state scaricate):
+ *  1. la data di una rilevazione e' il giorno in cui NOI abbiamo visto quel
+ *     numero, non il giorno in cui la classifica e' cambiata. Dopo un buco di
+ *     sei giorni il cambio puo' essere avvenuto in qualsiasi punto del buco,
+ *     quindi la pagina dice "rilevato il", mai "e' salito il".
+ *  2. chi non si aggancia (nome in forma diversa, o entrata nella top-300 a
+ *     meta' finestra) non produce un falso punto di partenza: la finestra si
+ *     accorcia alla prima rilevazione in cui il giocatore c'e' davvero.
+ *
+ * @returns null quando non c'e' una finestra utilizzabile, altrimenti
+ * { giorni, prima: {data, place}, delta, migliore, peggiore, rilevazioni }
+ * delta positivo = posizioni guadagnate.
+ */
+export function andamentoGiocatore(tour, nome, posizioneOggi, dataOggi) {
+  const voci = (storico && storico[tour]) || [];
+  const k = chiave(nome);
+  const oggi = new Date(`${String(dataOggi).slice(0, 10)}T12:00:00Z`).valueOf();
+  if (!k || !voci.length || !posizioneOggi || isNaN(oggi)) return null;
+
+  // Serie delle rilevazioni in cui questo giocatore c'e', dalla piu' vecchia.
+  const serie = [];
+  for (const v of voci) {
+    const t = new Date(`${v.data}T12:00:00Z`).valueOf();
+    const giorni = (oggi - t) / GIORNO;
+    if (isNaN(t) || giorni < 0 || giorni > 60) continue;
+    let posto = null;
+    for (const [n, p] of Object.entries(v.posizioni || {})) {
+      if (chiave(n) === k) { posto = p; break; }
+    }
+    if (posto) serie.push({ data: v.data, place: posto, giorni });
+  }
+  serie.sort((a, b) => b.giorni - a.giorni);
+  if (!serie.length) return null;
+
+  // La finestra deve valere la pena: almeno dieci giorni fra la prima
+  // rilevazione e oggi. Sotto, un profilo nuovo mostrerebbe "andamento"
+  // basato su due giorni, cioe' niente.
+  const prima = serie[0];
+  if (prima.giorni < 10) return null;
+
+  // Oggi entra come ultimo punto: il numero in pagina e quello della serie
+  // devono essere lo stesso, altrimenti il blocco contraddice il banner.
+  const punti = [...serie.filter(s => s.giorni >= 1), { data: String(dataOggi).slice(0, 10), place: posizioneOggi, giorni: 0 }];
+
+  // Solo i passaggi in cui il numero cambia: quattordici righe con lo stesso
+  // valore non sono un andamento, sono impaginazione.
+  const rilevazioni = punti.filter((p, i) => i === 0 || p.place !== punti[i - 1].place);
+  const places = punti.map(p => p.place);
+  return {
+    giorni: Math.round(prima.giorni),
+    prima: { data: prima.data, place: prima.place },
+    delta: prima.place - posizioneOggi,
+    migliore: Math.min(...places),
+    peggiore: Math.max(...places),
+    rilevazioni: rilevazioni.length > 1 ? rilevazioni : [],
+  };
+}

@@ -6,6 +6,7 @@ import ConsigliatiTennis from '../../components/ConsigliatiTennis.astro';
 import SupportaRedazione from '../../components/SupportaRedazione.astro';
 import { getCollection } from 'astro:content';
 import { findRanking, samePersonLoose, tournamentDisplay } from '../../lib/hubs.js';
+import { andamentoGiocatore } from '../../lib/movimenti.js';
 import profilesEn from '../../data/profiles-en.json';
 // Classifiche ESTESE (fino a #300): i profili che vincono le query di ricerca
 // sono giocatori di nicchia, spesso fuori dalla top-100. Usando le -ext il
@@ -81,6 +82,34 @@ const rankingUpdated = ranking ? (ranking.tour === 'ATP' ? standingsAtp.aggiorna
 // classifica, che e' la fonte del numero che il titolo dichiara.
 const annoRanking = String(rankingUpdated || '').slice(0, 4) || '';
 
+// ANDAMENTO IN CLASSIFICA, dalle nostre istantanee quotidiane.
+// Perche' (12/12/2026). La pagina dice chi e' il giocatore, come gioca e che
+// posizione occupa oggi: tutte informazioni che stanno anche su Wikipedia e
+// sui siti ufficiali. E' la stessa condizione per cui il 11/12 Google teneva
+// /classifica-atp fra le "scansionate, ma non indicizzate" e Bing la marcava
+// "Excluded". La traiettoria delle ultime settimane e' l'unica parte del
+// profilo che non e' una copia di qualcosa.
+// Soglia: si mostra solo quando c'e' qualcosa da dire, cioe' tre posizioni di
+// scarto fra gli estremi o fra inizio e fine. Sotto quella soglia il blocco
+// direbbe "+1 posizione in venti giorni", che e' impaginazione, non un dato.
+const _and = ranking
+  ? andamentoGiocatore(ranking.tour, d.nome, ranking.place, rankingUpdated)
+  : null;
+const andamento = _and && (Math.abs(_and.delta) >= 3 || (_and.peggiore - _and.migliore) >= 3)
+  ? _and
+  : null;
+// "dal 4 dicembre" ma "dall'8 dicembre" e "dall'11 dicembre". La frase e'
+// visibile in pagina e la stessa data compare in tre preposizioni diverse: un
+// apostrofo mancante la fa leggere come una bozza.
+const _dataIt = (iso) => new Date(`${String(iso).slice(0, 10)}T12:00:00Z`)
+  .toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const _ARTICOLI = { da: ['dal ', "dall'"], a: ['al ', "all'"], di: ['del ', "dell'"] };
+const _maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const _conPrep = (prep, iso) => {
+  const g = new Date(`${String(iso).slice(0, 10)}T12:00:00Z`).getUTCDate();
+  return `${_ARTICOLI[prep][g === 8 || g === 11 ? 1 : 0]}${_dataIt(iso)}`;
+};
+
 // Eta' corrente dal campo data_nascita (ISO "YYYY-MM-DD" o anche solo "YYYY").
 // Mostrata tra parentesi accanto alla data di nascita nel banner panoramico.
 function calcolaEta(iso) {
@@ -146,6 +175,16 @@ const faqItems = [];
 if (ranking) {
   const dataAgg = rankingUpdated ? new Date(rankingUpdated).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
   faqItems.push({ q: `Che posizione occupa ${d.nome} nel ranking ${ranking.tour}?`, a: `${d.nome} è attualmente n. ${ranking.place} del ranking ${ranking.tour} con ${ranking.points} punti${dataAgg ? ` (aggiornato al ${dataAgg})` : ''}.` });
+}
+// La domanda sul movimento sta nella FAQ perche' e' la forma in cui viene
+// posta ("sta salendo?") e perche' il FAQPage e' l'unita' che gli assistenti
+// AI citano per intero. La risposta cita solo numeri nostri, con le date.
+if (andamento) {
+  const verso = andamento.delta > 0 ? 'guadagnato' : 'perso';
+  faqItems.push({
+    q: `${d.nome} sta salendo o scendendo in classifica?`,
+    a: `Nelle rilevazioni di AnalisiTennis degli ultimi ${andamento.giorni} giorni ${d.nome} ha ${verso} ${Math.abs(andamento.delta)} posizioni nel ranking ${ranking.tour}: è passato dalla n. ${andamento.prima.place} ${_conPrep('di', andamento.prima.data)} alla n. ${ranking.place} ${_conPrep('di', rankingUpdated)}.${andamento.migliore < Math.min(andamento.prima.place, ranking.place) ? ` Miglior posizione rilevata nel periodo: n. ${andamento.migliore}.` : ''}`,
+  });
 }
 if (d.nazionalita) faqItems.push({ q: `Di dov'è ${d.nome}?`, a: `${d.nome} gioca per ${d.nazionalita}.` });
 if (eta) faqItems.push({ q: `Quanti anni ha ${d.nome}?`, a: `${d.nome} ha ${eta} anni${annoNascita ? ` (classe ${annoNascita})` : ''}.` });
@@ -216,6 +255,35 @@ const faqSchema = faqItems.length >= 2 ? {
           <Content />
         </div>
         {d.cover_credit && <p class="credit-foto">Foto: {d.cover_credit}</p>}
+
+        {andamento && (
+          <section class="andamento" aria-label={`Andamento in classifica di ${d.nome}`}>
+            <h2>Andamento in classifica</h2>
+            <p>
+              {_maiuscola(_conPrep('da', andamento.prima.data))} {_conPrep('a', rankingUpdated)} {d.nome}{' '}
+              {andamento.delta > 0
+                ? <>ha guadagnato <strong>{andamento.delta} posizioni</strong></>
+                : <>ha perso <strong>{Math.abs(andamento.delta)} posizioni</strong></>}{' '}
+              nel ranking {ranking.tour}: dalla n. {andamento.prima.place} alla n. {ranking.place}.
+              {andamento.migliore < Math.min(andamento.prima.place, ranking.place) && <> La miglior posizione che abbiamo rilevato nel periodo è la n. {andamento.migliore}.</>}
+            </p>
+            {andamento.rilevazioni.length > 1 && (
+              <ul class="and-passi">
+                {andamento.rilevazioni.map(r => (
+                  <li>
+                    <span class="and-data">{_dataIt(r.data)}</span>
+                    <span class="and-pos">n. {r.place}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p class="and-nota">
+              Rilevazioni di AnalisiTennis sulla classifica {ranking.tour}, una al giorno. La data
+              indicata è il giorno in cui abbiamo registrato quella posizione, non necessariamente
+              il giorno in cui la classifica è cambiata.
+            </p>
+          </section>
+        )}
 
         {relatedArticles.length > 0 && (
           <section class="articoli-correlati" aria-label={`Analisi recenti su ${d.nome}`}>
@@ -316,6 +384,57 @@ const faqSchema = faqItems.length >= 2 ? {
     font-weight: 700;
     display: block;
     margin-bottom: 2px;
+  }
+  .andamento {
+    margin-top: 40px;
+    padding: 20px 22px;
+    background: var(--sfondo-card, #fff);
+    border: 1px solid var(--linea, #e5e5e5);
+    border-left: 3px solid var(--verde, #39d453);
+    border-radius: 6px;
+  }
+  .andamento h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.3px;
+  }
+  .andamento p { margin: 0; line-height: 1.6; }
+  .andamento .and-passi {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .andamento .and-passi li {
+    margin: 0;
+    padding: 7px 12px;
+    border: 1px solid var(--linea, #e5e5e5);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .andamento .and-data {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--testo-secondario, #6b7280);
+    font-weight: 700;
+  }
+  .andamento .and-pos {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .andamento .and-nota {
+    margin-top: 14px;
+    font-size: 0.76rem;
+    color: var(--testo-secondario, #8a94a3);
+    line-height: 1.5;
   }
   .credit-foto {
     font-size: 0.75rem;
