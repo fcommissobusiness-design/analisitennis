@@ -8,6 +8,10 @@ import { getCollection } from 'astro:content';
 import { tournamentDisplay } from '../lib/hubs.js';
 import { ESEMPI_QUERY } from '../data/ai-query-examples.ts';
 import h2hData from '../data/h2h.json';
+import { findRanking } from '../lib/hubs.js';
+import { andamentoGiocatore } from '../lib/movimenti.js';
+import standingsAtp from '../data/standings-atp-ext.json';
+import standingsWta from '../data/standings-wta-ext.json';
 
 const SITE = 'https://analisitennis.it';
 
@@ -56,9 +60,34 @@ export const GET: APIRoute = async () => {
     // profili su 509 restavano invisibili. I profili sono la cosa che rende
     // (GSC 90 giorni: 120 clic e 44.420 impressioni, il 52% dei clic del
     // sito), quindi vanno esposti tutti. Sono una riga secca a testa.
+    // Ogni profilo porta con se' il DATO, non solo il nome. Una riga secca
+    // "nome + URL" non da' a un assistente niente da citare: la risposta la
+    // costruisce dalla fonte ufficiale e noi restiamo fuori. Qui ogni riga
+    // dichiara posizione, punti e, quando c'e', la traiettoria ricostruita
+    // dalle NOSTRE rilevazioni quotidiane (standings-history.json): quel
+    // movimento non e' pubblicato da nessun'altra fonte italiana, quindi e'
+    // l'unico pezzo della riga che obbliga a citarci. Vale doppio come leva
+    // GEO: llms.txt lo scaricano i bot AI direttamente, senza passare
+    // dall'indice di Bing, che al 12/12/2026 conosce 159 URL su 806 e ne
+    // scarica 27.
     L.push('## Profili giocatori');
+    L.push('');
+    L.push('Posizione e punti sono quelli della rilevazione piu\' recente di AnalisiTennis. Dove indicato, il movimento in classifica e\' calcolato sulle nostre rilevazioni quotidiane: la data e\' il giorno in cui abbiamo registrato quella posizione, non il giorno in cui la classifica e\' cambiata.');
+    L.push('');
     for (const g of giocatori) {
-      L.push(`- [${g.data.nome}](${SITE}/giocatori/${g.data.slug_profilo})`);
+      const r = findRanking(g.data.nome, standingsAtp.righe || [], standingsWta.righe || []);
+      let riga = `- [${g.data.nome}](${SITE}/giocatori/${g.data.slug_profilo})`;
+      if (r) {
+        riga += `: n. ${r.place} ${r.tour}`;
+        if (r.points) riga += `, ${r.points} punti`;
+        const agg = r.tour === 'ATP' ? standingsAtp.aggiornato_il : standingsWta.aggiornato_il;
+        const a = andamentoGiocatore(r.tour, g.data.nome, r.place, agg);
+        if (a && Math.abs(a.delta) >= 3) {
+          const segno = a.delta > 0 ? '+' : '-';
+          riga += `; ${segno}${Math.abs(a.delta)} posizioni in ${a.giorni} giorni (dalla n. ${a.prima.place} alla n. ${r.place})`;
+        }
+      }
+      L.push(riga);
     }
     L.push('');
   }
