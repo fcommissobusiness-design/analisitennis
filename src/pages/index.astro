@@ -99,6 +99,24 @@ const piuCercati = [
   ...piuCercatiCurati.filter(p => _slugProfili.has(p.slug)),
 ].slice(0, 14);
 
+// EVERGREEN IN HOME: guide e record da profondita' 2 a profondita' 1.
+// Il sito ha UN SOLO dominio che lo linka (il nostro pickforme.it, link
+// sitewide alla sola home): tutta l'autorita' esterna entra da questa pagina.
+// Fino al 12/12/2026 la home spendeva 96 dei suoi ~135 link interni sulle
+// schede /articoli, e 47 delle 48 schede linkate erano noindex (regola dei 14
+// giorni di noindex.js): il peso entrava e si fermava su pagine che chiedono
+// di non essere indicizzate. Guide e record, che sono il core editoriale
+// (decisione di Filippo del 10/12: 5 evergreen fanno 94 clic, i pronostici
+// migliori 5), ricevevano UN link a testa, quello del loro hub. Qui le 22
+// guide e i 15 record vengono linkati per titolo dalla home. Bing scarica le
+// pagine superficiali (/guide, /giocatori, /classifica-wta risultano
+// indicizzate) e lascia "discovered, not crawled" quelle piu' in profondita':
+// questo sposta 37 pagine evergreen dal lato sbagliato di quel confine.
+const guideHome = (await getCollection('guide', ({ data }) => data.pubblicato !== false))
+  .sort((a, b) => (a.data.ordine ?? 999) - (b.data.ordine ?? 999));
+const recordHome = (await getCollection('record', ({ data }) => data.pubblicato !== false))
+  .sort((a, b) => (a.data.ordine ?? 999) - (b.data.ordine ?? 999));
+
 // FAQ Page schema per rich snippet su query "analisitennis" o "come funziona analisitennis"
 const faqHome = {
   '@context': 'https://schema.org',
@@ -250,6 +268,33 @@ const faqHome = {
     </div>
   </div>
 
+  {(guideHome.length > 0 || recordHome.length > 0) && (
+    <section class="contenitore home-evergreen" aria-label="Guide e record del tennis">
+      <h2 class="sezione-eyebrow">Capire il tennis</h2>
+      <p class="home-evergreen-intro">Le nostre pagine che restano: come funzionano ranking, tornei e regole del tennis, e chi detiene i primati del gioco.</p>
+      <div class="evergreen-griglia">
+        {guideHome.length > 0 && (
+          <nav class="evergreen-col" aria-label="Guide al tennis">
+            <h3>Guide</h3>
+            <ul>
+              {guideHome.map(g => <li><a href={`/guide/${g.slug}`}>{g.data.titolo}</a></li>)}
+            </ul>
+            <a class="piu-cercati-tutti" href="/guide">Tutte le guide &rarr;</a>
+          </nav>
+        )}
+        {recordHome.length > 0 && (
+          <nav class="evergreen-col" aria-label="Record e primati del tennis">
+            <h3>Record e primati</h3>
+            <ul>
+              {recordHome.map(r => <li><a href={`/record/${r.slug}`}>{r.data.titolo}</a></li>)}
+            </ul>
+            <a class="piu-cercati-tutti" href="/record">Tutti i record &rarr;</a>
+          </nav>
+        )}
+      </div>
+    </section>
+  )}
+
   <script>
     // Home: rivela a blocchi le analisi recenti gia' nel markup (fino a
     // HOME_MAX). L'archivio completo sta sugli hub /categoria, /tornei,
@@ -368,6 +413,57 @@ const faqHome = {
   .oggi-strip-data { font-size: 0.8rem; color: var(--testo-secondario, #8a94a3); text-transform: capitalize; }
   .oggi-strip-cta { margin-left: auto; font-size: 0.9rem; font-weight: 700; color: var(--verde, #2a7f3e); white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .oggi-dot { animation: none; } }
+
+  .home-evergreen { margin: 8px auto 48px; }
+  .home-evergreen > .sezione-eyebrow { margin: 0 0 6px; }
+  .home-evergreen-intro {
+    margin: 0 0 20px;
+    max-width: 62ch;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--testo-secondario, #8a94a3);
+  }
+  .evergreen-griglia {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 18px;
+  }
+  @media (max-width: 760px) {
+    .evergreen-griglia { grid-template-columns: 1fr; }
+  }
+  .evergreen-col {
+    min-width: 0;
+    background: var(--sfondo-card, #fff);
+    border: 1px solid var(--linea, #e5e5e5);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .evergreen-col h3 {
+    margin: 0 0 10px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--verde, #2a7f3e);
+  }
+  .evergreen-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+  }
+  .evergreen-col li + li { border-top: 1px solid var(--linea, #eef1f4); }
+  .evergreen-col li a {
+    display: block;
+    padding: 8px 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--testo, #1a1a1a);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .evergreen-col li a:hover { color: var(--verde, #2a7f3e); }
 
   .piu-cercati {
     margin-top: 20px;
