@@ -57,10 +57,15 @@ const dataIt = (iso) => iso
             <li>
               <a href={`/scontri-diretti/${c.coppia}`}>{c.p1} - {c.p2}</a>
               <span class="h2h-meta">
-                {c.prec === 1 ? '1 precedente' : `${c.prec} precedenti`}
-                {c.bilancio && typeof c.bilancio.p1 === 'number' && typeof c.bilancio.p2 === 'number'
-                  && ` (${c.bilancio.p1}-${c.bilancio.p2})`}
-                {c.ultima && `, ultimo ${dataIt(c.ultima)}`}
+                {/* Astro mangia lo spazio tra espressioni ma non la newline che
+                    le separa: su 94 righe usciva "10 precedenti (3-7) , ultimo
+                    novembre 2026". La riga va composta in una sola espressione. */}
+                {[
+                  c.prec === 1 ? '1 precedente' : `${c.prec} precedenti`,
+                  c.bilancio && typeof c.bilancio.p1 === 'number' && typeof c.bilancio.p2 === 'number'
+                    ? ` (${c.bilancio.p1}-${c.bilancio.p2})` : '',
+                  c.ultima ? `, ultimo ${dataIt(c.ultima)}` : '',
+                ].join('')}
               </span>
             </li>
           ))}

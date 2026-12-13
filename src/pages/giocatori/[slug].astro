@@ -103,6 +103,23 @@ const andamento = _and && (Math.abs(_and.delta) >= 3 || (_and.peggiore - _and.mi
 // apostrofo mancante la fa leggere come una bozza.
 const _dataIt = (iso) => new Date(`${String(iso).slice(0, 10)}T12:00:00Z`)
   .toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+// Con l'anno: serve alla data di nascita, che la scheda mostrava cruda come
+// "2003-02-12" su 468 profili. Una data ISO in pagina e' output di macchina
+// lasciato a vista, e sta in cima alla scheda che porta piu' clic del sito.
+const _dataItAnno = (iso) => new Date(`${String(iso).slice(0, 10)}T12:00:00Z`)
+  .toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// stile_gioco e titoli arrivano dalla fabbrica profili in due forme: frammento
+// minuscolo ("gioco solido da fondo") o frase con la maiuscola ("Mancino
+// piatto"). Dentro il FAQPage, che e' l'unita' che gli assistenti AI citano
+// per intero, diventavano "si caratterizza per Gioco aggressivo da fondo" e,
+// su 7 profili, un doppio punto finale. Qui normalizzo: via i punti in coda,
+// via la parola "gioco" quando ripete l'etichetta, e iniziale decisa da noi.
+const _senzaPuntoFinale = (t) => String(t).trim().replace(/\.+$/, '');
+const _fraseStile = (t) => {
+  const pulito = _senzaPuntoFinale(t).replace(/^[Gg]ioco\s+/, '');
+  return pulito.charAt(0).toLowerCase() + pulito.slice(1);
+};
+const _minuscola = (t) => String(t).charAt(0).toLowerCase() + String(t).slice(1);
 const _ARTICOLI = { da: ['dal ', "dall'"], a: ['al ', "all'"], di: ['del ', "dell'"] };
 const _maiuscola = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 const _conPrep = (prep, iso) => {
@@ -188,9 +205,9 @@ if (andamento) {
 }
 if (d.nazionalita) faqItems.push({ q: `Di dov'è ${d.nome}?`, a: `${d.nome} gioca per ${d.nazionalita}.` });
 if (eta) faqItems.push({ q: `Quanti anni ha ${d.nome}?`, a: `${d.nome} ha ${eta} anni${annoNascita ? ` (classe ${annoNascita})` : ''}.` });
-if (d.stile_gioco) faqItems.push({ q: `Che stile di gioco ha ${d.nome}?`, a: `Il gioco di ${d.nome} si caratterizza per ${d.stile_gioco}.` });
-if (d.superficie_preferita) faqItems.push({ q: `Qual è la superficie preferita di ${d.nome}?`, a: `${d.nome} rende al meglio su ${d.superficie_preferita}.` });
-if (d.titoli) faqItems.push({ q: `Quali sono i migliori risultati di ${d.nome}?`, a: `Tra i risultati più importanti in carriera di ${d.nome}: ${d.titoli}.` });
+if (d.stile_gioco) faqItems.push({ q: `Che stile di gioco ha ${d.nome}?`, a: `Lo stile di gioco di ${d.nome}: ${_fraseStile(d.stile_gioco)}.` });
+if (d.superficie_preferita) faqItems.push({ q: `Qual è la superficie preferita di ${d.nome}?`, a: `${d.nome} rende al meglio su ${_minuscola(_senzaPuntoFinale(d.superficie_preferita))}.` });
+if (d.titoli) faqItems.push({ q: `Quali sono i migliori risultati di ${d.nome}?`, a: `Tra i risultati più importanti in carriera di ${d.nome}: ${_minuscola(_senzaPuntoFinale(d.titoli))}.` });
 
 // hreflang reciproco verso la versione inglese, solo se esiste (pilota EN).
 const enAlternates = profilesEn[d.slug_profilo]
@@ -245,11 +262,16 @@ const faqSchema = faqItems.length >= 2 ? {
       <article class="articolo">
         <div class="profilo-stats">
           {ranking && <div><strong>Ranking {ranking.tour}</strong>{' '}<a href={rankingUrl}>n. {ranking.place}</a>{' '}· {ranking.points} punti</div>}
-          {d.data_nascita && <div><strong>{natoLabel}</strong>{' '}{d.data_nascita}{eta ? ` (${eta} anni)` : ''}</div>}
+          {d.data_nascita && <div><strong>{natoLabel}</strong>{' '}{_dataItAnno(d.data_nascita)}{eta ? ` (${eta} anni)` : ''}</div>}
           {d.categoria && <div><strong>Circuito</strong>{' '}{d.categoria}</div>}
           {d.superficie_preferita && <div><strong>Superficie</strong>{' '}{d.superficie_preferita}</div>}
-          {d.titoli && <div><strong>Risultati principali</strong>{' '}{d.titoli}</div>}
-          {d.stile_gioco && <div><strong>Stile di gioco</strong>{' '}{d.stile_gioco}</div>}
+          {d.titoli && <div><strong>Risultati principali</strong>{' '}{_maiuscola(_senzaPuntoFinale(d.titoli))}</div>}
+          {/* Sotto l'etichetta "Stile di gioco", 178 profili su 505 ripetevano
+              la parola: "Stile di gioco Gioco aggressivo da fondo". In pagina
+              si vede poco, ma e' la riga che llms.txt e gli assistenti AI
+              leggono di fila. _fraseStile toglie il doppione, qui la rimetto
+              in maiuscola perche' apre il valore. */}
+          {d.stile_gioco && <div><strong>Stile di gioco</strong>{' '}{_maiuscola(_fraseStile(d.stile_gioco))}</div>}
         </div>
         <div class="articolo-corpo">
           <Content />
