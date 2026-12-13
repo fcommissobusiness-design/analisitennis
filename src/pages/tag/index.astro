@@ -18,9 +18,17 @@ for (const a of articoli) {
 // Solo tag con >=2 articoli (coerente con le pagine tag generate)
 const tags = [...map.values()].filter(t => t.n >= 2).sort((a, b) => b.n - a.n || a.display.localeCompare(b.display, 'it'));
 ---
+<!-- L'hub era rimasto fuori dalla decisione presa sulle sue figlie. Le
+     pagine /tag/* sono noindex (tagSottile in [tag].astro): questa e'
+     l'indice di quelle stesse pagine e non ha contenuto proprio oltre
+     all'elenco. Misurato il 13/12/2026: 369 dei suoi link, cioe' tutti,
+     finiscono su pagine fuori dall'indice. Resta ONLINE e navigabile, i
+     link restano follow: cambia solo il segnale a Google, che oggi
+     spende scansioni su un vicolo cieco. -->
 <Base
   titolo="Tutti i tag - analisi e pronostici tennis - AnalisiTennis"
   descrizione="Naviga le analisi di AnalisiTennis per tema: giocatori, tornei, superfici e categorie del circuito ATP, WTA e Challenger."
+  noindex={true}
 >
   <div class="contenitore" style="padding-top: 32px;">
     <Breadcrumbs items={[{ nome: 'Home', url: '/' }, { nome: 'Tag' }]} />

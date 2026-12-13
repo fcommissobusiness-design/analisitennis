@@ -91,7 +91,9 @@ export async function GET(context) {
     '', '/oggi', '/pronostici', '/calendario', '/chi-siamo', '/contatti', '/privacy', '/cookie',
     ...categoriePiene,
     '/giocatori', '/italiani', '/news', '/tornei', '/guide', '/record', '/scontri-diretti',
-    '/tag', '/metodo',
+    // '/tag' tolto il 13/12/2026: l'hub e' passato noindex come le sue
+    // figlie, e proporlo in sitemap direbbe a Google due cose opposte.
+    '/metodo',
     '/classifica-atp', '/classifica-wta',
   ];
 
