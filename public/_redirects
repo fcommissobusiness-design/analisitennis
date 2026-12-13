@@ -13,6 +13,15 @@
 /giocatori/a-kovacevic          /giocatori/aleksandar-kovacevic     301
 /giocatori/g-mpetshi-perricard  /giocatori/giovanni-mpetshi-perricard  301
 /giocatori/o-selekhmeteva            /giocatori/oksana-selekhmeteva          301
+# Doppione trovato il 13/12/2026: due profili per la stessa persona.
+# Prova, non deduzione: player_entities.json dava a ENTRAMBI gli slug la
+# stessa entita' Wikidata (Q110287122), la stessa pagina Wikipedia e la
+# stessa foto. Stessa data di nascita, stessa altezza. Le due schede si
+# contraddicevano sul Moselle Open 2023: verificato su Wikipedia, la
+# finale c'e' stata (persa con Humbert) e il fatto e' passato nella
+# scheda che resta. Tengo lo slug esteso, che e' anche il nome con cui
+# il giocatore arriva dalle classifiche.
+/giocatori/a-shevchenko          /giocatori/alexander-shevchenko         301
 /articoli/2026-11-06-a-tubello-vs-b-andreescu-cali-pronostico-analisi   /articoli/2026-11-07-a-tubello-vs-b-andreescu-cali-pronostico-analisi   301
 /articoli/2026-11-18-a-brune-vs-c-ferrer-perez-w15-alcala-de-henares-pronostico-analisi   /articoli/2026-11-19-a-brune-vs-c-ferrer-perez-w15-alcala-de-henares-pronostico-analisi   301
 # Dedup news doppioni stesso evento (03/12): tengo un articolo per evento
