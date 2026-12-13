@@ -214,6 +214,95 @@ def scarica(tour, pagine=6):
     return sorted(out, key=lambda r: r['place'])
 
 
+# --- ripiego ESPN -----------------------------------------------------
+# Il 13/12/2026 tennisexplorer.com annuncia in home: "On 16 December,
+# TennisExplorer will move to Flashscore". Flashscore non e' utilizzabile
+# con una richiesta semplice (costruisce la tabella in JavaScript: l'HTML
+# servito non contiene un solo nome di giocatore, verificato). ESPN invece
+# serve la tabella gia' nell'HTML, e il suo robots.txt non vieta la
+# sezione tennis.
+#
+# E' un ripiego, non un pari: ESPN arriva a 150 posizioni invece di 300 e
+# NON espone la nazionalita'. Quella la recuperiamo dal nostro stesso dato
+# precedente; per chi entra in classifica da zero resta vuota, che e'
+# meglio di una bandiera inventata.
+ESPN = {'atp': 'https://www.espn.com/tennis/rankings',
+        'wta': 'https://www.espn.com/tennis/rankings/_/type/wta'}
+
+_RIGA_ESPN = re.compile(r'<tr[^>]*>(.*?)</tr>', re.S)
+_CELLA_ESPN = re.compile(r'<t[dh][^>]*>(.*?)</t[dh]>', re.S)
+
+
+def _paesi_noti(tour):
+    """player -> country dal dato gia' sul disco, prima di sovrascriverlo."""
+    mappa = {}
+    for nome_file in (f'standings-{tour}-ext.json', f'standings-{tour}.json'):
+        f = DATA / nome_file
+        if not f.exists():
+            continue
+        try:
+            for r in json.loads(f.read_text()).get('righe', []):
+                if r.get('player') and r.get('country'):
+                    mappa.setdefault(r['player'], r['country'])
+        except Exception:
+            continue
+    return mappa
+
+
+def _aggancia_noto(nome, noti):
+    """ESPN scrive certi nomi in un'altra forma: 'McNally Catherine' per
+    'Caty McNally', 'Kwon SoonWoo' per 'Soon Woo Kwon', 'Aleksandr' per
+    'Alexander'. Invece di una lista di eccezioni che invecchia, aggancio
+    per cognome, ma SOLO se il candidato e' uno solo: altrimenti due
+    fratelli con lo stesso cognome (Cerundolo) si scambierebbero di posto.
+    Se il candidato non e' unico tengo il nome di ESPN cosi' com'e'."""
+    if nome in noti:
+        return nome
+    pezzi = [t for t in re.split(r'[\s.]+', nome) if len(t) >= 4]
+    for t in sorted(pezzi, key=len, reverse=True):
+        cand = [n for n in noti
+                if t.lower() in [x.lower() for x in re.split(r'[\s.]+', n)]]
+        if len(cand) == 1:
+            return cand[0]
+    return nome
+
+
+def scarica_espn(tour):
+    """Stessa forma di riga di scarica(), da ESPN. Fino a 150 posizioni."""
+    paesi = _paesi_noti(tour)
+    noti = set(paesi)
+    r = requests.get(ESPN[tour], headers={'User-Agent': UA}, timeout=30)
+    r.raise_for_status()
+    righe = []
+    for blocco in _RIGA_ESPN.findall(r.text):
+        celle = [html.unescape(re.sub(r'<[^>]+>', '', c)).strip()
+                 for c in _CELLA_ESPN.findall(blocco)]
+        # rk | movimento | nome | punti | eta
+        if len(celle) < 5 or not celle[0].isdigit():
+            continue
+        nome = _aggancia_noto(_nome_italiano(celle[2]), noti)
+        punti = celle[3].replace(',', '').replace('.', '').strip()
+        if not punti.isdigit():
+            continue
+        righe.append({
+            'place': int(celle[0]),
+            'player': nome,
+            'points': punti,
+            'country': paesi.get(nome, ''),
+            'movement': 'same',
+        })
+    viste, out = set(), []
+    for riga in righe:
+        if riga['place'] in viste:
+            continue
+        viste.add(riga['place'])
+        out.append(riga)
+    senza_paese = sum(1 for x in out if not x['country'])
+    print(f'[espn] {tour}: {len(out)} righe, {senza_paese} senza nazionalita\'',
+          flush=True)
+    return sorted(out, key=lambda x: x['place'])
+
+
 def _movimenti(righe, tour):
     """Salito/sceso/nuovo rispetto alla classifica precedente su disco."""
     vecchio = {}
@@ -239,7 +328,26 @@ def _movimenti(righe, tour):
 
 
 def aggiorna(tour):
-    righe = scarica(tour)
+    # Fonte primaria finche' esiste, poi il ripiego. Serve tenere traccia
+    # di QUALE ha risposto: la pagina pubblica dichiara la fonte, e in
+    # passato ne dichiarava una falsa.
+    fonte = 'Tennis Explorer'
+    try:
+        righe = scarica(tour)
+    except Exception as e:
+        print(f'[web] {tour}: fonte primaria KO ({e}), provo ESPN',
+              file=sys.stderr)
+        righe = []
+    if len(righe) < 100:
+        if righe:
+            print(f'[web] {tour}: solo {len(righe)} righe dalla primaria, '
+                  f'provo ESPN', file=sys.stderr)
+        try:
+            righe = scarica_espn(tour)
+            fonte = 'ESPN'
+        except Exception as e:
+            print(f'[espn] {tour}: anche il ripiego KO ({e})', file=sys.stderr)
+            righe = []
     if len(righe) < 100:
         print(f'[web] {tour}: solo {len(righe)} righe, troppo poche: '
               f'NON sovrascrivo i dati esistenti', file=sys.stderr)
@@ -254,12 +362,15 @@ def aggiorna(tour):
             'aggiornato_il': quando,
             # La pagina dichiara la fonte vera: scriveva "API Tennis" anche
             # quando il dato arrivava da qui, ed era un'attribuzione falsa.
-            'fonte': 'Tennis Explorer',
+            # Ora puo' essere la primaria o il ripiego: scriviamo quella
+            # che ha davvero risposto.
+            'fonte': fonte,
             'righe': righe[:quante],
         }, ensure_ascii=False, indent=2))
     n1 = righe[0]
-    print(f'[web] {circuito}: {len(righe)} giocatori, n.1 {n1["player"]} '
-          f'({n1["points"]} punti). Scritti {tour} e {tour}-ext.', flush=True)
+    print(f'[web] {circuito}: {len(righe)} giocatori da {fonte}, '
+          f'n.1 {n1["player"]} ({n1["points"]} punti). '
+          f'Scritti {tour} e {tour}-ext.', flush=True)
     return True
 
 
