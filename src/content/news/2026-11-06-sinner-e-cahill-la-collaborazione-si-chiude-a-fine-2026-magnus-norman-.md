@@ -15,7 +15,7 @@ tag:
   - "cambio-allenatore"
   - "ATP"
 generato_il: "2026-11-06T17:01"
-pubblicato: true
+pubblicato: false
 ---
 
 Jannik Sinner cambia allenatore. Il 6 novembre 2026 il numero uno italiano ha annunciato la fine della collaborazione con il coach Darren Cahill al termine della stagione 2026. Dall'inizio di dicembre entrerà nel team tecnico Magnus Norman, che lavorerà al fianco di Simone Vagnozzi.

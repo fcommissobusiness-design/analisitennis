@@ -1,5 +1,5 @@
 ---
-nome: "W15 Sharm ElSheikh (ITF Women's World Tennis Tour)"
+nome: "W15 Sharm ElSheikh"
 slug_profilo: "w15-sharm-elsheikh-20-2026"
 anno: 2026
 citta: "Sharm el-Sheikh"

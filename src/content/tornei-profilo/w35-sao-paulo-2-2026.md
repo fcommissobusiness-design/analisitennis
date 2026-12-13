@@ -1,5 +1,5 @@
 ---
-nome: "ITF W35 São Paulo (2ª edizione 2026 del circuito ITF Women's World Tennis Tour; codice ITF w-itf-bra-2026-002)"
+nome: "W35 São Paulo (2ª edizione)"
 slug_profilo: "w35-sao-paulo-2-2026"
 anno: 2026
 citta: "São Paulo"

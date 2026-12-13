@@ -58,7 +58,7 @@ const faqSchema = faqItems.length ? {
   })),
 } : null;
 ---
-<Base titolo={`${d.titolo} - Guida al tennis - AnalisiTennis`} descrizione={d.descrizione} tipo="article">
+<Base titolo={`${d.titolo} - AnalisiTennis`} descrizione={d.descrizione} tipo="article">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   <div class="contenitore" style="padding-top: 24px;">

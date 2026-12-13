@@ -14,7 +14,7 @@ tag:
   - "Tennis Australia"
   - "Lasse Lempäinen"
 generato_il: "2026-12-04T07:25+01:00"
-pubblicato: true
+pubblicato: false
 ---
 
 Jannik Sinner è stato operato con successo al ginocchio destro il 24 novembre 2026 a Turku, in Finlandia. L'intervento, eseguito all'ospedale Pihlajalinna di Turku-Kupittaa dal chirurgo Lasse Lempäinen, specialista nella banda ileotibiale, ha riguardato proprio questa struttura. Tennis Australia ha confermato che il tennista azzurro salterà l'Australian Open 2027, in programma a gennaio.

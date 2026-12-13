@@ -309,7 +309,13 @@ def salva(art, v, item, data_iso):
     fonte_nome = normalizza(fonti[0]['nome']) if fonti else ''
     data_fatto = v.get('data_fatto') or item.get('date') or data_iso
     chiave = _chiave_notizia(cat, item.get('entities'), data_fatto)
-    slug = f"{data_fatto}-{_slugify(titolo)}"[:90]
+    # Il taglio secco a 90 caratteri spezzava a meta' parola e lasciava un
+    # trattino appeso: il 13/12 due URL finivano in "...magnus-norman-" e
+    # "...finals-2026-di-". Taglio all'ultimo trattino utile e poi ripulisco.
+    slug = f"{data_fatto}-{_slugify(titolo)}"
+    if len(slug) > 90:
+        slug = slug[:90].rsplit('-', 1)[0]
+    slug = slug.strip('-')
     tag = [normalizza(t) for t in (art.get('tag') or [])]
 
     fm = [

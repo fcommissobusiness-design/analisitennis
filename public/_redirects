@@ -24,3 +24,15 @@
 /news/2026-11-16-coppa-davis-forfait-shapovalov-e-davidovich-fokina-a-bologna              /news/2026-11-16-davidovich-fokina-salta-la-coppa-davis-al-suo-posto-merida                301
 /news/2026-11-16-davidovich-fokina-salta-la-coppa-davis-ce-merida                          /news/2026-11-16-davidovich-fokina-salta-la-coppa-davis-al-suo-posto-merida                301
 /news/2026-11-24-la-cechia-batte-il-canada-2-0-e-vola-in-semifinale-di-davis-cup           /news/2026-11-24-cechia-in-semifinale-di-davis-lehecka-e-machac-battono-il-canada          301
+
+# Dedup news doppioni stesso evento (13/12): tre eventi che il giro del 03/12
+# non aveva coperto. Tre articoli sullo stesso cambio di allenatore di Sinner,
+# tre sull'ingaggio di Ferrero da parte di Shelton, due sull'operazione al
+# ginocchio: tutti vivi e tutti in sitemap. Resta la versione piu' estesa con
+# fonte primaria, le altre ci puntano.
+/news/2026-11-06-sinner-cambia-allenatore-cahill-lascia-arriva-norman                                /news/2026-11-06-sinner-cambia-staff-via-cahill-arriva-magnus-norman                                 301
+/news/2026-11-06-sinner-e-cahill-la-collaborazione-si-chiude-a-fine-2026-magnus-norman-              /news/2026-11-06-sinner-cambia-staff-via-cahill-arriva-magnus-norman                                 301
+/news/2026-11-01-ben-shelton-ingaggia-ferrero-nel-suo-staff-tecnico                                  /news/2026-11-01-ben-shelton-juan-carlos-ferrero-entra-nel-suo-team-tecnico                          301
+/news/2026-11-01-ben-shelton-ingaggia-juan-carlos-ferrero-per-il-2027                                /news/2026-11-01-ben-shelton-juan-carlos-ferrero-entra-nel-suo-team-tecnico                          301
+/news/2026-11-24-sinner-operato-al-ginocchio-saltera-laustralian-open-2027                           /news/2026-11-24-sinner-operato-al-ginocchio-saltera-gli-australian-open-2027                        301
+/news/2026-11-04-cobolli-si-qualifica-per-la-prima-volta-alle-nitto-atp-finals-2026-di-   /news/2026-11-04-cobolli-si-qualifica-per-la-prima-volta-alle-nitto-atp-finals-2026   301

@@ -25,6 +25,20 @@ const articoli = tutti
     a.data.torneo.localeCompare(b.data.torneo, 'it'));
 
 const site = 'https://analisitennis.it';
+
+// Stesso presidio di oggi.astro, che qui mancava. La pagina mostra l'ultima
+// giornata presente in archivio: nel caso normale e' oggi, e dire "pronostici
+// di oggi" e' corretto. Se la pipeline dei pronostici e' ferma, quella
+// giornata resta nel passato e la pagina dichiara una freschezza che non ha.
+// Succedeva dal 06/12/2026 (API palinsesto non pagata): il 13/12 il title
+// live diceva "Pronostici tennis oggi sabato 5 dicembre 2026", cioe' "oggi"
+// e una data di otto giorni prima nella stessa riga, e l'intro prometteva
+// match "in programma" che erano gia' giocati. Quando la giornata e' passata
+// il titolo e il testo lo dicono, e tornano da soli appena riparte la Fase B.
+const _oggiISO = (import.meta.env.ANALISITENNIS_OGGI || '').trim()
+  || new Date().toISOString().split('T')[0];
+const giornataPassata = Boolean(latestDate) && latestDate < _oggiISO;
+
 const dataLocale = latestDate ? new Date(latestDate).toLocaleDateString('it-IT', {
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
 }) : '';
@@ -59,20 +73,24 @@ const itemList = {
 };
 ---
 <Base
-  titolo={`Pronostici tennis oggi ${dataLocale} - ATP, WTA e Challenger - AnalisiTennis`}
-  descrizione={`I pronostici di tennis di ${dataLocale}: per ogni match favorito e probabilità di vittoria stimata dalla Redazione AnalisiTennis, con analisi di scontri diretti, forma e superficie. Niente quote, solo numeri.`}
+  titolo={giornataPassata
+    ? `Ultimi pronostici pubblicati - Tennis, ${dataLocale} - AnalisiTennis`
+    : `Pronostici tennis oggi ${dataLocale} - ATP, WTA e Challenger - AnalisiTennis`}
+  descrizione={giornataPassata
+    ? `L'ultima giornata di pronostici pubblicata da AnalisiTennis, ${dataLocale}: per ogni match il favorito e la probabilità di vittoria stimata, con scontri diretti, forma e superficie. Niente quote, solo numeri.`
+    : `I pronostici di tennis di ${dataLocale}: per ogni match favorito e probabilità di vittoria stimata dalla Redazione AnalisiTennis, con analisi di scontri diretti, forma e superficie. Niente quote, solo numeri.`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(itemList)} />
 
   <div class="contenitore" style="padding-top: 32px;">
-    <Breadcrumbs items={[{ nome: 'Home', url: '/' }, { nome: 'Pronostici di oggi' }]} />
+    <Breadcrumbs items={[{ nome: 'Home', url: '/' }, { nome: giornataPassata ? 'Pronostici' : 'Pronostici di oggi' }]} />
   </div>
 
   <section class="homepage-hero" style="padding-top: 10px;">
     <div class="contenitore">
       <div class="articolo-eyebrow" style="justify-content: center; display: flex;">{dataLocale}</div>
-      <h1>Pronostici tennis di oggi</h1>
-      <p>Per ogni match in programma, il favorito e la nostra probabilità di vittoria, calcolata sui dati: scontri diretti, forma, superficie. Il tennis letto nei numeri, non quote.</p>
+      <h1>{giornataPassata ? 'Gli ultimi pronostici pubblicati' : 'Pronostici tennis di oggi'}</h1>
+      <p>Per ogni match {giornataPassata ? 'di quella giornata' : 'in programma'}, il favorito e la nostra probabilità di vittoria, calcolata sui dati: scontri diretti, forma, superficie. Il tennis letto nei numeri, non nelle quote.</p>
     </div>
   </section>
 

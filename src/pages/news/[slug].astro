@@ -49,7 +49,7 @@ const schema = {
   ...(d.fonte_url ? { citation: { '@type': 'CreativeWork', name: d.fonte_nome || 'Fonte', url: d.fonte_url } } : {}),
 };
 ---
-<Base titolo={`${d.titolo} - News - AnalisiTennis`} descrizione={d.sommario} tipo="article">
+<Base titolo={`${d.titolo} - AnalisiTennis`} descrizione={d.sommario} tipo="article">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <div class="contenitore" style="padding-top: 24px;">

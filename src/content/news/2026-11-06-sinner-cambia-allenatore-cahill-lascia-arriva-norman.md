@@ -14,7 +14,7 @@ tag:
   - "Simone Vagnozzi"
   - "cambio allenatore"
 generato_il: "2026-11-28T07:33+01:00"
-pubblicato: true
+pubblicato: false
 ---
 
 Jannik Sinner ha annunciato la fine della collaborazione con Darren Cahill a partire dalla stagione 2027. Al suo posto entra nel team lo svedese Magnus Norman, che lavorerà al fianco di Simone Vagnozzi, confermato come coach principale.

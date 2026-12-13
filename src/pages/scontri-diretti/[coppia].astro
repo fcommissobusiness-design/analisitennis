@@ -158,7 +158,7 @@ const eventsSchema = {
 };
 ---
 <Base
-  titolo={`${d.p1} vs ${d.p2}: scontri diretti, bilancio ${d.bilancio.p1}-${d.bilancio.p2} e tutti i precedenti`}
+  titolo={`${d.p1} vs ${d.p2}: scontri diretti e bilancio ${d.bilancio.p1}-${d.bilancio.p2}`}
   descrizione={`Scontri diretti tra ${d.p1} e ${d.p2}: bilancio ${d.bilancio.p1}-${d.bilancio.p2}, ${totale} ${totale === 1 ? 'precedente' : 'precedenti'} con date, tornei e risultati.${narrativa ? ' ' + narrativa : ''}`.slice(0, 160)}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

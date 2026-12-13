@@ -14,7 +14,7 @@ tag:
   - "cambio allenatore"
   - "ATP"
 generato_il: "2026-12-04T07:11+01:00"
-pubblicato: true
+pubblicato: false
 ---
 
 Ben Shelton ha annunciato l'ingaggio di Juan Carlos Ferrero nel proprio staff tecnico a partire dalla stagione 2027. L'annuncio è stato dato dallo stesso Shelton e da Ferrero sui social domenica 1 novembre 2026. Lo spagnolo si aggiunge al team e non sostituisce Bryan Shelton, padre di Ben, che resta nello staff.

@@ -96,7 +96,7 @@ const eyebrowCategoria = {
   altro: 'Record',
 }[d.categoria] || 'Record';
 ---
-<Base titolo={`${d.titolo} - Record e primati del tennis - AnalisiTennis`} descrizione={d.descrizione} tipo="article">
+<Base titolo={`${d.titolo} - AnalisiTennis`} descrizione={d.descrizione} tipo="article">
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   {listSchema && <script type="application/ld+json" set:html={JSON.stringify(listSchema)} />}
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}

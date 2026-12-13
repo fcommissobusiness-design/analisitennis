@@ -1,5 +1,5 @@
 ---
-nome: "W15 Monastir (ITF Women's World Tennis Tour, evento settimanale da $15.000)"
+nome: "W15 Monastir"
 slug_profilo: "w15-monastir-32-2026"
 anno: 2026
 citta: "Monastir"

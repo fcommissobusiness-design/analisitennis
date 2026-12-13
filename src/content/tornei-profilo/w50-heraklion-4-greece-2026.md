@@ -1,5 +1,5 @@
 ---
-nome: "W50 Heraklion (ITF Women's World Tennis Tour)"
+nome: "W50 Heraklion"
 slug_profilo: "w50-heraklion-4-greece-2026"
 anno: 2026
 citta: "Heraklion (Hersonissos, Creta)"

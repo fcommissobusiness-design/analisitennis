@@ -14,7 +14,7 @@ tag:
   - "Carlos Alcaraz"
   - "cambio-allenatore"
 generato_il: "2026-11-28T07:28+01:00"
-pubblicato: true
+pubblicato: false
 ---
 
 Ben Shelton ha aggiunto Juan Carlos Ferrero al proprio staff tecnico in vista della stagione 2027. Lo spagnolo lavorerà al fianco di Bryan Shelton, padre e storico allenatore di Ben, che resta nel team. La notizia è stata diffusa il 1° novembre 2026 ed è stata poi confermata dallo stesso Shelton sui social e da Ferrero su Instagram.
