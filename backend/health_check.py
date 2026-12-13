@@ -17,10 +17,12 @@ Cosa verifica:
       Cloudflare Builds puo' metterci 1-3 min dopo il push)
 
 Uso:
-  python3 health_check.py [--sample URL1 URL2 ...] [--wait 120] [--json]
+  python3 health_check.py [--sample URL1 URL2 ...] [--commit SHA] [--wait 120] [--json]
 
 Flag:
   --wait N   attende fino a N secondi perche' il deploy arrivi (default 120)
+  --commit S attende che /version.txt live sia S prima di campionare: senza
+             questo il campionamento parte mentre e' live la versione vecchia
   --sample   URL da campionare (es. articoli appena pushati)
   --json     output JSON
 
@@ -61,6 +63,31 @@ def _wait_for(url: str, max_wait: int) -> int:
         time.sleep(delay)
         delay = min(delay + 5, 20)
     return code
+
+
+def _wait_for_commit(sha: str, max_wait: int) -> tuple[bool, str]:
+    """Attende che /version.txt live riporti lo SHA atteso.
+
+    Perche' serve: la homepage risponde 200 anche mentre e' ancora live la
+    versione PRECEDENTE, quindi aspettare "homepage 200" non dice nulla sul
+    deploy appena pushato. Risultato: il campionamento partiva troppo presto e
+    un articolo appena pubblicato tornava 404 pur essendo sano. Falso allarme
+    in 6 run su 12 (dicembre 2026), e un allarme che grida al lupo ogni due
+    giorni e' peggio di nessun allarme: nasconde quelli veri.
+    version.txt lo scrive scripts/stamp-version.mjs col commit buildato.
+    """
+    deadline = time.time() + max_wait
+    delay = 10
+    visto = '?'
+    while time.time() < deadline:
+        code, body = _get(SITE + '/version.txt', timeout=10)
+        if code == 200:
+            visto = body.strip()
+            if visto == sha:
+                return (True, visto)
+        time.sleep(delay)
+        delay = min(delay + 5, 30)
+    return (False, visto)
 
 
 def check_seo() -> list[tuple[str, str]]:
@@ -125,17 +152,32 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--sample', nargs='*', default=[], help='URL da campionare post-deploy')
     ap.add_argument('--wait', type=int, default=120, help='Secondi di attesa deploy (default 120)')
+    ap.add_argument('--commit', default='', help='SHA atteso su /version.txt: attende il deploy di QUESTO commit')
     ap.add_argument('--json', action='store_true')
     args = ap.parse_args()
 
-    # Attendi homepage prima di tutto (= deploy partito)
-    if args.wait:
+    # Attendi il DEPLOY DEL COMMIT ATTESO, non un generico "homepage 200":
+    # la home risponde 200 anche servendo ancora la versione precedente.
+    results = []
+    deploy_ok = True
+    if args.commit:
+        deploy_ok, visto = _wait_for_commit(args.commit, args.wait)
+        if deploy_ok:
+            results.append(('PASS', f'deploy live: {args.commit[:7]}'))
+        else:
+            results.append(('WARN', f'deploy non ancora live dopo {args.wait}s: '
+                                    f'atteso {args.commit[:7]}, live {visto[:7]}'))
+    elif args.wait:
         _wait_for(SITE + '/', args.wait)
 
-    results = []
     results += check_seo()
     results += check_geo()
-    results += check_samples(args.sample, max_wait=max(60, args.wait))
+    if deploy_ok:
+        results += check_samples(args.sample, max_wait=max(60, args.wait))
+    elif args.sample:
+        # Campionare ora darebbe 404 per il deploy in ritardo, non per un
+        # difetto delle pagine: la causa e' gia' riportata una volta sopra.
+        results.append(('WARN', f'{len(args.sample)} URL non campionati: deploy in ritardo'))
 
     fails = sum(1 for lvl, _ in results if lvl == 'FAIL')
     warns = sum(1 for lvl, _ in results if lvl == 'WARN')

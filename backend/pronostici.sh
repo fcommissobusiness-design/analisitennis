@@ -355,7 +355,7 @@ for slug in "${PUBBLICATI[@]:0:3}"; do
 done
 
 if [ ${#SAMPLE[@]} -gt 0 ]; then
-    python3 "$BACKEND/health_check.py" --wait 180 --sample "${SAMPLE[@]}" 2>&1 | tee -a "$LOG" || true
+    python3 "$BACKEND/health_check.py" --wait 420 --commit "$(git -C "$REPO" rev-parse HEAD)" --sample "${SAMPLE[@]}" 2>&1 | tee -a "$LOG" || true
 else
     python3 "$BACKEND/health_check.py" --wait 60 2>&1 | tee -a "$LOG" || true
 fi

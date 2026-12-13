@@ -302,7 +302,7 @@ fi
 
 # Attendi fino a 180s che il deploy piu' recente sia raggiungibile
 if [ ${#SAMPLE[@]} -gt 0 ]; then
-    python3 "$BACKEND/health_check.py" --wait 180 --sample "${SAMPLE[@]}" 2>&1 | tee -a "$LOG"
+    python3 "$BACKEND/health_check.py" --wait 420 --commit "$(git -C "$REPO" rev-parse HEAD)" --sample "${SAMPLE[@]}" 2>&1 | tee -a "$LOG"
 else
     python3 "$BACKEND/health_check.py" --wait 90 2>&1 | tee -a "$LOG"
 fi
