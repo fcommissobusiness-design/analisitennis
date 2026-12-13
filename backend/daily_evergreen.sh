@@ -127,7 +127,7 @@ Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>" 2>&1 | tee -a "$LOG"
 
     # 4. push con retry (fino a 5 tentativi, non blocca la Fase A se fallisce)
     local tries=0
-    until git push origin main 2>&1 | tee -a "$LOG"; do
+    until { git push origin main 2>&1 | tee -a "$LOG"; [ "${PIPESTATUS[0]}" -eq 0 ]; }; do
         tries=$(( tries + 1 ))
         if (( tries >= 5 )); then
             log "[$label] push fallito 5 volte. Lascio il commit locale e proseguo."
@@ -156,6 +156,8 @@ cd "$BACKEND"
 # 1a. fetch palinsesto (asset backend, non pubblica)
 # NB: con la pipe il codice d'uscita e' quello di tee (sempre 0), quindi va
 # letto PIPESTATUS, altrimenti un fallimento dell'API passa inosservato.
+# Vale per OGNI blocco qui sotto: il pattern '| tee ... || log WARN' non
+# scatta mai. Verificato il 13/12/2026, prima che Tennis Explorer chiuda.
 API_KO=0
 python3 fetch_fixtures.py "$OGGI" 2>&1 | tee -a "$LOG"
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then
@@ -164,13 +166,22 @@ if [ "${PIPESTATUS[0]}" -ne 0 ]; then
 fi
 
 # 1b. classifiche ATP/WTA
-python3 fetch_standings.py 2>&1 | tee -a "$LOG" || log "WARN fetch_standings"
+python3 fetch_standings.py 2>&1 | tee -a "$LOG"
+if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+    log "WARN fetch_standings: classifiche ATP/WTA NON aggiornate. Il sito pubblichera' il dato vecchio."
+fi
 
 # 1c. H2H scontri diretti
-python3 fetch_h2h.py 2>&1 | tee -a "$LOG" || log "WARN fetch_h2h"
+python3 fetch_h2h.py 2>&1 | tee -a "$LOG"
+if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+    log "WARN fetch_h2h: scontri diretti NON aggiornati. Il sito pubblichera' il dato vecchio."
+fi
 
 # 1d. name-map
-python3 export_name_map.py 2>&1 | tee -a "$LOG" || log "WARN export_name_map"
+python3 export_name_map.py 2>&1 | tee -a "$LOG"
+if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+    log "WARN export_name_map: name-map NON rigenerata. Il sito pubblichera' il dato vecchio."
+fi
 
 # 1e. audit fatti incrociato (report, non pubblica)
 python3 audit_fatti.py 2>&1 | tee -a "$LOG" || true
