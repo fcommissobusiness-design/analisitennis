@@ -129,7 +129,11 @@ const agg = data.aggiornato_il
   .classifica .trend-same { color: var(--testo-secondario, #b2b8c0); }
   .classifica .trend-nd { color: transparent; }
   .classifica .c-pt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-  .classifica .c-gioc a { color: var(--verde, #2a7f3e); text-decoration: none; font-weight: 600; }
+  /* Il link col nome era alto 19px su 94 righe: su telefono l'area da
+     toccare era la sola riga di testo, non la cella. display:block +
+     padding verticale la porta all'altezza della riga, senza cambiare
+     nulla di visibile. */
+  .classifica .c-gioc a { display: block; padding: 6px 0; margin: -6px 0; color: var(--verde, #2a7f3e); text-decoration: none; font-weight: 600; }
   .classifica .c-gioc a:hover { text-decoration: underline; }
   .classifica tbody tr:hover { background: var(--sfondo, #f9f9f7); }
   @media (max-width: 560px) { .classifica .c-naz { display: none; } }

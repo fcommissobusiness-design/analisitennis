@@ -78,7 +78,17 @@ const _conPrep = (iso) => {
   return `${g === 8 || g === 11 ? "all'" : 'al '}${_dataIt(iso)}`;
 };
 const dataCorrente = _conPrep(data.aggiornato_il);
-const dataRif = movimenti ? _dataIt(`${movimenti.data}T12:00:00`) : null;
+// "vetta a Alexander Zverev" vuole la d eufonica davanti alla stessa
+// vocale: "ad Alexander". Davanti a vocale diversa ("a Elena") resta a.
+const aNome = (n) => (n && /^[aA]/.test(n) ? 'ad ' : 'a ') + n;
+// Stessa elisione per la data di riferimento: diceva "e quella di 4
+// dicembre", che in italiano non si dice. Vuole l'articolo: "del 4
+// dicembre", "dell'8 dicembre", "dell'11 dicembre".
+const _conPrepDel = (iso) => {
+  const g = new Date(iso).getDate();
+  return `${g === 8 || g === 11 ? "dell'" : 'del '}${_dataIt(iso)}`;
+};
+const dataRif = movimenti ? _conPrepDel(`${movimenti.data}T12:00:00`) : null;
 
 const recordNumeroUno = (await getCollection('record', ({ data }) =>
   data.pubblicato !== false && data.categoria === 'numero-uno' && data.ambito === 'wta'))
@@ -86,7 +96,7 @@ const recordNumeroUno = (await getCollection('record', ({ data }) =>
 ---
 <Base
   titolo={`Classifica WTA${dataIt ? ' ' + dataIt : ''}: top 100 e punti aggiornati`}
-  descrizione={`Ranking WTA aggiornato${dataIt ? ' al ' + dataIt : ''}: la top 100 del tennis femminile con punti, nazionalità e vetta a ${data.righe[0]?.player}. Dati freschi, nessun ritardo.`}
+  descrizione={`Ranking WTA aggiornato${dataIt ? ' al ' + dataIt : ''}: la top 100 del tennis femminile con punti, nazionalità e vetta ${aNome(data.righe[0]?.player)}. Dati freschi, nessun ritardo.`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faq)} />
   <div class="contenitore" style="padding-top: 32px;">
@@ -111,7 +121,7 @@ const recordNumeroUno = (await getCollection('record', ({ data }) =>
           <section class="movimenti">
             <h2>Chi sale e chi scende questa settimana</h2>
             <p class="mov-sommario">
-              Confronto fra la classifica aggiornata {dataCorrente} e quella di {dataRif}, su {movimenti.confrontati} giocatori
+              Confronto fra la classifica aggiornata {dataCorrente} e quella {dataRif}, su {movimenti.confrontati} giocatori
               presenti in entrambe. Le posizioni sono calcolate dalla redazione sulle classifiche archiviate
               giorno per giorno.
             </p>
