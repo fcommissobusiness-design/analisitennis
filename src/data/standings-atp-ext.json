@@ -1,6 +1,6 @@
 {
   "circuito": "ATP",
-  "aggiornato_il": "2026-12-11T22:17",
+  "aggiornato_il": "2026-12-13T09:54",
   "fonte": "Tennis Explorer",
   "righe": [
     {
@@ -743,7 +743,7 @@
       "player": "Jesper de Jong",
       "points": "575",
       "country": "Netherlands",
-      "movement": "new"
+      "movement": "same"
     },
     {
       "place": 107,
