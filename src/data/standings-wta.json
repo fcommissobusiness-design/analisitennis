@@ -1,6 +1,6 @@
 {
   "circuito": "WTA",
-  "aggiornato_il": "2026-12-13T09:54",
+  "aggiornato_il": "2026-12-14T21:28",
   "fonte": "Tennis Explorer",
   "righe": [
     {
@@ -306,31 +306,31 @@
     },
     {
       "place": 44,
-      "player": "Cristina Bucșa",
-      "points": "1176",
-      "country": "Spain",
-      "movement": "same"
-    },
-    {
-      "place": 45,
       "player": "Hailey Baptiste",
       "points": "1153",
       "country": "USA",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 46,
+      "place": 45,
       "player": "Kateřina Siniaková",
       "points": "1143",
       "country": "Czech Republic",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 47,
+      "place": 46,
       "player": "Kimberly Birrell",
       "points": "1137",
       "country": "Australia",
-      "movement": "same"
+      "movement": "up"
+    },
+    {
+      "place": 47,
+      "player": "Cristina Bucșa",
+      "points": "1137",
+      "country": "Spain",
+      "movement": "down"
     },
     {
       "place": 48,
@@ -348,17 +348,17 @@
     },
     {
       "place": 50,
-      "player": "Sonay Kartal",
-      "points": "1124",
-      "country": "Great Britain",
-      "movement": "same"
-    },
-    {
-      "place": 51,
       "player": "Magdalena Fręch",
       "points": "1110",
       "country": "Poland",
-      "movement": "same"
+      "movement": "up"
+    },
+    {
+      "place": 51,
+      "player": "Sonay Kartal",
+      "points": "1109",
+      "country": "Great Britain",
+      "movement": "down"
     },
     {
       "place": 52,
@@ -383,80 +383,80 @@
     },
     {
       "place": 55,
-      "player": "Anhelina Kalinina",
-      "points": "1087",
-      "country": "Ukraine",
-      "movement": "same"
-    },
-    {
-      "place": 56,
       "player": "Paula Badosa",
       "points": "1076",
       "country": "Spain",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 57,
+      "place": 56,
       "player": "Clara Tauson",
       "points": "1074",
       "country": "Denmark",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 58,
+      "place": 57,
       "player": "Alycia Parks",
       "points": "1064",
       "country": "USA",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 59,
+      "place": 58,
       "player": "Kamilla Rakhimova",
       "points": "1059",
       "country": "Uzbekistan",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 60,
+      "place": 59,
       "player": "Janice Tjen",
       "points": "1033",
       "country": "Indonesia",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 61,
+      "place": 60,
       "player": "Zeynep Sönmez",
       "points": "1011",
       "country": "Turkey",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 62,
+      "place": 61,
       "player": "Yulia Putintseva",
       "points": "1000",
       "country": "Kazakhstan",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 63,
+      "place": 62,
       "player": "Lanlana Tararudee",
       "points": "1000",
       "country": "Thailand",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 64,
+      "place": 63,
       "player": "Caty McNally",
       "points": "999",
       "country": "USA",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 65,
+      "place": 64,
       "player": "Tatjana Maria",
       "points": "996",
       "country": "Germany",
-      "movement": "same"
+      "movement": "up"
+    },
+    {
+      "place": 65,
+      "player": "Anhelina Kalinina",
+      "points": "992",
+      "country": "Ukraine",
+      "movement": "down"
     },
     {
       "place": 66,
@@ -579,17 +579,17 @@
     },
     {
       "place": 83,
-      "player": "Antonia Ružić",
-      "points": "867",
-      "country": "Croatia",
-      "movement": "same"
-    },
-    {
-      "place": 84,
       "player": "Alina Charaeva",
       "points": "859",
       "country": "Armenia",
-      "movement": "same"
+      "movement": "up"
+    },
+    {
+      "place": 84,
+      "player": "Antonia Ružić",
+      "points": "855",
+      "country": "Croatia",
+      "movement": "down"
     },
     {
       "place": 85,
@@ -670,38 +670,38 @@
     },
     {
       "place": 96,
-      "player": "Fiona Ferro",
-      "points": "782",
-      "country": "France",
-      "movement": "same"
-    },
-    {
-      "place": 97,
       "player": "Francesca Jones",
       "points": "778",
       "country": "Great Britain",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 98,
+      "place": 97,
       "player": "Anna Blinkova",
       "points": "776",
       "country": "France",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 99,
+      "place": 98,
       "player": "Anastasia Zakharova",
       "points": "772",
       "country": "Russia",
-      "movement": "same"
+      "movement": "up"
     },
     {
-      "place": 100,
+      "place": 99,
       "player": "Dayana Yastremska",
       "points": "770",
       "country": "Ukraine",
-      "movement": "same"
+      "movement": "up"
+    },
+    {
+      "place": 100,
+      "player": "Jéssica Bouzas Maneiro",
+      "points": "769",
+      "country": "Spain",
+      "movement": "up"
     }
   ]
 }
