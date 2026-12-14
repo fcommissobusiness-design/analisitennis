@@ -345,7 +345,12 @@ log "[BLOCCO 5] tetto=$BACKFILL_MAX profili nuovi, budget=$BACKFILL_BUDGET_MIN m
 # non scatta mai e il Blocco 5 blocca il passaggio ai pronostici. Qui lo
 # uccidiamo a budget+5 min a prescindere, cosi' la Fase A termina sempre.
 BACKFILL_HARD_SEC=$(( (BACKFILL_BUDGET_MIN + 5) * 60 ))
-python3 generate_profiles.py backfill >>"$LOG" 2>&1 &
+# -u OBBLIGATORIO: con stdout rediretto su file Python bufferizza a blocchi,
+# e il guardiano qui sotto uccide il processo PER PROGETTO. Un kill butta via
+# il buffer: il 14/12 il log ha registrato 2 profili su 7 pubblicati, perdendo
+# il verdetto del gate sugli altri 5. Provato: senza -u un processo ucciso
+# perde il 100% delle righe in buffer, con -u le perde tutte e zero.
+python3 -u generate_profiles.py backfill >>"$LOG" 2>&1 &
 BF_PID=$!
 ( sleep "$BACKFILL_HARD_SEC"; kill -TERM "$BF_PID" 2>/dev/null; sleep 10; kill -KILL "$BF_PID" 2>/dev/null ) &
 BF_WD=$!
