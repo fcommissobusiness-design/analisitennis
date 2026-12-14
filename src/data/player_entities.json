@@ -883,6 +883,15 @@
 "wikidata": "Q27537235",
 "wikipedia": "https://it.wikipedia.org/wiki/Caty_McNally"
 },
+"christopher-oconnell": {
+"image": "File:O'Connell RG21 (13) (51376328688).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q28151675",
+"https://it.wikipedia.org/wiki/Christopher_O%27Connell"
+],
+"wikidata": "Q28151675",
+"wikipedia": "https://it.wikipedia.org/wiki/Christopher_O%27Connell"
+},
 "clara-tauson": {
 "image": "File:Tauson WMQ23 (53061681066) cropped.jpg",
 "sameAs": [
@@ -3674,6 +3683,16 @@
 "wikidata": "Q57192958",
 "wikipedia": "https://it.wikipedia.org/wiki/Sinja_Kraus"
 },
+"sloane-a-stephens": {
+"image": "File:2017 Citi Open Tennis Sloane Stephens (36261045461) (cropped).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q54670",
+"https://it.wikipedia.org/wiki/Sloane_Stephens",
+"https://sloanestephens.com/"
+],
+"wikidata": "Q54670",
+"wikipedia": "https://it.wikipedia.org/wiki/Sloane_Stephens"
+},
 "solana-sierra": {
 "image": "File:Solana Sierra (2024 US Open) 01.jpg",
 "sameAs": [
@@ -4084,6 +4103,15 @@
 ],
 "wikidata": "Q29628209",
 "wikipedia": "https://it.wikipedia.org/wiki/Yannick_Hanfmann"
+},
+"yibing-wu": {
+"image": "File:Wu Yibing (Roland Garros 2023) 01 (cropped 2).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q28137186",
+"https://it.wikipedia.org/wiki/Wu_Yibing"
+],
+"wikidata": "Q28137186",
+"wikipedia": "https://it.wikipedia.org/wiki/Wu_Yibing"
 },
 "yulia-putintseva": {
 "image": "File:Putintseva RG22 (45) (52143028257).jpg",
