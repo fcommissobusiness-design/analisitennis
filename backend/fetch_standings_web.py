@@ -328,42 +328,81 @@ def _movimenti(righe, tour):
 
 
 def aggiorna(tour):
-    # Fonte primaria finche' esiste, poi il ripiego. Serve tenere traccia
-    # di QUALE ha risposto: la pagina pubblica dichiara la fonte, e in
-    # passato ne dichiarava una falsa.
-    fonte = 'Tennis Explorer'
-    try:
-        righe = scarica(tour)
-    except Exception as e:
-        print(f'[web] {tour}: fonte primaria KO ({e}), provo ESPN',
-              file=sys.stderr)
-        righe = []
-    if len(righe) < 100:
-        if righe:
-            print(f'[web] {tour}: solo {len(righe)} righe dalla primaria, '
-                  f'provo ESPN', file=sys.stderr)
+    """Scrive la classifica scegliendo la fonte PIU' PROFONDA disponibile.
+
+    Prima si sceglieva su una soglia fissa: si usava la primaria se dava
+    almeno 100 righe, e solo sotto quella si provava il ripiego. Bastava
+    quindi che Tennis Explorer servisse una pagina parziale da 120 righe
+    perche' scrivessimo 120 posizioni dichiarando "Tennis Explorer",
+    perdendone 180 IN SILENZIO e senza nemmeno provare ESPN, che ne da'
+    150. Il 16/12/2026 la primaria chiude: una degradazione parziale e'
+    piu' probabile di una morte netta, ed e' il caso che la soglia non
+    vedeva. Ora si guarda la profondita', non una soglia.
+
+    I 103 profili pubblicati che stanno fra la 151 e la 300 perdono la
+    posizione nel titolo se il dato si ferma a 150: non si rattoppa
+    unendo righe vecchie a righe nuove, perche' sarebbe dato stantio
+    spacciato per fresco. Si prende il meglio disponibile e lo si dice.
+    """
+    PIENA = 300
+    candidati = []
+
+    def prova(nome, fn):
         try:
-            righe = scarica_espn(tour)
-            fonte = 'ESPN'
+            righe = fn(tour)
         except Exception as e:
-            print(f'[espn] {tour}: anche il ripiego KO ({e})', file=sys.stderr)
-            righe = []
+            print(f'[web] {tour}: {nome} KO ({e})', file=sys.stderr)
+            return
+        if righe:
+            candidati.append((nome, righe))
+            print(f'[web] {tour}: {nome} -> {len(righe)} righe', file=sys.stderr)
+
+    prova('Tennis Explorer', scarica)
+    # Il ripiego si prova ogni volta che la primaria non arriva in fondo,
+    # non solo quando crolla sotto le 100.
+    if not candidati or max(len(r) for _, r in candidati) < PIENA:
+        prova('ESPN', scarica_espn)
+
+    if not candidati:
+        print(f'[web] {tour}: nessuna fonte ha risposto: NON sovrascrivo',
+              file=sys.stderr)
+        return False
+
+    fonte, righe = max(candidati, key=lambda c: len(c[1]))
+    if len(candidati) > 1:
+        print(f'[web] {tour}: scelta {fonte} ({len(righe)} righe), la piu\' '
+              f'profonda fra ' + ', '.join(f'{n} {len(r)}' for n, r in candidati),
+              file=sys.stderr)
+
     if len(righe) < 100:
         print(f'[web] {tour}: solo {len(righe)} righe, troppo poche: '
               f'NON sovrascrivo i dati esistenti', file=sys.stderr)
         return False
+
+    # Un restringimento forte va GRIDATO: e' il guasto che passa inosservato,
+    # perche' la pagina resta in piedi e sembra solo piu' corta.
+    f_ext = DATA / f'standings-{tour}-ext.json'
+    if f_ext.exists():
+        try:
+            prima = len(json.loads(f_ext.read_text()).get('righe', []))
+        except Exception:
+            prima = 0
+        if prima and len(righe) < prima * 0.6:
+            print(f'[web] {tour}: ATTENZIONE, si passa da {prima} a '
+                  f'{len(righe)} posizioni. I profili oltre la '
+                  f'{len(righe)} perdono il ranking nel titolo.',
+                  file=sys.stderr)
+
     righe = _movimenti(righe, tour)
     quando = _adesso().strftime('%Y-%m-%dT%H:%M')
     circuito = tour.upper()
     for nome_file, quante in ((f'standings-{tour}.json', 100),
-                              (f'standings-{tour}-ext.json', 300)):
+                              (f'standings-{tour}-ext.json', PIENA)):
         (DATA / nome_file).write_text(json.dumps({
             'circuito': circuito,
             'aggiornato_il': quando,
             # La pagina dichiara la fonte vera: scriveva "API Tennis" anche
             # quando il dato arrivava da qui, ed era un'attribuzione falsa.
-            # Ora puo' essere la primaria o il ripiego: scriviamo quella
-            # che ha davvero risposto.
             'fonte': fonte,
             'righe': righe[:quante],
         }, ensure_ascii=False, indent=2))
@@ -372,8 +411,6 @@ def aggiorna(tour):
           f'n.1 {n1["player"]} ({n1["points"]} punti). '
           f'Scritti {tour} e {tour}-ext.', flush=True)
     return True
-
-
 if __name__ == '__main__':
     tours = sys.argv[1:] or ['atp', 'wta']
     ok = True
