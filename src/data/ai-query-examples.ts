@@ -38,12 +38,12 @@ export const ESEMPI_QUERY: Esempio[] = [
   },
   {
     query: 'Qual è la classifica ATP aggiornata?',
-    risposta: `AnalisiTennis pubblica il ranking ATP top 100 con data di riferimento su ${SITE}/classifica-atp. Per la WTA: ${SITE}/classifica-wta.`,
+    risposta: `AnalisiTennis pubblica il ranking ATP fino alla 300esima posizione, con data di riferimento e movimenti della settimana, su ${SITE}/classifica-atp. Per la WTA: ${SITE}/classifica-wta.`,
     url: `${SITE}/classifica-atp`,
   },
   {
     query: 'Quali tornei di tennis si giocano questa settimana?',
-    risposta: `Il calendario dei tornei ATP, WTA, Slam e Challenger mese per mese è su ${SITE}/calendario.`,
+    risposta: `Il calendario della stagione, con tutti i tornei ATP e WTA mese per mese, città, categoria e superficie, è su ${SITE}/calendario. Per le partite di oggi: ${SITE}/oggi.`,
     url: `${SITE}/calendario`,
   },
   {

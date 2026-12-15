@@ -128,6 +128,12 @@ const mesi = [...perMese.values()].sort((a, b) => b.ord - a.ord);
 // e' esattamente la distinzione che chi cerca "australian open 2027 date"
 // non trova spiegata quasi da nessuna parte.
 const faq = {
+  // NIENTE notizie datate qui dentro. Una voce "Sinner gioca gli Australian
+  // Open ${stagione}?" con la risposta scritta a mano si sarebbe rigirata da
+  // sola: la domanda prende l'anno dalla stagione, quindi a dicembre 2027
+  // avrebbe chiesto del 2028 servendo la risposta del 2027. E' la stessa
+  // trappola dell'anno nel title che questa pagina e' nata per chiudere.
+  // Le notizie stanno in /news, con la loro data.
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
@@ -145,11 +151,6 @@ const faq = {
       '@type': 'Question',
       name: `Quali sono le date degli Slam ${stagione}?`,
       acceptedAnswer: { '@type': 'Answer', text: `Australian Open: tabellone principale dal 17 al 31 gennaio; ` + slam.filter(t => !/australian/i.test(t.nome)).map(t => `${nomeIt(t.nome)}: dalla settimana del ${t.giorno} ${MESI_MIN[t.mese - 1]}, due settimane`).join('; ') + '.' }
-    },
-    {
-      '@type': 'Question',
-      name: `Sinner gioca gli Australian Open ${stagione}?`,
-      acceptedAnswer: { '@type': 'Answer', text: `No. Jannik Sinner non è nella entry list degli Australian Open ${stagione}, diffusa da Tennis Australia il 7 dicembre 2026 sulla base del ranking ATP del 23 novembre: l'azzurro sta recuperando dall'operazione al ginocchio destro. Nel tabellone principale ci sono comunque otto italiani, sei nel maschile.` }
     },
     {
       '@type': 'Question',

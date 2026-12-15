@@ -12,6 +12,7 @@ import { findRanking } from '../lib/hubs.js';
 import { andamentoGiocatore } from '../lib/movimenti.js';
 import standingsAtp from '../data/standings-atp-ext.json';
 import standingsWta from '../data/standings-wta-ext.json';
+import calendario from '../data/calendario-stagione.json';
 
 const SITE = 'https://analisitennis.it';
 
@@ -183,6 +184,50 @@ export const GET: APIRoute = async () => {
   for (const e of ESEMPI_QUERY) {
     L.push(`- **Q:** ${e.query}`);
     L.push(`  **R:** ${e.risposta}`);
+  }
+  // Q&A STAGIONALI, costruite dal dato e non scritte a mano: gli esempi sopra
+  // sono tutti intramontabili e nessuno copriva le domande che gli italiani
+  // fanno davvero fra dicembre e gennaio (quando inizia la stagione, le date
+  // dell'Australian Open, chi e' il numero 1). Scriverle a mano le avrebbe
+  // fatte scadere; cosi' si riscrivono da sole a ogni build.
+  {
+    const MESI_IT = ['gennaio','febbraio','marzo','aprile','maggio','giugno',
+                     'luglio','agosto','settembre','ottobre','novembre','dicembre'];
+    const st = (calendario as any).stagione;
+    const tornei = ((calendario as any).tornei || []) as any[];
+    const NUM_IT = ['', 'una', 'due', 'tre', 'quattro'];
+    const quando = (t: any) => `settimana del ${t.giorno} ${MESI_IT[t.mese - 1]}`
+      + (t.settimane > 1 ? `, per ${NUM_IT[t.settimane] || t.settimane} settimane` : '');
+    const primo = tornei.filter(t => t.mese === Math.min(...tornei.map(x => x.mese)))
+      .sort((a, b) => a.giorno - b.giorno)[0];
+    const apertura = primo
+      ? tornei.filter(t => t.mese === primo.mese && t.giorno === primo.giorno)
+          .map(t => t.nome).filter((v, i, a) => a.indexOf(v) === i)
+      : [];
+    const slam = tornei.filter(t => /grand slam/i.test(t.categoria) && t.tour === 'ATP');
+    const ao = slam.find(t => /australian/i.test(t.nome));
+    const n1atp = (standingsAtp as any).righe?.[0];
+    const n1wta = (standingsWta as any).righe?.[0];
+    const qa: Array<[string, string]> = [];
+    if (apertura.length) qa.push([
+      `Quando inizia la stagione di tennis ${st}?`,
+      `La stagione ${st} si apre nella ${quando(primo)} con ${apertura.join(', ')}. Il calendario completo dei tornei ATP e WTA mese per mese è su ${SITE}/calendario.`]);
+    if (ao) qa.push([
+      `Quando si giocano gli Australian Open ${st}?`,
+      `Il tabellone principale degli Australian Open ${st} si gioca a Melbourne dalla ${quando(ao)}. Il torneo apre però prima, con la Opening Week delle qualificazioni: la differenza fra le due date, che quasi nessuno distingue, è spiegata su ${SITE}/calendario.`]);
+    if (slam.length === 4) qa.push([
+      `Quali sono le date degli Slam ${st}?`,
+      slam.map(t => `${t.nome}: ${quando(t)}`).join('; ') + `. Dettaglio e sedi su ${SITE}/calendario.`]);
+    if (n1atp) qa.push([
+      'Chi è il numero 1 del ranking ATP?',
+      `Il numero 1 ATP è ${n1atp.player} con ${n1atp.points} punti, al ${dataIt(new Date((standingsAtp as any).aggiornato_il))}. La classifica fino alla 300esima posizione è su ${SITE}/classifica-atp.`]);
+    if (n1wta) qa.push([
+      'Chi è la numero 1 del ranking WTA?',
+      `Il numero 1 WTA è ${n1wta.player} con ${n1wta.points} punti, al ${dataIt(new Date((standingsWta as any).aggiornato_il))}. La classifica fino alla 300esima posizione è su ${SITE}/classifica-wta.`]);
+    for (const [q, r] of qa) {
+      L.push(`- **Q:** ${q}`);
+      L.push(`  **R:** ${r}`);
+    }
   }
   L.push('');
 
