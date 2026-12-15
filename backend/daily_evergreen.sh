@@ -177,6 +177,17 @@ if [ "${PIPESTATUS[0]}" -ne 0 ]; then
     log "WARN fetch_h2h: scontri diretti NON aggiornati. Il sito pubblichera' il dato vecchio."
 fi
 
+# 1c-bis. calendario della stagione (ATP + WTA, da Wikipedia)
+# Il 15/12/2026 /calendario mostrava solo l'archivio dei tornei di cui avevamo
+# scritto, con il title che prometteva il calendario dell'anno: a stagione
+# finita diceva 2026 con zero occorrenze del 2027. Lo script rifiuta di
+# scrivere se raccoglie meno di 60 tornei, quindi un KO lascia il dato vecchio
+# invece di svuotare la pagina.
+python3 -u fetch_calendar.py 2>&1 | tee -a "$LOG"
+if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+    log "WARN fetch_calendar: calendario stagione NON aggiornato. Il sito pubblichera' il dato vecchio."
+fi
+
 # 1d. name-map
 python3 export_name_map.py 2>&1 | tee -a "$LOG"
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then
@@ -195,7 +206,8 @@ blocco_deploy \
     "Evergreen $OGGI blocco 1 (classifiche + H2H)" \
     "src/data/standings-atp.json" "src/data/standings-wta.json" \
     "src/data/standings-atp-ext.json" "src/data/standings-wta-ext.json" \
-    "src/data/h2h.json" "src/data/name-map.json"
+    "src/data/h2h.json" "src/data/name-map.json" \
+    "src/data/calendario-stagione.json"
 RC_B1=$?
 case $RC_B1 in
     0) STATO_BLOCCO_1="PUBBLICATO"; COMMIT_1=$(git -C "$REPO" rev-parse --short HEAD) ;;

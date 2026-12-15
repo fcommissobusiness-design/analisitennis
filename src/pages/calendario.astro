@@ -4,16 +4,102 @@ import FormEmail from '../components/FormEmail.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
 import { collectTournaments, tournamentSlug } from '../lib/hubs.js';
+// CALENDARIO DELLA STAGIONE CHE VIENE (15/12/2026).
+// Prima di oggi questa pagina mostrava SOLO l'archivio dei tornei di cui
+// abbiamo scritto, mentre il title prometteva "Calendario tornei di tennis
+// <anno>" con l'anno preso da new Date(). A stagione finita diceva 2026 con
+// ZERO occorrenze del 2027, e dal 1 gennaio sarebbe diventata da sola
+// "Calendario 2027" sopra l'elenco dei tornei 2026: una bugia su una pagina
+// indicizzata. Google Suggest intanto mette gia' "australian open 2027"
+// DAVANTI a "australian open 2026" (l'autocomplete ordina per volume).
+// Il dato arriva da backend/fetch_calendar.py, non e' scritto a mano.
+import calendario from '../data/calendario-stagione.json';
 
 const articoli = await getCollection('articoli', ({ data }) => data.pubblicato !== false);
 const tornei = collectTournaments(articoli);
 const torneiProfili = await getCollection('tornei-profilo', ({ data }) => data.pubblicato !== false);
 const slugConProfilo = new Set(torneiProfili.map(t => t.data.slug_profilo));
 
-// Ogni torneo: periodo = intervallo date degli articoli che lo coprono.
-// Raggruppo per mese (dalla data piu' antica) cosi' il calendario mostra
-// "quando" il torneo e' stato/e' in corso, mese per mese.
 const MESI = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+const MESI_MIN = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+
+// LOCALIZZAZIONE. Il JSON resta fedele alla fonte inglese (principio: il dato
+// e' della fonte, la presentazione e' nostra). Qui si traduce solo cio' che si
+// mostra: una pagina italiana che scrive "Paris, France" e "Grass" sembra
+// tradotta male, e la qualita' percepita e' un segnale che paghiamo su query
+// dove competiamo con Sky e SuperTennis.
+const PAESI_IT = {
+  'United States': 'Stati Uniti', 'United Kingdom': 'Regno Unito', 'France': 'Francia',
+  'Germany': 'Germania', 'China': 'Cina', 'Mexico': 'Messico', 'Spain': 'Spagna',
+  'Italy': 'Italia', 'United Arab Emirates': 'Emirati Arabi Uniti', 'Netherlands': 'Paesi Bassi',
+  'Switzerland': 'Svizzera', 'Japan': 'Giappone', 'New Zealand': 'Nuova Zelanda',
+  'Czech Republic': 'Repubblica Ceca', 'Brazil': 'Brasile', 'Morocco': 'Marocco',
+  'Sweden': 'Svezia', 'Chile': 'Cile', 'Greece': 'Grecia', 'Croatia': 'Croazia',
+  'Portugal': 'Portogallo', 'South Korea': 'Corea del Sud', 'Kazakhstan': 'Kazakistan',
+  'Philippines': 'Filippine', 'Belgium': 'Belgio',
+};
+const CITTA_IT = {
+  'Athens': 'Atene', 'Barcelona': 'Barcellona', 'Beijing': 'Pechino', 'Berlin': 'Berlino',
+  'Brussels': 'Bruxelles', 'Bucharest': 'Bucarest', 'Geneva': 'Ginevra', 'Hamburg': 'Amburgo',
+  'London': 'Londra', 'Lyon': 'Lione', 'Munich': 'Monaco di Baviera', 'Paris': 'Parigi',
+  'Prague': 'Praga', 'Rome': 'Roma', 'Stockholm': 'Stoccolma', 'Strasbourg': 'Strasburgo',
+  'Turin': 'Torino', 'Seoul': 'Seul', 'New York City': 'New York', 'Rio de Janeiro': 'Rio de Janeiro',
+};
+const SUPERFICI_IT = {
+  'Hard': 'cemento', 'Hard (i)': 'cemento indoor',
+  'Clay': 'terra battuta', 'Clay (i)': 'terra indoor', 'Grass': 'erba',
+};
+// Due tornei che in Italia nessuno chiama col nome della fonte. Teniamo
+// entrambe le forme: aiuta il lettore e copre tutte e due le ricerche.
+const NOMI_IT = {
+  'French Open': "Roland Garros", 'Italian Open': "Internazionali d'Italia",
+};
+const luogoIt = (l) => {
+  if (!l) return '';
+  const i = l.lastIndexOf(',');
+  if (i < 0) return l;
+  const citta = l.slice(0, i).trim();
+  const paese = l.slice(i + 1).trim();
+  return `${CITTA_IT[citta] || citta}, ${PAESI_IT[paese] || paese}`;
+};
+const superficieIt = (sup) => SUPERFICI_IT[sup] || sup || '';
+const nomeIt = (n) => NOMI_IT[n] ? `${NOMI_IT[n]} (${n})` : n;
+
+// ---- STAGIONE CHE VIENE -----------------------------------------------
+const stagione = calendario.stagione;
+// Ogni riga porta un link alla guida che spiega la sua categoria. I profili
+// torneo sono tutti "citta-2026" e quasi tutti Challenger, quindi per il 2027
+// non c'e' niente da agganciare li'; le guide invece esistono gia' e ricevono
+// pochissimi link interni (orfane rilevate l'11/12).
+const GUIDA_PER_CATEGORIA = [
+  [/grand slam/i,            '/guide/i-quattro-tornei-del-grande-slam'],
+  [/masters 1000/i,          '/guide/i-masters-1000-spiegati'],
+  [/next gen/i,              '/guide/next-gen-atp-finals-come-funziona'],
+  [/atp finals|wta finals/i, '/guide/come-qualificarsi-atp-finals-wta-finals'],
+  [/united cup/i,            '/guide/united-cup-come-funziona'],
+  [/billie jean king/i,      '/guide/billie-jean-king-cup-come-funziona'],
+  [/davis/i,                 '/guide/coppa-davis-come-funziona'],
+  [/laver/i,                 '/guide/laver-cup-come-funziona'],
+  [/wta (125|250|500|1000)/i,'/guide/wta-125-250-500-1000-categorie'],
+  [/atp (250|500)/i,         '/guide/atp-challenger-itf-le-differenze'],
+  [/challenger/i,            '/guide/challenger-tour-atp-cos-e-come-funziona'],
+];
+const guidaDi = (cat) => (GUIDA_PER_CATEGORIA.find(([re]) => re.test(cat)) || [null, null])[1];
+
+const stagioneMesi = MESI.map((label, i) => ({
+  label,
+  n: i + 1,
+  tornei: calendario.tornei
+    .filter(t => t.mese === i + 1)
+    .map(t => ({ ...t, guida: guidaDi(t.categoria) }))
+    .sort((a, b) => a.giorno - b.giorno || a.nome.localeCompare(b.nome)),
+})).filter(m => m.tornei.length);
+
+const slam = calendario.tornei.filter(t => /grand slam/i.test(t.categoria) && t.tour === 'ATP');
+const primaSettimana = stagioneMesi[0]?.tornei.filter(t => t.giorno === stagioneMesi[0].tornei[0].giorno) || [];
+const aperturaGiorno = stagioneMesi[0]?.tornei[0]?.giorno;
+
+// ---- ARCHIVIO (quello che la pagina faceva prima) ----------------------
 const perMese = new Map();
 for (const t of tornei) {
   const date = t.articoli.map(a => new Date(a.data.data));
@@ -32,35 +118,38 @@ for (const t of tornei) {
   });
 }
 const mesi = [...perMese.values()].sort((a, b) => b.ord - a.ord);
-const annoCorrente = new Date().getFullYear();
+
+// ---- FAQ ---------------------------------------------------------------
+// Date verificate alla fonte il 15/12/2026, non derivate dalla tabella:
+// l'infobox di "2027 Australian Open" su Wikipedia da' il tabellone
+// principale 17-31 gennaio, mentre ausopen.com scrive "10 - 31 Jan 2027"
+// perche' conta anche la AO Opening Week (qualificazioni ed esibizioni, con
+// l'AO 1 Point Slam mercoledi 13). Sono entrambe vere e dicono cose diverse:
+// e' esattamente la distinzione che chi cerca "australian open 2027 date"
+// non trova spiegata quasi da nessuna parte.
 const faq = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Quando iniziano gli Australian Open?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Gli Australian Open sono il primo Slam della stagione e si giocano a Melbourne, di norma dalla terza settimana di gennaio per due settimane.' }
+      name: `Quando inizia la stagione di tennis ${stagione}?`,
+      acceptedAnswer: { '@type': 'Answer', text: `La stagione ${stagione} si apre nella settimana del ${aperturaGiorno} gennaio con ${primaSettimana.map(t => t.nome).filter((v, i, a) => a.indexOf(v) === i).join(', ')}.` }
     },
     {
       '@type': 'Question',
-      name: 'Quando si gioca il Roland Garros?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Il Roland Garros (Open di Francia) è lo Slam sulla terra battuta e si disputa a Parigi dalla fine di maggio alla prima settimana di giugno.' }
+      name: `Quando si giocano gli Australian Open ${stagione}?`,
+      acceptedAnswer: { '@type': 'Answer', text: `Il tabellone principale degli Australian Open ${stagione} si gioca a Melbourne da domenica 17 a domenica 31 gennaio. Il torneo nel suo complesso parte però il 10 gennaio con la AO Opening Week, che comprende le qualificazioni e gli eventi di contorno: per questo il sito ufficiale indica "10 - 31 gennaio".` }
     },
     {
       '@type': 'Question',
-      name: 'Quando si gioca Wimbledon?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Wimbledon è lo Slam sull\'erba, giocato a Londra tra fine giugno e inizio luglio, per due settimane.' }
+      name: `Quali sono le date degli Slam ${stagione}?`,
+      acceptedAnswer: { '@type': 'Answer', text: `Australian Open: tabellone principale dal 17 al 31 gennaio; ` + slam.filter(t => !/australian/i.test(t.nome)).map(t => `${nomeIt(t.nome)}: dalla settimana del ${t.giorno} ${MESI_MIN[t.mese - 1]}, due settimane`).join('; ') + '.' }
     },
     {
       '@type': 'Question',
-      name: 'Quando si giocano gli US Open?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Gli US Open sono l\'ultimo Slam della stagione, giocati a New York dalla fine di agosto all\'inizio di settembre, per due settimane.' }
-    },
-    {
-      '@type': 'Question',
-      name: 'Quando si giocano le ATP Finals?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Le Nitto ATP Finals chiudono la stagione maschile e si giocano a Torino nella seconda metà di novembre. Partecipano i migliori 8 della ATP Race.' }
+      name: `Sinner gioca gli Australian Open ${stagione}?`,
+      acceptedAnswer: { '@type': 'Answer', text: `No. Jannik Sinner non è nella entry list degli Australian Open ${stagione}, diffusa da Tennis Australia il 7 dicembre 2026 sulla base del ranking ATP del 23 novembre: l'azzurro sta recuperando dall'operazione al ginocchio destro. Nel tabellone principale ci sono comunque otto italiani, sei nel maschile.` }
     },
     {
       '@type': 'Question',
@@ -71,8 +160,8 @@ const faq = {
 };
 ---
 <Base
-  titolo={`Calendario tornei di tennis ${annoCorrente}: ATP, WTA, Slam e Challenger`}
-  descrizione={`Il calendario dei tornei di tennis ${annoCorrente}: ATP, WTA, Grande Slam e Challenger mese per mese, con superficie, categoria e le nostre analisi pre-match.`}
+  titolo={`Calendario tennis ${stagione}: tutte le date di ATP, WTA e Slam`}
+  descrizione={`Il calendario della stagione ${stagione} mese per mese: Slam, Masters 1000, WTA 1000 e tornei minori, con città, superficie e categoria. Date degli Australian Open ${stagione} e apertura della stagione.`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faq)} />
   <div class="contenitore" style="padding-top: 32px;">
@@ -81,16 +170,52 @@ const faq = {
   <section class="homepage-hero" style="padding-top: 10px;">
     <div class="contenitore">
       <div class="articolo-eyebrow" style="justify-content: center; display: flex;">Calendario</div>
-      <h1>Calendario <span class="verde">tornei</span></h1>
-      <p>I tornei del circuito che abbiamo seguito, mese per mese. Clicca un torneo per il profilo e le nostre analisi.</p>
+      <h1>Calendario tennis <span class="verde">{stagione}</span></h1>
+      <p>Tutti i tornei ATP e WTA della stagione {stagione}, mese per mese, con città, categoria e superficie. Sotto, l'archivio dei tornei che abbiamo seguito con le nostre analisi.</p>
     </div>
   </section>
+
   <div class="contenitore">
+    <section class="cal-chiave">
+      <h2>Le date da segnare</h2>
+      <ul>
+        <li><strong>Australian Open:</strong> tabellone principale da domenica 17 a domenica 31 gennaio {stagione}, a Melbourne. Il torneo apre però il 10 gennaio con la AO Opening Week, che comprende le qualificazioni: per questo il sito ufficiale indica 10-31 gennaio.</li>
+        {slam.filter(t => !/australian/i.test(t.nome)).map(t => (
+          <li><strong>{nomeIt(t.nome)}:</strong> dalla settimana del {t.giorno} {MESI_MIN[t.mese - 1]} {stagione}, due settimane, {luogoIt(t.luogo)}, {superficieIt(t.superficie)}.</li>
+        ))}
+        {aperturaGiorno && <li><strong>Apertura della stagione:</strong> settimana del {aperturaGiorno} gennaio, con {primaSettimana.map(t => t.nome).filter((v, i, a) => a.indexOf(v) === i).join(', ')}.</li>}
+      </ul>
+      <p class="cal-nota">Le date dei tornei diversi dagli Slam indicano la <strong>settimana di inizio</strong> così come pubblicata dalla fonte, non il giorno esatto della prima partita. Fonte: {calendario.fonte}, dato prelevato il {new Date(calendario.aggiornato_il).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })}. Il calendario di una stagione non ancora iniziata è provvisorio e può cambiare.</p>
+    </section>
+
     <div class="layout-home">
       <div>
+        <h2 class="cal-titolo-sezione">La stagione {stagione} mese per mese</h2>
+        {stagioneMesi.map(m => (
+          <section class="cal-mese">
+            <h3>{m.label} {stagione}</h3>
+            <ul class="cal-lista">
+              {m.tornei.map(t => (
+                <li>
+                  <span class="cal-nome">{nomeIt(t.nome)}</span>
+                  <span class="cal-data">dal {t.giorno} {MESI_MIN[m.n - 1]}{t.settimane > 1 ? ` · ${t.settimane} settimane` : ''}</span>
+                  <span class="cal-meta">
+                    <span class={`cal-tour cal-tour-${t.tour.toLowerCase()}`}>{t.tour}</span>
+                    {t.guida ? <a href={t.guida}>{t.categoria}</a> : t.categoria}
+                    {t.superficie ? ` · ${superficieIt(t.superficie)}` : ''}
+                    {t.luogo ? ` · ${luogoIt(t.luogo)}` : ''}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        <h2 class="cal-titolo-sezione">Archivio: i tornei che abbiamo seguito</h2>
+        <p class="cal-nota">Qui sotto ci sono i tornei per cui abbiamo pubblicato analisi pre-match, dal più recente. Clicca un torneo per il suo profilo.</p>
         {mesi.map(m => (
           <section class="cal-mese">
-            <h2>{m.label}</h2>
+            <h3>{m.label}</h3>
             <ul class="cal-lista">
               {m.tornei.map(t => (
                 <li>
@@ -110,15 +235,25 @@ const faq = {
 </Base>
 
 <style>
-  .cal-mese { margin-bottom: 36px; }
-  .cal-mese h2 {
-    font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; font-weight: 700;
-    margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--verde, #39d453); display: inline-block;
+  .cal-chiave { margin: 8px 0 34px; padding: 18px 20px; border: 1px solid var(--linea, #e5e5e5); border-left: 4px solid var(--verde, #39d453); border-radius: 6px; }
+  .cal-chiave h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; margin: 0 0 12px; }
+  .cal-chiave ul { margin: 0 0 12px; padding-left: 20px; }
+  .cal-chiave li { margin-bottom: 8px; line-height: 1.5; }
+  .cal-titolo-sezione { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; margin: 34px 0 6px; }
+  .cal-nota { font-size: 0.85rem; color: var(--testo-secondario, #6b7280); line-height: 1.55; margin: 0 0 18px; }
+  .cal-mese { margin-bottom: 30px; }
+  .cal-mese h3 {
+    font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; font-weight: 700;
+    margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--verde, #39d453); display: inline-block;
   }
   .cal-lista { list-style: none; padding: 0; margin: 0; }
   .cal-lista li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--linea, #e5e5e5); }
   .cal-nome { font-weight: 600; font-size: 1.02rem; }
+  .cal-data { font-size: 0.85rem; font-weight: 600; color: var(--verde, #2a7f3e); }
   .cal-lista a { text-decoration: none; color: var(--verde, #2a7f3e); }
   .cal-lista a:hover { text-decoration: underline; }
-  .cal-meta { font-size: 0.8rem; color: var(--testo-secondario, #6b7280); }
+  .cal-meta { font-size: 0.8rem; color: var(--testo-secondario, #6b7280); display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+  .cal-tour { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 3px; background: var(--linea, #eee); color: var(--testo, #222); }
+  .cal-tour-wta { background: #f3e3f7; }
+  .cal-tour-atp { background: #e3eef7; }
 </style>
