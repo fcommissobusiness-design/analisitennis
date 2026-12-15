@@ -95,8 +95,8 @@ const recordNumeroUno = (await getCollection('record', ({ data }) =>
   .sort((a, b) => (a.data.ordine ?? 99) - (b.data.ordine ?? 99));
 ---
 <Base
-  titolo={`Classifica WTA${dataIt ? ' ' + dataIt : ''}: top 100 e punti aggiornati`}
-  descrizione={`Ranking WTA aggiornato${dataIt ? ' al ' + dataIt : ''}: la top 100 del tennis femminile con punti, nazionalità e vetta ${aNome(data.righe[0]?.player)}. Dati freschi, nessun ritardo.`}
+  titolo={`Classifica WTA${dataIt ? ' ' + dataIt : ''}: top 100 e ranking fino a 300`}
+  descrizione={`Ranking WTA aggiornato${dataIt ? ' al ' + dataIt : ''}: top 100 con punti e nazionalità e classifica completa fino alla ${data.righe.length}esima posizione, con i movimenti della settimana. In vetta ${aNome(data.righe[0]?.player)}.`}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faq)} />
   <div class="contenitore" style="padding-top: 32px;">
@@ -106,7 +106,7 @@ const recordNumeroUno = (await getCollection('record', ({ data }) =>
     <div class="contenitore">
       <div class="articolo-eyebrow" style="justify-content: center; display: flex;">Ranking</div>
       <h1>Classifica <span class="verde">WTA</span></h1>
-      <p>La top 100 del ranking WTA femminile, con punti e nazionalità, più la classifica completa fino alla posizione {data.righe.length}. Attuale vetta: {top}.</p>
+      <p>Le prime {data.righe.length} posizioni del ranking WTA femminile, con punti, nazionalità e movimenti della settimana: la top 100 qui sotto, la classifica completa fino alla {data.righe.length} con un click. Attuale vetta: {top}.</p>
     </div>
   </section>
   <div class="contenitore">

@@ -23,8 +23,6 @@ const BATCH = 12;
 // altre restano raggiungibili dagli hub /categoria, /tornei, /giocatori e dalla
 // sitemap. articoli INTERO resta per i calcoli sotto (data piu' recente,
 // protagonisti del momento su finestra 10 giorni).
-const HOME_MAX = 48;
-const articoliHome = articoli.slice(0, HOME_MAX);
 
 // Strip "match di oggi": conteggio dei match della data piu' recente in
 // archivio, con link a /oggi. Segnale di freschezza in cima alla home.
@@ -46,6 +44,24 @@ const oggiLabel = latestDate
 const _oggiISO = (import.meta.env.ANALISITENNIS_OGGI || '').trim()
   || new Date().toISOString().split('T')[0];
 const giornataPassata = Boolean(latestDate) && latestDate < _oggiISO;
+
+// Quante analisi mette la home nell'HTML. Con la Fase B ferma (API del
+// palinsesto non pagata dal 06/12/2026) restavano 48: 96 dei circa 160 link
+// interni della pagina piu' scansionata del sito puntavano su pronostici
+// noindex vecchi di dieci giorni, contro 62 verso pagine indicizzabili.
+// Il checkup del 15/12 ha trovato ogni scheda in home datata 1-5 dicembre.
+// Se l'ultima analisi ha piu' di GIORNI_FRESCHEZZA giorni ne teniamo 12,
+// esattamente quante la griglia ne mostra aperta: spariscono 72 link a
+// pagine fuori dall'indice e la parete di schede datate. Nessun dato viene
+// cancellato, l'archivio resta su /categoria/* e /tornei. Torna da sola a 48
+// il giorno in cui i pronostici ripartono: non va ricordata, non va disfatta.
+const GIORNI_FRESCHEZZA = 3;
+const giorniDaUltima = latestDate
+  ? Math.round((new Date(_oggiISO) - new Date(latestDate)) / 86400000)
+  : 0;
+const streamFermo = giorniDaUltima > GIORNI_FRESCHEZZA;
+const HOME_MAX = streamFermo ? BATCH : 48;
+const articoliHome = articoli.slice(0, HOME_MAX);
 
 // "I piu' cercati": link diretti dalla home (pagina piu' autorevole) ai profili
 // dei big. Concentra l'equity di link interni sulle pagine che catturano le

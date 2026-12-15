@@ -109,8 +109,8 @@ export const GET: APIRoute = async () => {
   L.push('');
 
   L.push('## Classifiche');
-  L.push(`- [Classifica ATP top 100](${SITE}/classifica-atp)`);
-  L.push(`- [Classifica WTA top 100](${SITE}/classifica-wta)`);
+  L.push(`- [Classifica ATP, top 300 con punti e movimenti settimanali](${SITE}/classifica-atp)`);
+  L.push(`- [Classifica WTA, top 300 con punti e movimenti settimanali](${SITE}/classifica-wta)`);
   L.push(`- [Tennisti italiani in classifica](${SITE}/italiani)`);
   L.push('');
 
