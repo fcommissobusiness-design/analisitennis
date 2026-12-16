@@ -98,32 +98,35 @@ if (nostre.length > 0) {
 
 // Narrativa breve di 2-3 frasi tutta da dati reali, evita che la pagina
 // sia pura tabella e da' sostanza semantica che AI e Google apprezzano.
-const narrativa = (() => {
-  if (!primo || !ultimo) return '';
+const narrativaPezzi = (() => {
+  if (!primo || !ultimo) return {};
   const annoPrimo = anno(primo.data);
   const annoUltimo = anno(ultimo.data);
   const vincitorePrimo = vincitore(primo);
-  const parti = [];
+  const pezzi = {};
   if (annoPrimo) {
-    parti.push(
+    pezzi.cronologia =
       annoPrimo === annoUltimo
         ? `Si sono affrontati ${totale === 1 ? 'una volta' : totale + ' volte'} nel ${annoPrimo}.`
-        : `Si sono affrontati ${totale === 1 ? 'una volta' : totale + ' volte'}, dalla prima sfida del ${annoPrimo} all'ultima del ${annoUltimo}.`
-    );
+        : `Si sono affrontati ${totale === 1 ? 'una volta' : totale + ' volte'}, dalla prima sfida del ${annoPrimo} all'ultima del ${annoUltimo}.`;
   }
   if (vincitorePrimo) {
-    parti.push(`A spuntarla nel primo incrocio, a ${primo.torneo}, è stato ${vincitorePrimo} (${primo.risultato}).`);
+    pezzi.primoIncrocio = `A spuntarla nel primo incrocio, a ${primo.torneo}, è stato ${vincitorePrimo} (${primo.risultato}).`;
   }
   if (d.bilancio.p1 === d.bilancio.p2 && totale > 0) {
-    parti.push(`Il bilancio è di perfetta parità, ${d.bilancio.p1}-${d.bilancio.p2}.`);
+    pezzi.bilancio = `Il bilancio è di perfetta parità, ${d.bilancio.p1}-${d.bilancio.p2}.`;
   } else if (d.bilancio.p1 !== d.bilancio.p2) {
     const leader = d.bilancio.p1 > d.bilancio.p2 ? d.p1 : d.p2;
     const scoreLeader = Math.max(d.bilancio.p1, d.bilancio.p2);
     const scoreSfida = Math.min(d.bilancio.p1, d.bilancio.p2);
-    parti.push(`${leader} è avanti ${scoreLeader}-${scoreSfida} negli scontri diretti.`);
+    pezzi.bilancio = `${leader} è avanti ${scoreLeader}-${scoreSfida} negli scontri diretti.`;
   }
-  return parti.join(' ');
+  return pezzi;
 })();
+
+// Il testo in pagina non cambia: e' sempre la stessa narrativa, ricomposta.
+const narrativa = [narrativaPezzi.cronologia, narrativaPezzi.primoIncrocio,
+                   narrativaPezzi.bilancio].filter(Boolean).join(' ');
 
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -156,10 +159,59 @@ const eventsSchema = {
     ],
   })),
 };
+
+// ---------------------------------------------------------------------------
+// TITOLO E DESCRIZIONE PER I RISULTATI DI RICERCA (16/12/2026)
+//
+// Perche' si tocca proprio qui. Le pagine di scontro diretto sono il formato
+// che rende di piu' su tutto il sito: in 3 mesi 10 clic e 380 impressioni con
+// CTR 2,6% e posizione media 9,0, contro lo 0,3% e l'11,3 della media del
+// sito. Sono 95 pagine su 828, cioe' l'11% del sito, e fanno il 4,3% dei clic.
+// Le query sono due cognomi di fila: "ruud borges", "alcaraz medvedev",
+// "zverev de minaur precedenti". Stiamo gia' in prima pagina: quello che
+// manca e' il clic, e il clic lo decide lo snippet.
+//
+// Cosa c'era che non andava, misurato il 16/12 sulle pagine vere:
+//   - 82 titoli su 94 superavano i 60 caratteri (mediana 65, massimo 82).
+//     Google tagliava proprio la coda, cioe' il bilancio: l'unico dato che
+//     distingue la nostra riga da quella di Flashscore o della ATP.
+//   - 22 descrizioni su 22 campionate finivano troncate a meta' parola,
+//     perche' un `.slice(0, 160)` tagliava a carattere: "A spunt",
+//     "dalla prima sfid", "dalla prima sfida del". Nello snippet si leggeva
+//     il moncone.
+//
+// Regola adottata: i due nomi non si toccano mai, sono la domanda. Tutto il
+// resto si accorcia a gradini finche' non entra. La descrizione si compone a
+// frasi intere: una frase o ci sta tutta o non entra. Mai mezze parole.
+// ---------------------------------------------------------------------------
+const MAX_TITOLO = 60;
+const MAX_DESCR = 160;
+
+const nomiCoppia = `${d.p1} vs ${d.p2}`;
+const titoloSeo = [
+  `${nomiCoppia}: scontri diretti e bilancio ${d.bilancio.p1}-${d.bilancio.p2}`,
+  `${nomiCoppia}: scontri diretti ${d.bilancio.p1}-${d.bilancio.p2}`,
+  `${nomiCoppia}: scontri diretti`,
+].find(t => t.length <= MAX_TITOLO) || nomiCoppia;
+
+// Frasi in ordine di valore per chi legge il risultato di ricerca. Si
+// aggiungono finche' ci stanno INTERE: nessuna viene spezzata.
+const frasiDescr = [
+  `Scontri diretti tra ${d.p1} e ${d.p2}: bilancio ${d.bilancio.p1}-${d.bilancio.p2} in ${totale} ${totale === 1 ? 'precedente' : 'precedenti'}.`,
+  narrativaPezzi.cronologia,
+  narrativaPezzi.primoIncrocio,
+  'Date, tornei e risultato di ogni sfida.',
+].filter(Boolean);
+
+const descrizioneSeo = frasiDescr.reduce((acc, f) => {
+  const prova = acc ? `${acc} ${f}` : f;
+  return prova.length <= MAX_DESCR ? prova : acc;
+}, '') || nomiCoppia;
+
 ---
 <Base
-  titolo={`${d.p1} vs ${d.p2}: scontri diretti e bilancio ${d.bilancio.p1}-${d.bilancio.p2}`}
-  descrizione={`Scontri diretti tra ${d.p1} e ${d.p2}: bilancio ${d.bilancio.p1}-${d.bilancio.p2}, ${totale} ${totale === 1 ? 'precedente' : 'precedenti'} con date, tornei e risultati.${narrativa ? ' ' + narrativa : ''}`.slice(0, 160)}
+  titolo={titoloSeo}
+  descrizione={descrizioneSeo}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(eventsSchema)} />
