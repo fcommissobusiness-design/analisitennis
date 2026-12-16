@@ -224,6 +224,56 @@ def _evento_gia_coperto(titolo, data_fatto):
         m = re.search(r'^titolo:\s*"?(.*?)"?\s*$', f.read_text(), re.M)
         if m and len(nuovi & _soggetti(m.group(1))) >= 2:
             return f.name
+
+    # SECONDA RETE, trasversale ai giorni (16/12/2026).
+    #
+    # Il commento qui sopra diceva gia' che lo stesso fatto riscoperto in un
+    # altro giorno sfugge alla chiave, ma la rete guardava SOLO i file dello
+    # stesso giorno, quindi quel caso restava scoperto. Il 16/12 e' uscito:
+    # "Cruz Hewitt riceve la wild card per l'Australian Open 2027" pubblicata
+    # il 14/12 e di nuovo il 15/12, titolo identico, due pagine vive. In tutto
+    # erano 4 coppie su 81 news pubblicate.
+    #
+    # NON si allarga la finestra della regola di sopra. Misurato sul corpus
+    # vero: la soglia "2 parole-soggetto in comune" regge solo dentro la
+    # giornata. Portata a 1 giorno bloccherebbe 12 notizie di cui 1 sola e' un
+    # vero doppione; a 7 giorni ne bloccherebbe 28, cancellando tutta la
+    # cronaca delle ATP Finals ("Zverev batte Shelton" contro "Zverev in
+    # finale"). Il motivo: _soggetti tiene parole di torneo e di sede
+    # (parigi, open, next, gen) che due notizie diverse condividono per forza.
+    #
+    # Fra giorni diversi serve quindi un'asta molto piu' alta: non "hanno due
+    # parole in comune" ma "sono quasi lo stesso titolo". Soglia scelta
+    # misurando sul corpus: Jaccard >= 0.6 blocca esattamente 1 notizia su 81,
+    # il doppione vero, con zero falsi positivi. A 0.5 ne bloccherebbe 7, di
+    # cui 6 legittime. Chi alza o abbassa questo numero rifaccia la prova.
+    CROSS_GIORNI = 30
+    CROSS_SOGLIA = 0.6
+    try:
+        d0 = date.fromisoformat(data_fatto)
+    except Exception:
+        return None
+    for f in NEWS_DIR.glob('*.md'):
+        m = re.match(r'(\d{4}-\d{2}-\d{2})-', f.name)
+        if not m:
+            continue
+        try:
+            giorni = (d0 - date.fromisoformat(m.group(1))).days
+        except Exception:
+            continue
+        if giorni <= 0 or giorni > CROSS_GIORNI:
+            continue
+        testo = f.read_text()
+        # una gia' scartata non deve bloccare la nuova
+        if re.search(r'^pubblicato:\s*false', testo, re.M):
+            continue
+        mt = re.search(r'^titolo:\s*"?(.*?)"?\s*$', testo, re.M)
+        if not mt:
+            continue
+        altri = _soggetti(mt.group(1))
+        unione = nuovi | altri
+        if unione and len(nuovi & altri) / len(unione) >= CROSS_SOGLIA:
+            return f.name
     return None
 
 

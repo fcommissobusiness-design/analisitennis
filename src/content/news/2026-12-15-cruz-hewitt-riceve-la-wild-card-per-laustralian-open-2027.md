@@ -15,7 +15,12 @@ tag:
   - "wild card"
   - "Tennis Australia"
 generato_il: "2026-12-16T07:14+01:00"
-pubblicato: true
+pubblicato: false
+# Doppione: stesso fatto gia' pubblicato il 14/12 con titolo identico
+# (2026-12-14-cruz-hewitt-riceve-la-wild-card-per-laustralian-open-2027.md).
+# Tennis Australia ha annunciato le wild card il 14 dicembre 2026, quindi la
+# versione buona e' quella datata 14. Sfuggita perche' la rete anti-doppioni
+# guardava solo i file dello stesso giorno: buco chiuso il 16/12 in fetch_news.py.
 ---
 
 Tennis Australia ha assegnato il 15 dicembre 2026 tre nuove wild card per il tabellone principale dell'Australian Open 2027. Nel singolare maschile sono andate all'australiano Cruz Hewitt, 18 anni, figlio di Lleyton, e ad Alexei Popyrin; nel femminile a Storm Hunter. Per Cruz Hewitt è il primo main draw in uno Slam. Con queste tre scelte gli australiani nel tabellone principale salgono a 15. Il main draw comincia il 17 gennaio, mentre il torneo è in calendario dal 10 al 31 gennaio 2027 includendo qualificazioni e prima settimana.
