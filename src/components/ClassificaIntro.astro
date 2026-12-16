@@ -36,6 +36,24 @@ const saliti = deltaTutti.filter(d => d > 0).length;
 const scesi = deltaTutti.filter(d => d < 0).length;
 const hannoMosso = saliti + scesi;
 
+// MOVIMENTI VERI CONTRO SCIVOLAMENTO MECCANICO (16/12/2026)
+//
+// La frase diceva "17 giocatori hanno guadagnato posizioni e 112 le hanno
+// perse". Vero alla lettera, e fuorviante: misurato il 16/12 sul confronto
+// 14 contro 4 dicembre, dei 102 che scendevano il 53% perdeva UNA, DUE o TRE
+// posizioni e solo 3 ne perdevano piu' di dieci. Non era una frana: erano 59
+// giocatori nuovi entrati nella top 300 che spingono giu' di un gradino chi
+// resta. Chi legge "112 le hanno perse" capisce tutt'altra cosa.
+//
+// Quindi si contano a parte i movimenti che valgono. Soglia 3: uno o due
+// posti sono il ricambio, tre sono uno spostamento. Il resto non si nasconde,
+// si spiega.
+const SOGLIA_MOVIMENTO = 3;
+const salitiVeri = deltaTutti.filter(d => d >= SOGLIA_MOVIMENTO).length;
+const scesiVeri = deltaTutti.filter(d => d <= -SOGLIA_MOVIMENTO).length;
+const movimentiVeri = salitiVeri + scesiVeri;
+const scivolati = hannoMosso - movimentiVeri;
+
 // Prossimo aggiornamento: il ranking ufficiale esce ogni lunedi'.
 // Si calcola da OGGI, non dalla data del dato: calcolandolo dal dato, se il
 // dato e' vecchio la pagina promette un lunedi' gia' passato (il 10/12/2026
@@ -106,8 +124,9 @@ const itemList = {
       {italiani.length > 0 && (
         <> Nella top {righe.length} ci sono <strong>{`${italiani.length} ${G.italiani}`}</strong>, {G.guidati} da {italiani[0].player} (n. {italiani[0].place}).</>
       )}
-      {hannoMosso > 0 && (
-        <> Rispetto a {movimenti.giorni} giorni fa <strong>{`${saliti} ${saliti === 1 ? G.giocatore : G.giocatori}`}</strong>{saliti === 1 ? ' ha guadagnato posizioni' : ' hanno guadagnato posizioni'} e <strong>{scesi}</strong>{scesi === 1 ? ' le ha perse' : ' le hanno perse'}.</>
+      {hannoMosso > 0 && (movimentiVeri > 0
+        ? <> Rispetto a {movimenti.giorni} giorni fa si sono mossi davvero in <strong>{movimentiVeri}</strong>: <strong>{salitiVeri}</strong>{` ${salitiVeri === 1 ? G.giocatore : G.giocatori} ${salitiVeri === 1 ? 'ha guadagnato' : 'hanno guadagnato'} almeno ${SOGLIA_MOVIMENTO} posizioni, `}<strong>{scesiVeri}</strong>{` ${scesiVeri === 1 ? 'ne ha perse' : 'ne hanno perse'} altrettante.`}{scivolati > 0 && ` ${scivolati === 1 ? 'Un altro \u00e8 scivolato' : `Altri ${scivolati} sono scivolati`} di una o due posizioni per il ricambio in coda alla classifica.`}</>
+        : <> Rispetto a {movimenti.giorni} giorni fa nessuno si e' spostato di piu' di due posizioni: la classifica e' ferma, si muove solo la coda.</>
       )}
       {dataVecchia
         ? <> Questa è l'ultima classifica disponibile: l'aggiornamento settimanale non è ancora rientrato. Prossimo tentativo lunedì {prossimoLunediIt}.</>
@@ -117,7 +136,7 @@ const itemList = {
       <span class="classifica-chip"><span class="chip-k">N. 1</span><span class="chip-v">{n1.player}</span></span>
       {n2 && gap > 0 && <span class="classifica-chip"><span class="chip-k">Distacco n.2</span><span class="chip-v">{fmt(gap)} pt</span></span>}
       {italiani.length > 0 && <span class="classifica-chip"><span class="chip-k">Italiani top {righe.length}</span><span class="chip-v">{italiani.length}</span></span>}
-      {hannoMosso > 0 && <span class="classifica-chip"><span class="chip-k">Hanno cambiato posizione</span><span class="chip-v">{hannoMosso}</span></span>}
+      {movimentiVeri > 0 && <span class="classifica-chip"><span class="chip-k">Movimenti oltre {SOGLIA_MOVIMENTO} posizioni</span><span class="chip-v">{movimentiVeri}</span></span>}
     </div>
   </section>
 )}

@@ -453,4 +453,31 @@ if __name__ == '__main__':
         except Exception as e:
             print(f'[web] {t} fallito: {e}', file=sys.stderr)
             ok = False
+
+    # ISTANTANEA NELLO STORICO (16/12/2026)
+    #
+    # Lo storico delle posizioni lo scriveva SOLO fetch_standings.py, cioe' la
+    # strada che passa dall'API. L'API non e' pagata dal 06/12 e da allora gira
+    # sempre questo ripiego, che l'archivio non lo toccava: l'ultima istantanea
+    # era dell'11/12, messa a mano il giorno in cui la funzione e' nata.
+    #
+    # Perche' conta. I movimenti calcolati da noi sono l'unica parte della
+    # pagina /classifica-atp che non si trova altrove in italiano, e quella
+    # pagina e' la piu' vista del sito (11.083 impressioni in 3 mesi) ma
+    # Google la tiene fuori dall'indice proprio perche' la legge come una
+    # copia della fonte. Senza archivio il confronto si congela e invecchia
+    # da solo, in silenzio, finche' non resta niente da confrontare.
+    #
+    # da_file_correnti() legge le classifiche appena scritte e archivia una
+    # istantanea per EDIZIONE di classifica, non per giorno in cui guardiamo:
+    # la chiave e' `aggiornato_il`, quindi cinque giorni di seguito sulla
+    # stessa classifica non diventano cinque istantanee uguali. Rieseguirlo
+    # e' innocuo: aggiungi() sostituisce la voce dello stesso giorno.
+    # Non puo' far fallire l'aggiornamento: al massimo si perde un'istantanea.
+    try:
+        import standings_history
+        standings_history.da_file_correnti()
+    except Exception as e:
+        print(f'[web] storico non aggiornato ({e})', file=sys.stderr)
+
     sys.exit(0 if ok else 1)
