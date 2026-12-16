@@ -379,19 +379,48 @@ def aggiorna(tour):
               f'NON sovrascrivo i dati esistenti', file=sys.stderr)
         return False
 
-    # Un restringimento forte va GRIDATO: e' il guasto che passa inosservato,
-    # perche' la pagina resta in piedi e sembra solo piu' corta.
+    # Se la fonte scelta e' meno profonda di quello che abbiamo gia' in
+    # casa, la domanda giusta non e' "quante righe mi da'" ma "e' una
+    # classifica NUOVA". ATP e WTA aggiornano il lunedi': fra un lunedi' e
+    # l'altro le posizioni non si muovono.
+    #
+    # Il 16/12/2026 Tennis Explorer ha chiuso davvero (301 su flashscore.com,
+    # zero righe) ed ESPN dava 150 righe IDENTICHE alle prime 150 delle
+    # nostre 300 del 14/12: stessi giocatori, stessi punti, 150 su 150 su
+    # entrambi i circuiti. Riscrivere avrebbe buttato 150 posizioni corrette,
+    # e con loro il ranking nel titolo di 103 profili pubblicati, in cambio
+    # di niente. La scelta per profondita' introdotta il 15/12 guardava solo
+    # le fonti fra loro, non quello che gia' pubblichiamo: questo e' il buco.
+    #
+    # Regola: se il nuovo e' piu' corto del vecchio e i due vanno d'accordo
+    # su TUTTA la sovrapposizione (giocatore e punti), il vecchio e' la
+    # stessa classifica, solo piu' completa, e si tiene. Se non vanno
+    # d'accordo la classifica si e' mossa, il vecchio e' stantio, e si
+    # scrive il nuovo anche se corto, gridandolo nel log.
     f_ext = DATA / f'standings-{tour}-ext.json'
+    esistenti = []
     if f_ext.exists():
         try:
-            prima = len(json.loads(f_ext.read_text()).get('righe', []))
+            esistenti = json.loads(f_ext.read_text()).get('righe', [])
         except Exception:
-            prima = 0
-        if prima and len(righe) < prima * 0.6:
-            print(f'[web] {tour}: ATTENZIONE, si passa da {prima} a '
-                  f'{len(righe)} posizioni. I profili oltre la '
-                  f'{len(righe)} perdono il ranking nel titolo.',
+            esistenti = []
+    if len(esistenti) > len(righe):
+        n = len(righe)
+        def _stessa(a, b):
+            return ((a.get('player') or '').strip().lower()
+                    == (b.get('player') or '').strip().lower()
+                    and a.get('points') == b.get('points'))
+        if all(_stessa(esistenti[i], righe[i]) for i in range(n)):
+            print(f'[web] {tour}: {fonte} da\' {n} righe, ne abbiamo gia\' '
+                  f'{len(esistenti)} e combaciano tutte e {n}: e\' la stessa '
+                  f'classifica, tengo le nostre. Nessuna posizione persa.',
                   file=sys.stderr)
+            return True
+        print(f'[web] {tour}: ATTENZIONE, si passa da {len(esistenti)} a {n} '
+              f'posizioni. La classifica e\' cambiata, quindi le nostre '
+              f'{len(esistenti)} sono stantie e scrivo le {n} nuove: i '
+              f'profili oltre la {n} perdono il ranking nel titolo.',
+              file=sys.stderr)
 
     righe = _movimenti(righe, tour)
     quando = _adesso().strftime('%Y-%m-%dT%H:%M')
