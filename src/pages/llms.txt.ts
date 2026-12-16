@@ -153,16 +153,63 @@ export const GET: APIRoute = async () => {
   // dal nostro h2h.json (bilancio, precedenti, date, risultati). Qui ne
   // esponiamo le piu' "ricche" (con piu' precedenti), che sono anche le
   // coppie con maggior volume di ricerca.
-  const h2hEntries = Object.entries(h2hData as Record<string, { p1: string; p2: string; precedenti: unknown[] }>);
+  type H2HMatch = { data?: string; torneo?: string; g1?: string; g2?: string; risultato?: string; winner?: string };
+  type H2HVoce = { p1: string; p2: string; bilancio: { p1: number; p2: number }; precedenti: H2HMatch[] };
+  const h2hEntries = Object.entries(h2hData as Record<string, H2HVoce>);
   if (h2hEntries.length) {
+    // LA RIGA DEVE CONTENERE IL DATO, NON IL LINK AL DATO (16/12/2026)
+    //
+    // Fino a oggi questa sezione diceva solo "- [X vs Y](url) - 10 precedenti":
+    // QUANTI, mai CHI e' avanti. Un assistente a cui chiedono "chi conduce fra
+    // Alcaraz e Medvedev" da noi non trovava la risposta e andava alla fonte
+    // ufficiale. E' la stessa regola gia' applicata ai profili il 12/12 e mai
+    // arrivata qui, cioe' proprio sul formato che rende di piu': le pagine di
+    // scontro diretto fanno CTR 2,6% e posizione 9,0 contro lo 0,3% e l'11,3
+    // della media del sito (Search Console, 3 mesi, misurato il 16/12).
+    //
+    // Erano anche solo le prime 30 coppie su 94: le altre 64 non esistevano
+    // per nessuna AI. Una riga a testa costa niente, il file e' gia' lungo.
+    const vincitoreDi = (m: H2HMatch) =>
+      m.winner === 'First Player' ? m.g1 : m.winner === 'Second Player' ? m.g2 : '';
+    const annoDi = (m: H2HMatch) => (m.data || '').slice(0, 4);
+
     const h2hTop = h2hEntries
-      .filter(([, d]) => Array.isArray(d.precedenti) && d.precedenti.length >= 2)
-      .sort((a, b) => (b[1].precedenti?.length ?? 0) - (a[1].precedenti?.length ?? 0))
-      .slice(0, 30);
+      .filter(([, d]) => Array.isArray(d.precedenti) && d.precedenti.length >= 1)
+      .sort((a, b) => (b[1].precedenti?.length ?? 0) - (a[1].precedenti?.length ?? 0));
     if (h2hTop.length) {
-      L.push('## Scontri diretti (H2H) con piu\' precedenti');
+      L.push('## Scontri diretti (H2H): bilancio, precedenti e ultimo incrocio');
       for (const [coppia, d] of h2hTop) {
-        L.push(`- [${d.p1} vs ${d.p2}](${SITE}/scontri-diretti/${coppia}) - ${d.precedenti.length} precedenti`);
+        const prec = [...d.precedenti].sort((x, y) => (x.data || '').localeCompare(y.data || ''));
+        const primo = prec[0];
+        const ultimo = prec[prec.length - 1];
+        const n = prec.length;
+        const a1 = annoDi(primo);
+        const a2 = annoDi(ultimo);
+        const arco = a1 && a2 ? (a1 === a2 ? ` nel ${a1}` : ` dal ${a1} al ${a2}`) : '';
+        const b1 = d.bilancio?.p1 ?? 0;
+        const b2 = d.bilancio?.p2 ?? 0;
+        // I NUMERI VANNO ORIENTATI, altrimenti l'AI cita il contrario.
+        // "bilancio 3-7 per Daniil Medvedev" sembra dire che Medvedev ha 3, e
+        // "vinto da C. Alcaraz (0 - 2)" sembra dire che ha vinto 0 a 2: i due
+        // valori erano nell'ordine p1-p2 della coppia, non in quello di chi
+        // vince. Qui va sempre prima chi e' avanti e chi ha vinto.
+        const bil = b1 === b2
+          ? `bilancio ${b1}-${b2}, perfetta parita'`
+          : `bilancio ${Math.max(b1, b2)}-${Math.min(b1, b2)} per ${b1 > b2 ? d.p1 : d.p2}`;
+        const vUlt = vincitoreDi(ultimo);
+        // Il punteggio si riporta solo se si capisce di chi e' ogni cifra:
+        // due numeri e un vincitore noto. Altrimenti si tace, non si indovina.
+        const mScore = (ultimo.risultato || '').match(/^\s*(\d+)\s*-\s*(\d+)\s*$/);
+        let punti = '';
+        if (mScore && vUlt) {
+          const sa = Number(mScore[1]);
+          const sb = Number(mScore[2]);
+          punti = ` per ${Math.max(sa, sb)}-${Math.min(sa, sb)}`;
+        }
+        const coda = vUlt
+          ? `; ultimo incrocio${a2 ? ' nel ' + a2 : ''}${ultimo.torneo ? ' a ' + ultimo.torneo : ''}, vinto da ${vUlt}${punti}`
+          : '';
+        L.push(`- [${d.p1} vs ${d.p2}](${SITE}/scontri-diretti/${coppia}) - ${n} ${n === 1 ? 'precedente' : 'precedenti'}${arco}, ${bil}${coda}`);
       }
       L.push('');
     }
