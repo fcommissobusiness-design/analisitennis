@@ -425,6 +425,16 @@
 "wikidata": "Q67088022",
 "wikipedia": "https://it.wikipedia.org/wiki/Alex_Eala"
 },
+"alexei-popyrin": {
+"image": "File:Popyrin RG19 (46) (48199101562).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q30143529",
+"https://it.wikipedia.org/wiki/Alexei_Popyrin",
+"https://alexeipopyrin.com/"
+],
+"wikidata": "Q30143529",
+"wikipedia": "https://it.wikipedia.org/wiki/Alexei_Popyrin"
+},
 "alina-korneeva": {
 "image": "File:Alina Korneeva (2023 French Open) 02.jpg",
 "sameAs": [
@@ -1298,6 +1308,24 @@
 ],
 "wikidata": "Q17381675",
 "wikipedia": "https://it.wikipedia.org/wiki/Elise_Mertens"
+},
+"elizara-yaneva": {
+"image": "File:Elizara Yaneva (2026 US Open) 01 (cropped).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q133853686",
+"https://it.wikipedia.org/wiki/Elizara_Janeva"
+],
+"wikidata": "Q133853686",
+"wikipedia": "https://it.wikipedia.org/wiki/Elizara_Janeva"
+},
+"elvina-kalieva": {
+"image": "File:Elvina Kalieva (2026 Cary) 02 (cropped).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q108272143",
+"https://it.wikipedia.org/wiki/Elvina_Kalieva"
+],
+"wikidata": "Q108272143",
+"wikipedia": "https://it.wikipedia.org/wiki/Elvina_Kalieva"
 },
 "emerson-jones": {
 "image": "File:Emerson Jones (2026 US Open) 01 (cropped).jpg",
@@ -3709,6 +3737,24 @@
 ],
 "wikidata": "Q47500285",
 "wikipedia": "https://it.wikipedia.org/wiki/Sebastian_Korda"
+},
+"sebastian-ofner": {
+"image": "File:Ofner RGQ22 (17) (52129787779).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q31171456",
+"https://it.wikipedia.org/wiki/Sebastian_Ofner"
+],
+"wikidata": "Q31171456",
+"wikipedia": "https://it.wikipedia.org/wiki/Sebastian_Ofner"
+},
+"sho-shimabukuro": {
+"image": "File:Shimabukuro WMQ23 (53062069285).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q105776866",
+"https://it.wikipedia.org/wiki/Sh%C5%8D_Shimabukuro"
+],
+"wikidata": "Q105776866",
+"wikipedia": "https://it.wikipedia.org/wiki/Sh%C5%8D_Shimabukuro"
 },
 "sinja-kraus": {
 "image": "File:Transylvania Open 2024 - Sinja Kraus (53513849714) (cropped).jpg",
