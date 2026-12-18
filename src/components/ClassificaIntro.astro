@@ -108,7 +108,19 @@ const G = {
   salito: _f ? 'salita' : 'salito',
   saliti: _f ? 'salite' : 'saliti',
   spostati: _f ? 'spostate' : 'spostati',
+  nessuno: _f ? 'nessuna' : 'nessuno',
 };
+
+// Le due meta' della frase sui movimenti sopra soglia. Vanno costruite qui
+// perche' lo ZERO non si dice con una cifra: il 18/12/2026, con l'ATP sceso a
+// 150 posizioni, un solo giocatore si era mosso e la pagina leggeva
+// "1 giocatore ha guadagnato almeno 3 posizioni, 0 ne hanno perse altrettante".
+const fraseSaliti = salitiVeri === 0
+  ? `${G.nessuno} ha guadagnato almeno ${SOGLIA_MOVIMENTO} posizioni`
+  : `${salitiVeri} ${salitiVeri === 1 ? G.giocatore : G.giocatori} ${salitiVeri === 1 ? 'ha guadagnato' : 'hanno guadagnato'} almeno ${SOGLIA_MOVIMENTO} posizioni`;
+const fraseScesi = scesiVeri === 0
+  ? ' e nessun altro ne ha perse altrettante.'
+  : `, ${scesiVeri} ${scesiVeri === 1 ? 'ne ha perse' : 'ne hanno perse'} altrettante.`;
 
 // Coda della frase sui movimenti, costruita sulla direzione reale.
 const codaRicambio = (() => {
@@ -154,7 +166,7 @@ const itemList = {
         <> Nella top {righe.length} ci sono <strong>{`${italiani.length} ${G.italiani}`}</strong>, {G.guidati} da {italiani[0].player} (n. {italiani[0].place}).</>
       )}
       {hannoMosso > 0 && (movimentiVeri > 0
-        ? <> Rispetto a {movimenti.giorni} giorni fa si sono mossi davvero in <strong>{movimentiVeri}</strong>: <strong>{salitiVeri}</strong>{` ${salitiVeri === 1 ? G.giocatore : G.giocatori} ${salitiVeri === 1 ? 'ha guadagnato' : 'hanno guadagnato'} almeno ${SOGLIA_MOVIMENTO} posizioni, `}<strong>{scesiVeri}</strong>{` ${scesiVeri === 1 ? 'ne ha perse' : 'ne hanno perse'} altrettante.`}{codaRicambio}</>
+        ? <> Rispetto a {movimenti.giorni} giorni fa si sono mossi davvero in <strong>{movimentiVeri}</strong>: {fraseSaliti}{fraseScesi}{codaRicambio}</>
         : <> Rispetto a {movimenti.giorni} giorni fa nessuno si e' spostato di piu' di due posizioni: la classifica e' ferma, si muove solo la coda.</>
       )}
       {dataVecchia

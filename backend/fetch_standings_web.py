@@ -327,7 +327,7 @@ def _movimenti(righe, tour):
     return righe
 
 
-def aggiorna(tour):
+def _aggiorna(tour):
     """Scrive la classifica scegliendo la fonte PIU' PROFONDA disponibile.
 
     Prima si sceglieva su una soglia fissa: si usava la primaria se dava
@@ -440,6 +440,38 @@ def aggiorna(tour):
           f'n.1 {n1["player"]} ({n1["points"]} punti). '
           f'Scritti {tour} e {tour}-ext.', flush=True)
     return True
+
+def archivia_storico():
+    """Archivia un'istantanea delle classifiche appena scritte.
+
+    Sta qui, e non sotto __main__, per una ragione trovata il 18/12/2026:
+    la pipeline non esegue questo file, lo IMPORTA. daily_evergreen.sh chiama
+    fetch_standings.py, che fa `import fetch_standings_web as _web` e poi
+    `_web.aggiorna(tour)`. Il blocco sotto `if __name__ == "__main__"` non
+    veniva percio' mai eseguito dal run quotidiano: funzionava solo quando lo
+    lanciavo a mano per provarlo, ed e' esattamente cosi' che era stato
+    verificato il 17/12. L'archivio e' rimasto fermo al 14 dicembre senza che
+    niente lo dicesse.
+
+    Archivia per EDIZIONE di classifica (chiave `aggiornato_il`), non per
+    giorno in cui guardiamo: rieseguirlo e' innocuo. Non puo' far fallire
+    l'aggiornamento: al massimo si perde un'istantanea.
+    """
+    try:
+        import standings_history
+        standings_history.da_file_correnti()
+    except Exception as e:
+        print(f'[web] storico non aggiornato ({e})', file=sys.stderr)
+
+
+def aggiorna(tour):
+    """Scrive la classifica e archivia l'istantanea. Vedi _aggiorna()."""
+    esito = _aggiorna(tour)
+    if esito:
+        archivia_storico()
+    return esito
+
+
 if __name__ == '__main__':
     tours = sys.argv[1:] or ['atp', 'wta']
     ok = True
@@ -474,10 +506,4 @@ if __name__ == '__main__':
     # stessa classifica non diventano cinque istantanee uguali. Rieseguirlo
     # e' innocuo: aggiungi() sostituisce la voce dello stesso giorno.
     # Non puo' far fallire l'aggiornamento: al massimo si perde un'istantanea.
-    try:
-        import standings_history
-        standings_history.da_file_correnti()
-    except Exception as e:
-        print(f'[web] storico non aggiornato ({e})', file=sys.stderr)
-
     sys.exit(0 if ok else 1)
