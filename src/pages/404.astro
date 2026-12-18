@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { categorieAttive } from '../lib/categorie.js';
+const categorie = await categorieAttive();
 ---
 <Base
   titolo="Pagina non trovata - AnalisiTennis"
@@ -18,10 +20,9 @@ import Base from '../layouts/Base.astro';
       <a href="/" class="nav-chip">Home</a>
       <a href="/giocatori" class="nav-chip">Giocatori</a>
       <a href="/tornei" class="nav-chip">Tornei</a>
-      <a href="/categoria/atp" class="nav-chip">ATP</a>
-      <a href="/categoria/wta" class="nav-chip">WTA</a>
-      <a href="/categoria/slam" class="nav-chip">Slam</a>
-      <a href="/categoria/challenger" class="nav-chip">Challenger</a>
+      {categorie.map(c => (
+        <a href={`/categoria/${c.slug}`} class="nav-chip">{c.menu}</a>
+      ))}
       <a href="/chi-siamo" class="nav-chip">Chi siamo</a>
     </nav>
   </div>

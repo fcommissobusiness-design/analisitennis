@@ -1,4 +1,6 @@
 ---
+import { categorieAttive } from '../lib/categorie.js';
+const categorie = await categorieAttive();
 ---
 <header class="site-header">
   <div class="barra">
@@ -23,10 +25,9 @@
       <a href="/chi-siamo" class="solo-mobile">Chi siamo</a>
       <a href="/oggi">Oggi</a>
       <a href="/italiani">Italiani in campo</a>
-      <a href="/categoria/atp">ATP</a>
-      <a href="/categoria/wta">WTA</a>
-      <a href="/categoria/slam">Slam</a>
-      <a href="/categoria/challenger">Challenger</a>
+      {categorie.map(c => (
+        <a href={`/categoria/${c.slug}`}>{c.menu}</a>
+      ))}
       <a href="/classifica-atp">Classifiche ATP e WTA</a>
       <a href="/giocatori">Giocatori</a>
       <a href="/tornei">Tornei</a>

@@ -1,6 +1,8 @@
 ---
 import SupportaRedazione from './SupportaRedazione.astro';
+import { categorieAttive } from '../lib/categorie.js';
 const anno = new Date().getFullYear();
+const categorie = await categorieAttive();
 ---
 <SupportaRedazione stile="footer" />
 <footer class="site-footer">
@@ -12,10 +14,9 @@ const anno = new Date().getFullYear();
     <div>
       <h4>Esplora</h4>
       <p>
-        <a href="/categoria/atp">Analisi ATP</a><br>
-        <a href="/categoria/wta">Analisi WTA</a><br>
-        <a href="/categoria/slam">Grande Slam</a><br>
-        <a href="/categoria/challenger">Challenger Tour</a><br>
+        {categorie.map(c => (
+          <Fragment><a href={`/categoria/${c.slug}`}>{c.piede}</a><br /></Fragment>
+        ))}
         <a href="/oggi">Analisi di oggi</a><br>
         <a href="/pronostici">Pronostici di oggi</a>
       </p>

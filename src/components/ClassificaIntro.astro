@@ -52,7 +52,15 @@ const SOGLIA_MOVIMENTO = 3;
 const salitiVeri = deltaTutti.filter(d => d >= SOGLIA_MOVIMENTO).length;
 const scesiVeri = deltaTutti.filter(d => d <= -SOGLIA_MOVIMENTO).length;
 const movimentiVeri = salitiVeri + scesiVeri;
-const scivolati = hannoMosso - movimentiVeri;
+// La direzione dei movimenti sotto soglia va MISURATA, non dedotta.
+// La frase li chiamava tutti "scivolati". Misurato il 18/12/2026 sul
+// confronto 14 contro 4 dicembre: sull'ATP i 51 sotto soglia scendevano
+// tutti, e la parola reggeva per caso; sulla WTA, dei 113, ben 76 SALIVANO
+// di una o due posizioni e solo 37 scendevano. A due terzi di loro la pagina
+// diceva il contrario del vero.
+const scivolatiSu = deltaTutti.filter(d => d > 0 && d < SOGLIA_MOVIMENTO).length;
+const scivolatiGiu = deltaTutti.filter(d => d < 0 && d > -SOGLIA_MOVIMENTO).length;
+const scivolati = scivolatiSu + scivolatiGiu;
 
 // Prossimo aggiornamento: il ranking ufficiale esce ogni lunedi'.
 // Si calcola da OGGI, non dalla data del dato: calcolandolo dal dato, se il
@@ -93,7 +101,28 @@ const G = {
   guidati: _f ? 'guidate' : 'guidati',
   giocatore: _f ? 'giocatrice' : 'giocatore',
   giocatori: _f ? 'giocatrici' : 'giocatori',
+  unAltro: _f ? "Un'altra" : 'Un altro',
+  altri: _f ? 'Altre' : 'Altri',
+  sceso: _f ? 'scesa' : 'sceso',
+  scesi: _f ? 'scese' : 'scesi',
+  salito: _f ? 'salita' : 'salito',
+  saliti: _f ? 'salite' : 'saliti',
+  spostati: _f ? 'spostate' : 'spostati',
 };
+
+// Coda della frase sui movimenti, costruita sulla direzione reale.
+const codaRicambio = (() => {
+  if (!scivolati) return '';
+  const fine = ' per il ricambio in coda alla classifica.';
+  const uno = scivolati === 1;
+  if (!scivolatiSu) {
+    return ` ${uno ? `${G.unAltro} \u00e8 ${G.sceso}` : `${G.altri} ${scivolati} sono ${G.scesi}`} di una o due posizioni${fine}`;
+  }
+  if (!scivolatiGiu) {
+    return ` ${uno ? `${G.unAltro} \u00e8 ${G.salito}` : `${G.altri} ${scivolati} sono ${G.saliti}`} di una o due posizioni${fine}`;
+  }
+  return ` ${G.altri} ${scivolati} si sono ${G.spostati} di una o due posizioni, ${scivolatiSu} in su e ${scivolatiGiu} in gi\u00f9,${fine}`;
+})();
 
 // ItemList: la classifica come lista ordinata leggibile dalle macchine.
 const itemList = {
@@ -125,7 +154,7 @@ const itemList = {
         <> Nella top {righe.length} ci sono <strong>{`${italiani.length} ${G.italiani}`}</strong>, {G.guidati} da {italiani[0].player} (n. {italiani[0].place}).</>
       )}
       {hannoMosso > 0 && (movimentiVeri > 0
-        ? <> Rispetto a {movimenti.giorni} giorni fa si sono mossi davvero in <strong>{movimentiVeri}</strong>: <strong>{salitiVeri}</strong>{` ${salitiVeri === 1 ? G.giocatore : G.giocatori} ${salitiVeri === 1 ? 'ha guadagnato' : 'hanno guadagnato'} almeno ${SOGLIA_MOVIMENTO} posizioni, `}<strong>{scesiVeri}</strong>{` ${scesiVeri === 1 ? 'ne ha perse' : 'ne hanno perse'} altrettante.`}{scivolati > 0 && ` ${scivolati === 1 ? 'Un altro \u00e8 scivolato' : `Altri ${scivolati} sono scivolati`} di una o due posizioni per il ricambio in coda alla classifica.`}</>
+        ? <> Rispetto a {movimenti.giorni} giorni fa si sono mossi davvero in <strong>{movimentiVeri}</strong>: <strong>{salitiVeri}</strong>{` ${salitiVeri === 1 ? G.giocatore : G.giocatori} ${salitiVeri === 1 ? 'ha guadagnato' : 'hanno guadagnato'} almeno ${SOGLIA_MOVIMENTO} posizioni, `}<strong>{scesiVeri}</strong>{` ${scesiVeri === 1 ? 'ne ha perse' : 'ne hanno perse'} altrettante.`}{codaRicambio}</>
         : <> Rispetto a {movimenti.giorni} giorni fa nessuno si e' spostato di piu' di due posizioni: la classifica e' ferma, si muove solo la coda.</>
       )}
       {dataVecchia
@@ -136,7 +165,7 @@ const itemList = {
       <span class="classifica-chip"><span class="chip-k">N. 1</span><span class="chip-v">{n1.player}</span></span>
       {n2 && gap > 0 && <span class="classifica-chip"><span class="chip-k">Distacco n.2</span><span class="chip-v">{fmt(gap)} pt</span></span>}
       {italiani.length > 0 && <span class="classifica-chip"><span class="chip-k">Italiani top {righe.length}</span><span class="chip-v">{italiani.length}</span></span>}
-      {movimentiVeri > 0 && <span class="classifica-chip"><span class="chip-k">Movimenti oltre {SOGLIA_MOVIMENTO} posizioni</span><span class="chip-v">{movimentiVeri}</span></span>}
+      {movimentiVeri > 0 && <span class="classifica-chip"><span class="chip-k">Movimenti di almeno {SOGLIA_MOVIMENTO} posizioni</span><span class="chip-v">{movimentiVeri}</span></span>}
     </div>
   </section>
 )}
