@@ -480,6 +480,15 @@
 "wikidata": "Q139568040",
 "wikipedia": "https://en.wikipedia.org/wiki/Andrea_Guerrieri"
 },
+"andrea-lazaro-garcia": {
+"image": "File:Lazaro Garcia RGQ22 (8) (52128537542).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q97101712",
+"https://it.wikipedia.org/wiki/Andrea_L%C3%A1zaro_Garc%C3%ADa"
+],
+"wikidata": "Q97101712",
+"wikipedia": "https://it.wikipedia.org/wiki/Andrea_L%C3%A1zaro_Garc%C3%ADa"
+},
 "andrea-pellegrino": {
 "image": "File:Pellegrino WMQ22 (12) (52191373274).jpg",
 "sameAs": [
@@ -1565,6 +1574,15 @@
 "wikidata": "Q61709770",
 "wikipedia": "https://it.wikipedia.org/wiki/Francisco_Cer%C3%BAndolo"
 },
+"francisco-comesana": {
+"image": "File:Francisco Comesaña (2023 US Open) 03.jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q112156883",
+"https://it.wikipedia.org/wiki/Francisco_Comesa%C3%B1a"
+],
+"wikidata": "Q112156883",
+"wikipedia": "https://it.wikipedia.org/wiki/Francisco_Comesa%C3%B1a"
+},
 "g-a-olivieri": {
 "image": "File:Road 2 Australia - Burruchaga V Olivieri semifinal - BugWarp 001214 (cropped).jpg",
 "sameAs": [
@@ -1682,6 +1700,25 @@
 ],
 "wikidata": "Q107207704",
 "wikipedia": "https://it.wikipedia.org/wiki/Giovanni_Mpetshi_Perricard"
+},
+"grigor-dimitrov": {
+"image": "File:Grigor Dimitrov (2023 DC Open) 01.jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q337681",
+"https://it.wikipedia.org/wiki/Grigor_Dimitrov",
+"http://www.grigor-dimitrov.com/"
+],
+"wikidata": "Q337681",
+"wikipedia": "https://it.wikipedia.org/wiki/Grigor_Dimitrov"
+},
+"gustavo-heide": {
+"image": "File:Gustavo Heide (2026 US Open) 03 (cropped).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q109973401",
+"https://en.wikipedia.org/wiki/Gustavo_Heide"
+],
+"wikidata": "Q109973401",
+"wikipedia": "https://en.wikipedia.org/wiki/Gustavo_Heide"
 },
 "h-abouelsaad": {
 "sameAs": [
@@ -3240,6 +3277,15 @@
 "wikidata": "Q17466583",
 "wikipedia": "https://it.wikipedia.org/wiki/Naomi_%C5%8Csaka"
 },
+"nicolas-mejia": {
+"image": "File:Nicolas Mejia (cropped).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q56728052",
+"https://en.wikipedia.org/wiki/Nicol%C3%A1s_Mej%C3%ADa"
+],
+"wikidata": "Q56728052",
+"wikipedia": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Mej%C3%ADa"
+},
 "nikola-bartunkova": {
 "image": "File:Nikola Bartůňková Birmingham 2026 (cropped).jpg",
 "sameAs": [
@@ -3999,6 +4045,15 @@
 ],
 "wikidata": "Q20050871",
 "wikipedia": "https://it.wikipedia.org/wiki/Tommy_Paul"
+},
+"tristan-schoolkate": {
+"image": "File:Tristan Schoolkate (2023 Cary 2) 04 (cropped).jpg",
+"sameAs": [
+"https://www.wikidata.org/wiki/Q105138828",
+"https://it.wikipedia.org/wiki/Tristan_Schoolkate"
+],
+"wikidata": "Q105138828",
+"wikipedia": "https://it.wikipedia.org/wiki/Tristan_Schoolkate"
 },
 "u-blanchet": {
 "image": "File:Ugo Blanchet (2026 US Open) 02 (cropped).jpg",
